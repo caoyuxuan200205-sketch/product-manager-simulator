@@ -1,0 +1,50 @@
+/* Regular reading text remains legible on dense working surfaces. */
+.section ul,.quote,.infogrid,.message .bubble,.composer textarea,.note{font-size:14px}
+.candidate p,.profilehero p,.profilelinks button,.channel p,.search input,.quickbuttons button{font-size:12px}
+.listfilter button{font-size:12px;padding:5px 6px}
+.section ul{line-height:2}.infogrid{grid-template-columns:1fr;gap:13px}.section{padding:19px 0}
+.chat{max-height:440px}.candidate{padding-top:17px;padding-bottom:17px}
+@media(min-width:1500px){.infogrid{grid-template-columns:1fr 1fr;font-size:13px}}
+@media(max-width:800px){.message .bubble{font-size:14px}.listfilter{flex-wrap:wrap}.topbar{gap:8px}.metrics{gap:8px}.metric{min-width:50px}.metric strong{margin-left:3px}.brandmark{display:flex;align-items:center;justify-content:center}.infogrid{grid-template-columns:1fr}}
+.breakthrough-banner{margin:8px 0;padding:9px 12px;border-radius:8px;font-size:11px;line-height:1.6;border:1px solid;animation:fadeSlideIn .25s ease-out}
+.breakthrough-banner.warning{background:#fffbe6;border-color:#ffe58f;color:#d46b08}
+.breakthrough-banner.danger{background:#fff1f0;border-color:#ffa39e;color:#cf1322}
+.breakthrough-banner.insight{background:#f6ffed;border-color:#b7eb8f;color:#389e0d}
+.breakthrough-banner.battle{background:#e6f7ff;border-color:#91d5ff;color:#096dd9}
+@keyframes fadeSlideIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+
+/* 实习生图鉴与调试监视器样式 */
+.catalog-stats{display:flex;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.catalog-stat-card{background:rgba(255,255,255,0.92);border:1px solid #dce6f2;border-radius:8px;padding:10px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 3px 10px rgba(22,40,64,0.04);backdrop-filter:blur(10px)}
+.catalog-stat-card strong{font-size:18px;color:#203754}
+.catalog-stat-card span{font-size:11px;color:#7e93af}
+.catalog-filters{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;align-items:center}
+.catalog-filters button{font-size:12px;padding:6px 13px;border-radius:6px;border:1px solid #d7e3f2;background:#f7faff;color:#6b84a6}
+.catalog-filters button.active{background:#3075fa;color:#fff;border-color:#3075fa;box-shadow:0 3px 9px rgba(48,117,250,0.25)}
+.catalog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:16px;margin-bottom:30px}
+.catalog-card{background:linear-gradient(145deg,rgba(255,255,255,0.98),rgba(247,251,255,0.94));border:1px solid #dbe6f4;border-radius:12px;padding:18px;box-shadow:0 6px 22px rgba(18,36,60,0.06);display:flex;flex-direction:column;gap:13px;position:relative;backdrop-filter:blur(20px)}
+.catalog-card-head{display:flex;gap:13px;align-items:flex-start}
+.catalog-card-head .avatar.portrait{width:56px;height:68px;border-radius:8px}
+.catalog-name{font-size:17px;color:#1e334f;font-weight:600;display:flex;align-items:center;gap:7px}
+.catalog-meta{font-size:11px;color:#7d92ae;margin-top:4px}
+.catalog-archetype{font-size:10px;padding:3px 7px;border-radius:4px;font-weight:600;display:inline-block}
+.catalog-subbox{background:#f4f8fd94;border:1px solid #e3edf8;border-radius:8px;padding:11px 12px;font-size:11px;color:#5e7798;line-height:1.7}
+.catalog-layer-label{font-size:10px;letter-spacing:1px;font-weight:700;color:#8ba2c0;margin-bottom:6px;display:flex;align-items:center;gap:5px}
+.ability-bar-row{display:flex;align-items:center;justify-content:space-between;font-size:11px;margin:4px 0}
+.ability-bar-bg{flex:1;height:5px;background:#e5edf7;border-radius:4px;margin:0 10px;overflow:hidden}
+.ability-bar-fill{height:100%;border-radius:4px}
+.mindset-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:11px}
+.risk-box{background:#fff3f0;border:1px solid #ffd0c7;color:#c03423;padding:8px 11px;border-radius:6px;font-size:11px;line-height:1.6}
+.catalog-foot{display:flex;gap:10px;margin-top:auto;padding-top:10px;border-top:1px solid #e7eff8}
+.catalog-foot button{flex:1;font-size:12px;padding:8px}
+.catalog-card-head .portrait-art{height:125%}
+.nav:not(.reserved){cursor:pointer}
+.nav:not(.reserved):hover{background:#223c5c!important;color:#fff!important}
+.nav.active:hover{background:linear-gradient(110deg,#388cff,#2464ed)!important;color:#fff!important}
+
+/* 实习生图鉴姓名与头像直接点击进入全屏档案样式 */
+.catalog-portrait-wrap{position:relative;display:inline-block;cursor:pointer;border-radius:8px;overflow:hidden;transition:transform .18s cubic-bezier(0.16,1,0.3,1),box-shadow .18s cubic-bezier(0.16,1,0.3,1)}
+.catalog-portrait-wrap:hover{transform:scale(1.04);box-shadow:0 6px 16px rgba(47,84,235,0.2)}
+.catalog-name-link{cursor:pointer;color:#1e334f;font-weight:700;text-decoration:none;transition:all .15s ease}
+.catalog-name-link:hover{color:#2f54eb;text-decoration:underline;text-underline-offset:3px}
+

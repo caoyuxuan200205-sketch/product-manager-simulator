@@ -1,0 +1,27 @@
+Use case: infographic-diagram. Create a polished Chinese office-game WALK ROUTE PLANNING infographic, using the attached isometric office floor as the exact environment reference. Output landscape high-resolution 2048x1536 or larger.
+PRESERVE the orthographic isometric architecture, number and layout of desk pods, glass meeting room upper left, elevators top center, pantry upper right, lounge right, printer lower left, reception bottom. Do not redesign the floor, do not introduce perspective. The environment should occupy the left 75% of the page, on a light warm white background; a narrow elegant right sidebar holds the legend and short routing rules. Keep the entire floor visible.
+Top title in accurate Chinese: “办公室人物动线 · V2”
+Subtitle: “从工位出发，沿过道抵达活动点”
+Annotate six destination markers with compact white pill labels:
+01 电梯厅 at top center elevators
+02 会议室 at upper-left glass room
+03 接水 at coffee counter upper-right behind island
+04 休息 at right lounge outer edge by orange chair
+05 打印 at lower-left printer cabinet on its right/front approach
+06 前台 at bottom reception, behind reception desk.
+Mark central lower desk area's aisle with a small “我的工位” marker.
+Draw clean fine colored route arrows ON EMPTY FLOOR AISLES only, following orthographic floor directions. Never route through desks, chairs, bar island, glass walls or sofa. Use these approximate reference-image pixels (original1536x1024) as guidance, scaled uniformly with the floor image:
+Starting aisle point=(804,644).
+Purple meeting route: (804,644)→(980,550)→(640,363)→(600,385)→door(590,380)→(570,369)→inside-room(530,391). Cross glass-room boundary ONLY at that doorway. Put a small visible circle at doorway.
+Blue water route: (804,644)→(1160,451)→(1010,369). Clearly walk AROUND the island instead of crossing it.
+Green lounge route: (804,644)→(920,583)→(1100,682)→(1200,627)→(1240,605).
+Amber printer route: (804,644)→(580,770)→(420,682)→(390,699).
+Coral reception route: (804,644)→(690,710)→(890,820)→(830,853)→(860,869)→(840,880).
+Avoid putting a sixth long elevator route on top of all these; use a subtle gray short connection from elevators to aisle network and label.
+Where routes share aisles, offset strokes by a few pixels so each remains readable. Arrowheads indicate OUTBOUND travel. Small filled endpoint circles indicate stopping/interaction points. Do NOT fill whole floor with color. No crowds. No new furniture.
+Right sidebar title: “路线规则”
+Five color legend items: “开会 · 先过门洞”, “接水 · 绕过吧台”, “休息 · 停在沙发外侧”, “打印 · 停在设备前”, “前台 · 绕开桌椅”.
+Below short rule card: “离座 → 工位入口 → 公共过道 → 活动点”
+Then “结束后沿可通行路线回到原工位”
+Footer in small text: “方向示意；实际路径以游戏寻路为准”
+Style: readable restrained product-design planning diagram, crisp sans-serif Chinese labels, airy margins, soft gray-green office background, clear hierarchy. White cards subtle shadow. Thin bright paths with white halo for contrast. Do not obscure furniture or make labels overlap.

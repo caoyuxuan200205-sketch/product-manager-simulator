@@ -1,0 +1,22 @@
+const test=require('node:test'),assert=require('node:assert/strict');
+const fs=require('node:fs'),vm=require('node:vm');
+test('上线数字逐项增长、精确落定，取消后停止后续动画',()=>{
+  const source=fs.readFileSync(require('node:path').join(__dirname,'../dist/project-ui.js'),'utf8');
+  const timers=[],frames=[],cards=Array.from({length:4},()=>({classList:{add(){},remove(){}},number:{textContent:'0'},querySelector(){return this.number;}}));
+  const context={state:{},window:{},setTimeout:fn=>timers.push(fn),requestAnimationFrame:fn=>frames.push(fn),document:{getElementById:()=>({open:true}),querySelector:s=>s.startsWith('[data-launch-metric')?cards[Number(s.match(/"(\d)"/)[1])]:s.includes('track')?{style:{}}:{}}};
+  vm.createContext(context);
+  vm.runInContext(source.slice(source.indexOf('function launchRevealKey'),source.indexOf('function openProductLaunch')),context);
+  context.openProductLaunch=()=>{};
+  context.startProductLaunchReveal({day:1,users:509,activation:66,retention:38,satisfaction:53},{name:'测试'});
+  timers.shift()();frames.shift()(0);frames.shift()(725);
+  assert.ok(Number(cards[0].number.textContent)>0&&Number(cards[0].number.textContent)<509);
+  assert.equal(cards[1].number.textContent,'0');
+  frames.shift()(1450);
+  assert.equal(cards[0].number.textContent,'509');
+  assert.equal(context.state.launchReveal.step,1);
+  timers.shift()();frames.shift()(2000);
+  context.state.launchReveal.done=true;
+  frames.shift()(3450);
+  assert.equal(cards[1].number.textContent,'0');
+  assert.equal(timers.length,0);
+});

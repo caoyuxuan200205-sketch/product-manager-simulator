@@ -1,0 +1,51 @@
+/* Compact task seats and a self-contained assignment dialog. */
+.project-task-card .ptc-seats-container{padding:12px;background:#f7f9fc;border:1px solid #e5eaf1;min-height:0}
+.project-task-card .ptc-seats-header{display:flex;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.project-task-card .ptc-seats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
+.project-task-card .ptc-seat-box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:132px;height:auto;padding:14px 6px 10px;margin:0;text-align:center;border-radius:10px;position:relative;box-shadow:none}
+.project-task-card .ptc-seat-box.empty{border:1px dashed #b8c9e5;background:#fff;color:#5277b5}
+.project-task-card .ptc-seat-box.locked{border:1px solid #e5eaf1;background:#f0f3f8;color:#8b97a8}
+.project-task-card .ptc-seat-box.assigned{border:1px solid #d6e2f4;background:#fff}
+.project-task-card .seat-avatar-box{width:42px;height:48px;margin:0 0 5px;position:relative}
+.project-task-card .seat-avatar{display:block;width:42px!important;height:48px!important;border-radius:8px!important;margin:0}
+.project-task-card .seat-tag{font-size:9px;line-height:14px;padding:0 4px}
+.project-task-card .seat-detail{min-width:0;width:100%}
+.project-task-card .seat-detail strong{font-size:12px;line-height:18px;max-width:100%;display:block}
+.project-task-card .seat-detail small{font-size:11px;line-height:16px;display:block;color:#72839a}
+.project-task-card .seat-name{font-size:12px}.project-task-card .seat-hint{font-size:11px}
+.project-task-card .seat-remove-btn{width:22px;height:22px;top:5px;right:5px;border:0;background:#f0f3f8;font-size:16px}
+.project-task-card .seat-icon{font-size:18px;margin:4px 0}
+.project-task-card .ptc-seat-box.disabled{opacity:.5;pointer-events:none}
+#modal.assign-modal-dialog{width:min(820px,94vw)!important;max-width:820px!important;max-height:86vh!important;padding:0!important;background:#fff!important;border:1px solid #dce3ee!important;border-radius:16px!important;overflow:hidden!important;color:#24364e!important}
+.assign-shell{display:flex;flex-direction:column;max-height:86vh;font-size:13px;line-height:1.5;text-align:left}
+.assign-shell *{box-sizing:border-box}
+.assign-header{display:flex;justify-content:space-between;align-items:flex-start;padding:22px 24px 18px;border-bottom:1px solid #e8edf4;gap:16px;flex-shrink:0}
+.assign-shell .assign-eyebrow{font-size:11px;color:#657da0;letter-spacing:1px}
+.assign-shell h2{font-size:21px!important;line-height:1.4!important;margin:5px 0!important;color:#203652!important}
+.assign-shell p{margin:4px 0!important;font-size:12px!important;line-height:1.5!important;color:#748398!important}
+.assign-close{display:grid;place-items:center;width:30px;height:30px;border:0;border-radius:7px;background:#f3f5f9;color:#64748b;font-size:24px;cursor:pointer;flex-shrink:0}
+.assign-scroll{padding:16px 24px 22px;overflow-y:auto;min-height:0;background:#f7f9fc;scrollbar-width:thin}
+.assign-section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 10px}
+.assign-section-title:not(:first-child){margin-top:22px}
+.assign-shell h3{margin:0!important;font-size:13px!important;line-height:20px!important;color:#405674!important}
+.assign-section-title span{font-size:11px;color:#8a98aa}.assign-section-title h3 span{margin-left:5px}
+.assign-person{display:grid;grid-template-columns:52px minmax(0,1fr) 64px 92px;align-items:center;gap:14px;padding:15px;background:#fff;border:1px solid #e0e7f0;border-radius:10px;cursor:default}
+.assign-person.is-current{background:#f0f5ff;border-color:#d0def5}
+.assign-list{display:grid;gap:9px}
+.assign-person .avatar.assign-portrait{width:52px!important;height:64px!important;border-radius:9px!important;margin:0!important;display:block;border:0;box-shadow:none}
+.assign-info{min-width:0}.assign-name{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.assign-name strong{font-size:15px;color:#263c59}.assign-name>span{font-size:10px;background:#edf2f8;color:#6b7e99;padding:1px 5px;border-radius:4px}
+.assign-facts{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:#627796;margin-top:5px}.assign-facts b{font-weight:600}.assign-status{display:block;font-size:11px;margin-top:5px;line-height:16px;overflow-wrap:anywhere}.assign-status.free{color:#498674}.assign-status.busy,.assign-warning{color:#aa7d39}.assign-status.current{color:#5479b7}
+.assign-match{text-align:center}.assign-match>strong{display:block;font-size:24px;font-weight:650;color:#4c70b4;line-height:30px}.assign-match strong span{font-size:10px;margin-left:2px}.assign-match>small{display:block;color:#93a0b3;font-size:10px}
+.assign-match.is-role-match{padding:6px 3px;border-radius:9px;background:#eaf5ef}.assign-match.is-role-match>strong{color:#36785e}.assign-match.is-role-match>small{color:#4f8b73;font-weight:700}
+.assign-confirm{padding:9px 8px;background:#5278ed;color:#fff;border:1px solid #5278ed;border-radius:7px;cursor:pointer;font-size:13px;font-weight:600;line-height:19px;box-shadow:none}.assign-confirm small{display:block;font-size:10px;font-weight:400;opacity:.85}.assign-confirm:hover:not(:disabled){background:#4167d8}.assign-confirm:disabled{background:#edf1f6;border-color:#e2e8f0;color:#92a0b3;cursor:default}
+.assign-footer{padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid #e8edf4;flex-shrink:0}.assign-footer>span{font-size:11px;color:#8997a9}.assign-footer button{padding:7px 18px;font-size:12px}.assign-empty{padding:24px;text-align:center;color:#8190a6;font-size:13px}
+.assign-shell button:focus-visible,.ptc-seat-box:focus-visible{outline:2px solid #4d76e8;outline-offset:3px}
+@media(max-width:600px){.assign-header,.assign-footer{padding:16px}.assign-scroll{padding:12px}.assign-person{grid-template-columns:42px minmax(0,1fr) 72px;gap:10px;padding:12px}.assign-person .avatar.assign-portrait{width:42px!important;height:54px!important}.assign-match{display:none}.assign-confirm{font-size:12px}.assign-section-title>span{font-size:10px}.project-task-card .ptc-seats-grid{gap:5px}.project-task-card .ptc-seat-box{min-height:120px}}
+/* Preserve each atlas portrait's 2:3 proportions inside a wider crop. */
+.assign-person{grid-template-columns:64px minmax(0,1fr) 64px 92px}
+.assign-person .avatar.assign-portrait{width:64px!important;height:64px!important}
+.assign-person .assign-portrait .portrait-art{width:100%;height:auto;aspect-ratio:2/3;top:0;left:0;transform:none;background-size:300% 200%}
+@media(max-width:600px){
+  .assign-person{grid-template-columns:52px minmax(0,1fr) 72px}
+  .assign-person .avatar.assign-portrait{width:52px!important;height:52px!important}
+}

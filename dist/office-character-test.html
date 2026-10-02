@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>办公室人物全员测试台</title>
+  <link rel="stylesheet" href="office-character-test.css?v=1.0.0">
+</head>
+<body>
+  <main class="test-shell">
+    <header class="test-header">
+      <div>
+        <p class="eyebrow">OFFICE / CHARACTER QA</p>
+        <h1>办公室人物全员测试台</h1>
+        <p class="intro">检查所有已接入人物的游戏图集。左侧逐人浏览，右侧查看动作与完整 24 帧；此页面不写入游戏存档。</p>
+      </div>
+      <a class="mvp-link" href="office-mvp.html?behavior=1">进入办公室行为测试 ↗</a>
+    </header>
+
+    <section class="test-summary" aria-live="polite">
+      <div><strong id="total-count">0</strong><span>已接入</span></div>
+      <div><strong id="ready-count">0</strong><span>图集正常</span></div>
+      <div><strong id="error-count">0</strong><span>加载异常</span></div>
+      <div class="progress"><span id="progress-text">准备检查…</span><div class="progress-track"><i id="progress-bar"></i></div></div>
+    </section>
+
+    <div class="test-layout">
+      <section class="roster-panel" aria-label="已接入人物列表">
+        <div class="roster-tools">
+          <label for="character-search">搜索姓名、编号或素材目录</label>
+          <input id="character-search" type="search" placeholder="例如：顾子辰 / 98 / gu-zichen" autocomplete="off">
+          <div class="filter-buttons" role="group" aria-label="按加载状态筛选">
+            <button type="button" data-filter="all" aria-pressed="true">全部</button>
+            <button type="button" data-filter="ready" aria-pressed="false">正常</button>
+            <button type="button" data-filter="error" aria-pressed="false">异常</button>
+          </div>
+          <p id="visible-count" class="visible-count"></p>
+        </div>
+        <div id="character-list" class="character-list"></div>
+      </section>
+
+      <section class="inspector" aria-label="人物动作检查">
+        <div class="inspector-heading"><div><span id="selected-id" class="id-tag">选择人物</span><h2 id="selected-name">正在加载角色目录…</h2><p id="selected-status">图集会自动逐一检查。</p></div><div class="inspector-links"><a id="preview-link" hidden>单人预览 ↗</a><a id="atlas-link" hidden>原始图集 ↗</a></div></div>
+        <div class="stage-wrap"><canvas id="stage" width="480" height="390" aria-label="当前人物动作动画"></canvas><div id="stage-placeholder">选择左侧人物查看动作</div></div>
+        <div class="animation-controls">
+          <div class="control-group" role="group" aria-label="动作"><button type="button" data-mode="walk" aria-pressed="true">行走</button><button type="button" data-mode="seated" aria-pressed="false">坐姿</button><button type="button" data-mode="drink" aria-pressed="false">喝水</button></div>
+          <div class="control-group" role="group" aria-label="方向"><button type="button" data-direction="southwest" aria-pressed="true">↙ 左前</button><button type="button" data-direction="southeast" aria-pressed="false">↘ 右前</button><button type="button" data-direction="northwest" aria-pressed="false">↖ 左后</button><button type="button" data-direction="northeast" aria-pressed="false">↗ 右后</button></div>
+          <div class="control-group playback" role="group" aria-label="播放控制"><button type="button" id="pause-button" aria-pressed="false">暂停</button><button type="button" id="step-button">下一帧</button></div>
+        </div>
+        <div class="frames-heading"><h3>完整 24 帧</h3><span>每行 4 帧 · 行走 16 / 坐姿 4 / 喝水 4</span></div>
+        <div class="frame-scroll"><canvas id="all-frames" width="960" height="1092" aria-label="所选人物的全部 24 帧"></canvas></div>
+        <p class="test-note">自动检查脚本、24 帧坐标和图片尺寸；头发、衣服等细节是否裁断仍需人工目检。</p>
+      </section>
+    </div>
+  </main>
+  <script src="office-characters.js?v=1.15.0"></script>
+  <script src="office-character-test.js?v=1.0.0"></script>
+</body>
+</html>

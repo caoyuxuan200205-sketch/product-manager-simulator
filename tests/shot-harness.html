@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>shot harness</title>
+<link rel="stylesheet" href="../dist/styles.css"><link rel="stylesheet" href="../dist/readability.css"><link rel="stylesheet" href="../dist/visual-v2.css"><link rel="stylesheet" href="../dist/title-screen.css"><link rel="stylesheet" href="../dist/career.css"><link rel="stylesheet" href="../dist/project.css"><link rel="stylesheet" href="../dist/assignment.css">
+</head><body><div id="app"></div><div id="toast" role="status"></div><dialog id="modal"></dialog>
+<script src="../dist/internPool.js"></script><script src="../dist/battle.js"></script><script src="../dist/project.js"></script><script src="../dist/mindset.js"></script><script src="../dist/spine.js"></script><script src="../dist/analytics.js"></script><script src="../dist/career.js"></script><script src="../dist/career-ui.js"></script><script src="../dist/project-ui.js"></script><script src="../dist/app.js"></script>
+<script>
+(function(){
+  try{
+    var q=new URLSearchParams(location.search);
+    document.getElementById('modal').close&&0;
+    var c=Career.init(people);
+    c.cash=16000;
+    state.career=c;
+    window.state=state;
+    // 可选：安排若干实习生入职
+    var n=+(q.get('team')||0);
+    var pool=people.filter(function(p){return p.archetypeId;}).slice(0,n);
+    pool.forEach(function(p,i){
+      p.revealed=true;p.state='已入职';p.offer={salary:200};p.joinedDay=1;
+      if(window.Mindset) Mindset.onJoin(c,p);
+    });
+    state.page=q.get('page')||'projects';
+    if(state.page==='analytics'&&q.get('data')==='multi'){
+      var makeProduct=function(id,name,offset,scale){
+        var stats=[];
+        for(var d=12;d<=24;d++)stats.push({day:d,newUsers:Math.round((18+d-offset)*scale),totalUsers:Math.round((320+(d-12)*38)*scale),dau:Math.round((105+(d-12)*11)*scale),retention7d:42+offset,satisfaction:74+offset,daysSinceLaunch:d-11});
+        return {id:id,name:name,category:{id:'work',name:'企业与效率'},audience:{id:'sales',name:'一线销售'},latestLaunch:{day:11,version:'V1.0 正式上线',users:Math.round(320*scale),retention:42+offset,satisfaction:74+offset},dailyStats:stats,milestones:{users_100:{day:12},users_500:{day:18}},voices:[{day:24,text:'核心流程比之前顺畅很多。',sentiment:'positive'},{day:23,text:'希望下一版补上批量处理。',sentiment:'neutral'}],voiceEvents:[]};
+      };
+      c.day=24;c.products=[makeProduct('p1','展语',0,1),makeProduct('p2','星途',3,1.65),makeProduct('p3','剧场',-2,.72)];c.product=c.products[2];state.analyticsProductId='all';
+    }
+    var kind=q.get('kind');
+    if(kind){state.inspectProjectKind=kind;}
+    var accepted=q.get('accept');
+    if(accepted && Project.catalog[accepted] && !c.projects.some(function(p){return p.kind===accepted;})){
+      Project.start(c,people,accepted);
+      state.inspectProjectKind=accepted;
+    }
+    // 招聘页：把 0 号候选人设为指定状态并选中（?page=interns&cand=已发Offer）
+    if(q.get('cand')){
+      var p0=people[0];
+      p0.revealed=true;p0.state=q.get('cand');
+      state.person=p0.id;
+      state.channel=(p0.channel||'hr');
+    }
+    // 把玩家自己安排进某任务的席位：?pseat=feedback:0  (kind:taskIndex)
+    if(q.get('pseat')){
+      var ps=q.get('pseat').split(':');
+      var pr=c.projects.find(function(x){return x.kind===ps[0];});
+      if(pr && pr.tasks[+ps[1]||0]){
+        var tt=pr.tasks[+ps[1]||0];
+        try{ Project.assignSeat(c,people,tt.id,(tt.seats&&tt.seats[0]&&tt.seats[0].id)||1,'player'); }
+        catch(err){
+          var pre=document.createElement('pre');
+          pre.style.cssText='position:fixed;left:0;top:0;z-index:9999;background:#000;color:#f66;font-size:13px;padding:6px';
+          pre.textContent='[PSEAT-ERROR] '+err.message+' | task='+tt.name+' status='+tt.status;
+          document.body.appendChild(pre);
+        }
+      }
+    }
+    render();
+
+    // 自检模式：验证「点左侧项目卡片后，项目任务池不会跳回顶部」
+    // 用法：?selftest=1  然后 chrome --dump-dom 抓 SELFTEST 那行
+    if(q.get('selftest')){
+      var box=document.querySelector('.project-sidebar');
+      var target=+(q.get('scroll')||320);
+      box.scrollTop=target;
+      var before=box.scrollTop;
+      var card=document.querySelector('.project-nav-card[data-kind="'+((q.get('click')||'metrics'))+'"]');
+      if(card) card.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));
+      requestAnimationFrame(function(){
+        var after=document.querySelector('.project-sidebar').scrollTop;
+        var out=document.createElement('pre');
+        out.id='selftest-out';
+        out.style.cssText='position:fixed;left:0;bottom:0;z-index:9999;background:#000;color:#0f0;font-size:14px;padding:6px';
+        out.textContent='SELFTEST before='+before+' after='+after+' pass='+(before>0&&after===before);
+        document.body.appendChild(out);
+      });
+    }
+  }catch(e){
+    document.getElementById('app').innerHTML='<pre style="color:#c00">'+(e&&e.stack||e)+'</pre>';
+  }
+})();
+</script>
+</body></html>

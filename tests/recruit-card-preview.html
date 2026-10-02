@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="../dist/">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="visual-v2.css"><link rel="stylesheet" href="career.css"><link rel="stylesheet" href="recruit-card.css">
+</head><body><dialog id="modal"></dialog>
+<script src="internPool.js"></script><script src="career.js"></script><script src="career-ui.js"></script>
+<script>
+const people=InternPool.buildTalentPool(),state={career:Career.init(people)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const avatar=(p,cls='')=>{
+  let portId;
+  let isPl = false;
+  if(!p || !Number.isInteger(p.id) || p.isPlayer){
+    isPl = true;
+    const gender = p?.gender || state.career?.player?.gender || state.setup?.gender || '男';
+    portId = gender === '女' ? 30 : 32;
+  } else {
+    portId = p.portraitId !== undefined ? p.portraitId : (p.id % window.InternPool.PORTRAIT_GENDERS.length);
+  }
+  const sheetIdx = Math.floor(portId / 6);
+  const sheetNumber = (window.InternPool?.PORTRAIT_SHEETS && window.InternPool.PORTRAIT_SHEETS[sheetIdx]) || 1;
+  const sheet = sheetNumber === 1 ? 'assets/portraits.png?v=0.5.3' : `assets/portraits_${sheetNumber}.png?v=0.5.3`;
+  const localId = portId % 6;
+  const px = (localId % 3) * 50;
+  const py = localId < 3 ? 0 : 100;
+  const label = isPl ? (p?.name || state.career?.player?.name || '你') : (p?.name || '');
+  return `<span class="avatar portrait ${isPl ? 'player-avatar ' : ''}${cls}" role="img" aria-label="${esc(label)}的立绘"><span class="portrait-art" style="background-image:url('${sheet}');--px:${px}%;--py:${py}%"></span></span>`;
+};
+const modal=(a,b,c,opts)=>{const el=document.getElementById('modal');el.className=opts.cls;el.innerHTML=opts.customContent;if(!el.open)el.showModal();};
+Career.recruit(state.career,people,'hr');
+const ids=Career.activeCandidates(state.career,people).map(p=>p.id);
+people[ids[0]].portraitId=1;people[ids[0]].name='沈景年';people[ids[0]].role='AI 体验设计实习生';people[ids[0]].school='中国传媒大学';people[ids[0]].major='交互设计';people[ids[0]].tag='体验极客';
+// Reproduce delayed delivery: close day advancement and immediately reuse dialog.
+modal('','','',{cls:'',customContent:'日程推进完成'});
+state.dayAdvance={};
+state.pendingRecruitReveal={channel:'hr',ids};
+handleCareerAction('career-advance-continue',{});
+const render=()=>{};
+if(new URLSearchParams(location.search).has('summary')){
+  const galleryIds=people.slice(0,6).map(p=>{p.revealed=true;p.state='人才池';return p.id;});
+  state.recruitReveal={channel:'social',ids:galleryIds,index:galleryIds.length,flipped:false,intro:false};
+  openRecruitmentReveal();
+}
+document.addEventListener('click',e=>{
+  const target=e.target.closest('[data-action]');
+  if(target?.dataset.action==='career-reveal-next'||target?.dataset.action==='career-gallery-scroll')handleCareerAction(target.dataset.action,target.dataset);
+});
+</script></body></html>

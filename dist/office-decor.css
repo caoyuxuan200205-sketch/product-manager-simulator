@@ -1,0 +1,64 @@
+/* Floor overlays never intercept map input and stay below all animated actors. */
+.office-decor-floor{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
+.office-decor-outline{fill:none;stroke:none;vector-effect:non-scaling-stroke}
+.office-decor-floor.is-editing[data-category="floor"] .office-decor-floor-outline,.office-decor-floor.is-editing[data-category="desk"] .office-decor-desk-outline{stroke:#e1aa4f;stroke-width:1.5;stroke-dasharray:5 4}
+.office-decorating .office-people-panel{display:none}
+.office-decorating .office-elevator{visibility:hidden}
+.office-decorating .office-seat,.office-decorating .office-player-hit{visibility:hidden!important}
+.office-decor-picker{position:absolute;inset:0;z-index:6;pointer-events:none}
+.office-decor-picker[hidden]{display:none}
+.office-decor-pod-hit{position:absolute;pointer-events:auto;display:grid;place-items:center;padding:0!important;border:0!important;border-radius:0!important;background:#b99e6920;cursor:pointer;line-height:1.3;color:#fffef5}
+.office-decor-pod-hit:hover,.office-decor-pod-hit:focus-visible{background:#e8c17633}
+.office-decor-pod-hit[aria-pressed="true"]{background:#dcaa5226}
+.office-decor-pod-hit>span{pointer-events:none;padding:6px 11px;background:#39543ce8;border:1px solid #ebd3a8;border-radius:6px;font-size:12px;box-shadow:0 3px 9px #21382838}
+.office-decor-pod-hit[aria-pressed="true"]>span{background:#8b662c}
+.office-decor-pod-hit small{display:block;font-size:9px;opacity:.85}
+.office-decor-pods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:12px 0}
+.office-decor-pods button{padding:6px 3px;background:#f2f5ed;border:1px solid #dce4d5;border-radius:6px;font-size:11px;color:#607353}
+.office-decor-pods button[aria-pressed="true"]{background:#35634e;border-color:#35634e;color:#fff}
+.office-decor-pods small{display:block;font-size:9px;opacity:.75}
+.office-decor-target{font-size:11px;color:#8a6a35;margin:10px 0}
+.office-decor-apply-all{width:100%;padding:8px;border:1px dashed #a4b49a;border-radius:7px;background:#f4f7ee;color:#60734e;font-size:11px}
+.office-toolbar>.office-decor-toggle{white-space:nowrap;display:block}
+.office-toolbar>.office-decor-toggle[aria-expanded="true"]{background:#35634e;color:#fff;border-color:#35634e!important}
+.office-decor-toggle:disabled{opacity:.5;cursor:not-allowed}
+.office-decor-panel{position:absolute;right:22px;top:82px;z-index:16;width:320px;max-width:calc(100% - 32px);max-height:calc(100% - 158px);overflow:auto;box-sizing:border-box;padding:20px;background:#fffefbf5;backdrop-filter:blur(12px);border:1px solid #dae2d5;border-radius:14px;box-shadow:0 16px 48px #20392b24;line-height:1.6;color:#354d3d}
+.office-decor-panel[hidden]{display:none}
+.office-decor-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.office-decor-heading small{font-size:10px;letter-spacing:1px;color:#86947c}
+.office-decor-heading h2{margin:3px 0;font-size:17px}
+.office-decor-heading button{padding:4px 9px;font-size:20px;color:#7b8974}
+.office-decor-intro{font-size:11px;color:#7c8875;margin:12px 0 17px}
+.office-decor-tabs{display:flex;gap:4px;background:#edf1e7;padding:4px;border-radius:8px;margin-top:14px}
+.office-decor-tabs button{flex:1;padding:7px 4px;border-radius:5px;font-size:11px;color:#7a8971}
+.office-decor-tabs button[aria-pressed="true"]{background:#fffefb;color:#35634e;box-shadow:0 1px 5px #293d3020;font-weight:600}
+.office-decor-changes{margin:0 0 10px;font-size:10px;color:#967440}
+.office-decor-materials{display:grid;gap:9px}
+.office-decor-materials button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:11px 10px;border:1px solid #e3e8dc;border-radius:9px;background:#fafbf7;color:#4a6141}
+.office-decor-materials button:hover{background:#f1f5e9;border-color:#acbfa0}
+.office-decor-materials button[aria-pressed="true"]{background:#edf4e6;border-color:#6e9562;box-shadow:0 0 0 1px #6e956224}
+.office-decor-materials strong{display:block;font-size:12px;font-weight:600}
+.office-decor-materials small{display:block;margin-top:3px;font-size:10px;color:#85947b}
+.office-decor-swatch{width:38px;height:38px;flex-shrink:0;border-radius:7px;border:1px solid #26352718;background-color:#d3d1ca}
+.office-decor-swatch.stone{background:linear-gradient(125deg,#e3e0d8,#bbbcb7)}
+.office-decor-swatch.oak{background:repeating-linear-gradient(90deg,#d7bc8f 0 10px,#c5a774 10px 11px,#e1c99f 11px 22px)}
+.office-decor-swatch.terrazzo{background:radial-gradient(ellipse at 20% 30%,#b6b7ad 0 1px,transparent 2px),radial-gradient(ellipse at 70% 70%,#8f958d 0 1px,transparent 2px),#656c65;background-size:11px 13px,17px 19px,auto}
+.office-decor-swatch.office-gray{background:repeating-linear-gradient(105deg,#b8b8b4 0 2px,#c5c4c0 2px 5px,#aeafac 5px 6px)}
+.office-decor-swatch.warm-greige{background:repeating-linear-gradient(90deg,#aaa298 0 2px,#b9b0a5 2px 5px,#9f988f 5px 6px)}
+.office-decor-swatch.charcoal-module{background:repeating-linear-gradient(0deg,#454a49 0 3px,#535756 3px 6px),repeating-linear-gradient(90deg,#0000 0 9px,#757a7828 9px 10px)}
+.office-decor-swatch.bluegray-herringbone{background:repeating-linear-gradient(45deg,#71808b 0 2px,#87939b 2px 5px,#697883 5px 6px)}
+.office-decor-swatch.standard{background:linear-gradient(155deg,#f3f2eb 0 55%,#c7ad88 56% 77%,#5f655e 78%)}
+.office-decor-swatch.walnut{background:repeating-linear-gradient(155deg,#78553d 0 5px,#694933 6px 8px,#866046 9px 14px);border-bottom:9px solid #353a38;border-right:2px solid #bfa374}
+.office-decor-swatch.nordic{background:repeating-linear-gradient(155deg,#ead7b8 0 5px,#f1e4cb 6px 12px);border-bottom:9px solid #eee9dd;border-right:2px solid #d4c8b4}
+.office-decor-swatch.tech{background:linear-gradient(155deg,#343b3e 0 52%,#161b1e 53% 78%,#aeb6b8 79% 82%,#22292c 83%);border-bottom:9px solid #101416}
+.office-decor-swatch.taupe{background:linear-gradient(155deg,#aaa093 0 55%,#776b5d 56% 77%,#b46f45 78%);border-bottom:9px solid #594c42;border-right:2px solid #8b7663}
+.office-decor-check{margin-left:auto;color:#547c43;font-size:15px}
+.office-decor-status{font-size:11px;color:#5c7751;min-height:36px;margin:16px 0 8px}
+.office-decor-note{font-size:10px;color:#8a957f;line-height:1.8;padding-top:10px;border-top:1px solid #e8ecdf}
+.office-decor-footer{display:flex;gap:6px;margin-top:16px}
+.office-decor-footer button{padding:8px 10px;border:1px solid #dce3d3;border-radius:7px;font-size:11px;color:#6e7d61}
+.office-decor-footer .office-decor-confirm{margin-left:auto;background:#35634e;border-color:#35634e;color:#fff}
+.office-decor-footer button:disabled{opacity:.45;cursor:wait}
+.office-decor-panel button:focus-visible,.office-decor-toggle:focus-visible{outline:2px solid #c99c4d;outline-offset:3px}
+@media(max-width:1100px){.office-toolbar:has(.office-decor-toggle){gap:6px}.office-toolbar:has(.office-decor-toggle) .office-floor-name{display:none}}
+@media(max-width:700px){.office-decor-panel{right:12px;top:114px;max-height:calc(100% - 185px)}.office-toolbar:has(.office-decor-toggle){flex-wrap:wrap;max-width:calc(100% - 32px)}.office-toolbar:has(.office-decor-toggle) .office-clear{display:none}}

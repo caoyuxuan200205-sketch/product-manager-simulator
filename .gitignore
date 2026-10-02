@@ -1,0 +1,24 @@
+# Only include the game and its development tools at the repository root.
+# Unrelated documents, OCR work, screenshots and temporary outputs stay local.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/dist/
+!/tests/
+!/tools/
+
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.log
+.DS_Store
+Thumbs.db
+.shots/
+playwright-report/
+test-results/

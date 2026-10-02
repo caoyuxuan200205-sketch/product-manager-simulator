@@ -1,0 +1,306 @@
+{
+  "name": "白沐川",
+  "portraitId": 168,
+  "version": 1,
+  "image": "atlas-v1.png",
+  "width": 1024,
+  "height": 1536,
+  "frames": [
+    {
+      "row": 0,
+      "col": 0,
+      "sx": 84,
+      "sy": 16,
+      "sw": 118,
+      "sh": 231,
+      "anchorX": 63.13,
+      "height": 80
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "sx": 330,
+      "sy": 16,
+      "sw": 121,
+      "sh": 230,
+      "anchorX": 56.99,
+      "height": 80
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "sx": 588,
+      "sy": 15,
+      "sw": 122,
+      "sh": 232,
+      "anchorX": 62.14,
+      "height": 80
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "sx": 839,
+      "sy": 15,
+      "sw": 120,
+      "sh": 232,
+      "anchorX": 57.62,
+      "height": 80
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "sx": 77,
+      "sy": 262,
+      "sw": 120,
+      "sh": 239,
+      "anchorX": 61.8,
+      "height": 80
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "sx": 328,
+      "sy": 262,
+      "sw": 117,
+      "sh": 238,
+      "anchorX": 57.72,
+      "height": 80
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "sx": 582,
+      "sy": 262,
+      "sw": 119,
+      "sh": 238,
+      "anchorX": 60.56,
+      "height": 80
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "sx": 838,
+      "sy": 262,
+      "sw": 119,
+      "sh": 239,
+      "anchorX": 58.18,
+      "height": 80
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "sx": 75,
+      "sy": 512,
+      "sw": 123,
+      "sh": 256,
+      "anchorX": 61.95,
+      "height": 80
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "sx": 325,
+      "sy": 513,
+      "sw": 123,
+      "sh": 255,
+      "anchorX": 60.28,
+      "height": 80
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "sx": 579,
+      "sy": 513,
+      "sw": 126,
+      "sh": 255,
+      "anchorX": 62.72,
+      "height": 80
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "sx": 833,
+      "sy": 513,
+      "sw": 125,
+      "sh": 255,
+      "anchorX": 61.99,
+      "height": 80
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "sx": 81,
+      "sy": 768,
+      "sw": 125,
+      "sh": 239,
+      "anchorX": 68.84,
+      "height": 80
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "sx": 327,
+      "sy": 768,
+      "sw": 132,
+      "sh": 241,
+      "anchorX": 69.61,
+      "height": 80
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "sx": 581,
+      "sy": 768,
+      "sw": 129,
+      "sh": 243,
+      "anchorX": 70.16,
+      "height": 80
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "sx": 835,
+      "sy": 768,
+      "sw": 133,
+      "sh": 242,
+      "anchorX": 69.06,
+      "height": 80
+    },
+    {
+      "row": 4,
+      "col": 0,
+      "sx": 81,
+      "sy": 1024,
+      "sw": 129,
+      "sh": 256,
+      "anchorX": 47.82,
+      "height": 66
+    },
+    {
+      "row": 4,
+      "col": 1,
+      "sx": 338,
+      "sy": 1024,
+      "sw": 127,
+      "sh": 256,
+      "anchorX": 47.77,
+      "height": 66
+    },
+    {
+      "row": 4,
+      "col": 2,
+      "sx": 571,
+      "sy": 1028,
+      "sw": 126,
+      "sh": 252,
+      "anchorX": 73.46,
+      "height": 66
+    },
+    {
+      "row": 4,
+      "col": 3,
+      "sx": 847,
+      "sy": 1027,
+      "sw": 123,
+      "sh": 253,
+      "anchorX": 51.77,
+      "height": 66
+    },
+    {
+      "row": 5,
+      "col": 0,
+      "sx": 70,
+      "sy": 1280,
+      "sw": 124,
+      "sh": 238,
+      "anchorX": 64.07,
+      "height": 80
+    },
+    {
+      "row": 5,
+      "col": 1,
+      "sx": 332,
+      "sy": 1280,
+      "sw": 121,
+      "sh": 237,
+      "anchorX": 58.78,
+      "height": 80
+    },
+    {
+      "row": 5,
+      "col": 2,
+      "sx": 572,
+      "sy": 1280,
+      "sw": 126,
+      "sh": 236,
+      "anchorX": 63.94,
+      "height": 80
+    },
+    {
+      "row": 5,
+      "col": 3,
+      "sx": 842,
+      "sy": 1280,
+      "sw": 130,
+      "sh": 235,
+      "anchorX": 63.51,
+      "height": 80
+    }
+  ],
+  "animations": {
+    "walk": {
+      "southwest": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "southeast": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "northwest": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "northeast": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "frameMs": 155
+    },
+    "seated": {
+      "southeast": [
+        16,
+        17
+      ],
+      "northwest": [
+        18
+      ],
+      "northeast": [
+        19
+      ],
+      "frameMs": 550
+    },
+    "drink": {
+      "southwest": [
+        20
+      ],
+      "southeast": [
+        21
+      ],
+      "northwest": [
+        22
+      ],
+      "northeast": [
+        23
+      ]
+    }
+  }
+}

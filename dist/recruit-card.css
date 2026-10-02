@@ -1,0 +1,136 @@
+/* Full-bleed portraits use one exact 2:3 cell from the existing 3x2 sprite sheets. */
+dialog.recruit-reveal-dialog{max-height:calc(100dvh - 24px);overflow-y:auto}
+dialog.recruit-summary-dialog{width:min(1360px,calc(100vw - 32px))}
+.recruit-summary{position:relative;margin:4px 0 2px}
+.recruit-summary-rail{
+  display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 42px)/4);gap:14px;
+  overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;
+  scrollbar-width:thin;scrollbar-color:#8ea9d1 transparent;padding:12px 4px 18px;
+}
+.recruit-summary-rail:focus-visible{outline:2px solid #7da5e7;outline-offset:5px;border-radius:12px}
+.recruit-summary-card{
+  position:relative;aspect-ratio:2/3;min-width:0;overflow:hidden;scroll-snap-align:start;
+  border-radius:14px;background:#102336;box-shadow:0 16px 30px #0b1b3430;
+  animation:talent-summary-deal .58s cubic-bezier(.16,.8,.24,1) both;
+}
+.recruit-summary-card:nth-child(2){animation-delay:.07s}
+.recruit-summary-card:nth-child(3){animation-delay:.14s}
+.recruit-summary-card:nth-child(4){animation-delay:.21s}
+.recruit-summary-card:nth-child(n+5){animation-delay:.28s}
+.recruit-summary-card>.recruit-flip-front{display:block!important;position:absolute;inset:0;padding:0;overflow:hidden;transform:none!important;border-radius:14px}
+.recruit-summary-card .recruit-card-edition{inset:15px 15px auto}
+.recruit-summary-card .recruit-card-identity{left:16px;right:16px;bottom:18px}
+.recruit-summary-card .recruit-card-identity h3{font-size:clamp(22px,2vw,30px);margin-bottom:7px}
+.recruit-summary-card .recruit-card-specialty{margin-bottom:7px}
+.recruit-summary-card .recruit-card-rule{margin:10px 0 8px}
+.recruit-summary-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 0;color:#748aa7;font-size:11px}
+.recruit-summary-controls button{width:38px;height:34px;padding:0;font-size:17px}
+@keyframes talent-summary-deal{from{opacity:0;transform:translateY(20px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+.recruit-reveal .recruit-flip-stage{min-height:462px;padding:16px 0 22px;overflow:visible}
+.recruit-reveal .recruit-flip-card.single{width:min(288px,100%);height:auto;min-height:0;aspect-ratio:2/3;flex-shrink:0}
+.recruit-reveal .recruit-flip-card.single.is-open{animation:talent-card-unseal .8s cubic-bezier(.16,.8,.24,1) both}
+.recruit-reveal .recruit-flip-card.single.is-open .recruit-flip-back{display:none}
+.recruit-reveal .recruit-flip-card.single.is-open .recruit-flip-front{
+  display:block!important;padding:0;overflow:hidden;border-radius:16px;
+  border:1px solid #c4b293;background:#102336;
+  box-shadow:0 24px 46px #0b1b3442,0 4px 12px #0b1b3426;
+}
+.recruit-reveal .recruit-flip-front:before{
+  content:'';position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,#07172945,transparent 25%,transparent 42%,#07152578 60%,#071525ed 84%,#071525 100%);
+}
+.recruit-reveal .recruit-flip-front:after{
+  content:'';position:absolute;inset:8px;z-index:4;border:1px solid #e7d2a849;
+  border-radius:10px;pointer-events:none;
+}
+.recruit-reveal .recruit-flip-front .avatar.portrait.recruit-full-portrait{
+  position:absolute;inset:0;display:block;width:100%;height:100%;margin:0;
+  border:0;border-radius:0;box-shadow:none;background:#273d4c;z-index:0;
+}
+.recruit-reveal .recruit-full-portrait .portrait-art{
+  position:absolute;inset:0;width:100%;height:100%;transform:none;
+  background-size:300% 200%;background-position:var(--px) var(--py);background-repeat:no-repeat;
+}
+.recruit-card-edition{position:absolute;inset:22px 22px auto;z-index:3;display:flex;justify-content:space-between;align-items:center;color:#f7ebd0;text-shadow:0 1px 8px #0008}
+.recruit-card-edition span:first-child{font-size:9px;font-weight:600;letter-spacing:.23em}
+.recruit-card-edition span:last-child{font-size:17px}
+.recruit-card-identity{position:absolute;bottom:27px;left:25px;right:25px;z-index:3;text-align:left;color:#fff}
+.recruit-card-specialty{display:inline-block;font-size:9px;font-weight:600;letter-spacing:.14em;color:#e6cf9f;margin-bottom:10px}
+.recruit-card-identity h3{font-family:"STSong","SimSun","Noto Serif SC",serif;font-size:34px;font-weight:600;line-height:1.18;letter-spacing:.12em;margin:0 0 10px;color:#fffaf0;text-shadow:0 2px 14px #0004;overflow-wrap:anywhere}
+.recruit-reveal .recruit-card-identity p{font-size:12px;font-weight:500;line-height:1.55;letter-spacing:.035em;color:#eef2f7;margin:0}
+.recruit-card-rule{height:1px;width:38px;background:#d2b67e;margin:15px 0 12px}
+.recruit-reveal .recruit-card-identity small{display:block;font-size:11px;color:#dae1ec;line-height:1.5;margin:0}
+.recruit-card-major{display:block;font-size:10px;line-height:1.5;color:#aab9cb;margin-top:3px}
+@keyframes talent-card-unseal{from{opacity:.25;transform:perspective(1100px) rotateY(-78deg) translateY(8px)}to{opacity:1;transform:perspective(1100px) rotateY(0) translateY(0)}}
+@media(max-width:620px){.recruit-reveal .recruit-flip-stage{min-height:0;padding:18px 0}.recruit-reveal .recruit-flip-card.single{width:min(264px,100%)}.recruit-card-identity h3{font-size:31px}}
+@media(max-width:900px){.recruit-summary-rail{grid-auto-columns:calc((100% - 28px)/3)}}
+@media(max-width:620px){.recruit-summary-rail{grid-auto-columns:min(78%,250px);gap:12px}.recruit-summary-controls span{display:none}.recruit-summary-card .recruit-card-identity h3{font-size:27px}}
+@media(prefers-reduced-motion:reduce){.recruit-reveal .recruit-flip-card.single.is-open,.recruit-summary-card{animation:none}}
+
+/* A single, visual-only shuffle before the player opens the first dossier. */
+.recruit-reveal .recruit-flip-card.single.is-open{cursor:pointer}
+.recruit-reveal .recruit-flip-card.single.is-open:focus-visible{outline:2px solid #c9ac73;outline-offset:5px;border-radius:16px}
+.recruit-reveal.is-card-leaving .recruit-flip-card.single{animation:talent-card-leave .32s cubic-bezier(.4,0,.8,.3) both}
+.recruit-reveal.is-card-arriving .recruit-flip-card.single,
+.recruit-reveal.is-card-arriving .recruit-finish{animation:talent-card-arrive .44s cubic-bezier(.16,.8,.24,1) both}
+.recruit-reveal.is-card-leaving footer,.recruit-reveal.is-card-arriving footer{opacity:.55}
+@keyframes talent-card-leave{from{opacity:1;transform:translateX(0) scale(1) rotate(0)}to{opacity:0;transform:translateX(-68px) translateY(12px) scale(.92) rotate(-7deg)}}
+@keyframes talent-card-arrive{from{opacity:0;transform:translateX(68px) translateY(12px) scale(.94) rotate(7deg)}to{opacity:1;transform:translateX(0) translateY(0) scale(1) rotate(0)}}
+@media(prefers-reduced-motion:reduce){
+  .recruit-reveal.is-card-leaving .recruit-flip-card.single,
+  .recruit-reveal.is-card-arriving .recruit-flip-card.single,
+  .recruit-reveal.is-card-arriving .recruit-finish{animation:none}
+}
+.recruit-reveal.is-entering{animation:talent-room-enter .6s ease-out both}
+.recruit-entrance-deck{position:absolute;inset:16px 0 22px;display:grid;place-items:center;pointer-events:none;--spread:clamp(32px,9vw,92px)}
+.recruit-shuffle-card{
+  position:absolute;width:min(288px,100%);aspect-ratio:2/3;border-radius:16px;
+  border:1px solid #91afe4;background:linear-gradient(145deg,#122648,#284b86 55%,#142c53);
+  box-shadow:0 18px 30px #12254730,inset 0 0 0 8px #b9d0ef0a;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:#d9c69f;animation:talent-deck-shuffle 2.2s cubic-bezier(.4,0,.2,1) both;
+}
+.recruit-shuffle-card:before{content:'';position:absolute;inset:10px;border:1px solid #b8ccec65;border-radius:9px}
+.recruit-shuffle-card:after{content:'';position:absolute;inset:20px;border:1px solid #d9c69f30;border-radius:3px}
+.recruit-shuffle-card span{font-size:8px;font-weight:700;letter-spacing:.2em;color:#c4d5ee}
+.recruit-shuffle-card b{font-size:38px;font-weight:400;margin:20px 0}
+.recruit-shuffle-card small{font-size:8px;letter-spacing:.25em;color:#c4d5ee}
+.recruit-reveal.is-entering .recruit-flip-card.single{pointer-events:none;cursor:wait;animation:talent-deck-lead 2.2s cubic-bezier(.4,0,.2,1) both}
+.recruit-reveal.is-entering .recruit-flip-back{animation:none!important}
+.recruit-reveal.is-entering .recruit-card-hint{animation:none;color:#8998ae}
+.recruit-reveal.is-entering .recruit-card-glow{animation:talent-deck-light 2.2s ease both}
+.recruit-reveal.is-ready .recruit-flip-card.single:after{
+  content:'';position:absolute;inset:0;z-index:5;border-radius:16px;pointer-events:none;
+  background:linear-gradient(115deg,transparent 25%,#e4ecff38 45%,#fff7dc66 50%,transparent 70%);
+  background-size:300% 100%;animation:talent-seal-sheen .8s ease-out both;
+}
+.recruit-reveal.is-ready .recruit-card-hint{animation:talent-ready-hint .65s ease-out both}
+@keyframes talent-room-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes talent-deck-shuffle{
+  0%{opacity:0;transform:translateY(42px) scale(.88) rotate(calc(var(--tilt) * .25))}
+  16%{opacity:1;transform:translate(calc(var(--side) * 10px),8px) scale(.96) rotate(calc(var(--tilt) * .35))}
+  38%{opacity:1;transform:translate(calc(var(--side) * var(--spread)),calc(var(--layer) * -8px)) scale(.96) rotate(var(--tilt))}
+  58%{opacity:1;transform:translate(calc(var(--side) * var(--spread) * -.75),-14px) scale(.97) rotate(calc(var(--tilt) * -.8))}
+  76%{opacity:1;transform:translate(calc(var(--side) * var(--spread) * .65),-4px) scale(.98) rotate(calc(var(--tilt) * .65))}
+  94%,100%{opacity:1;transform:translate(0,0) scale(1) rotate(0)}
+}
+@keyframes talent-deck-lead{
+  0%{opacity:0;transform:translateY(46px) scale(.88) rotate(-5deg)}
+  18%{opacity:1;transform:translateY(0) scale(.96) rotate(-3deg)}
+  38%{transform:translateY(-14px) scale(.97) rotate(3deg)}
+  58%{transform:translateY(7px) scale(.96) rotate(-4deg)}
+  76%{transform:translateY(-7px) scale(.98) rotate(2deg)}
+  94%,100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}
+}
+@keyframes talent-deck-light{0%{opacity:0;transform:scale(.65)}60%{opacity:.5;transform:scale(1.5)}100%{opacity:1;transform:scale(1)}}
+@keyframes talent-seal-sheen{from{background-position:100% 0;opacity:0}25%{opacity:1}to{background-position:0% 0;opacity:0}}
+@keyframes talent-ready-hint{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:620px){
+  .recruit-entrance-deck{inset:18px 0}
+  .recruit-shuffle-card{width:min(264px,100%)}
+}
+@media(prefers-reduced-motion:reduce){
+  .recruit-reveal.is-entering,.recruit-shuffle-card,.recruit-reveal.is-entering .recruit-flip-card.single,
+  .recruit-reveal.is-entering .recruit-card-glow,.recruit-reveal.is-ready .recruit-flip-card.single:after,
+  .recruit-reveal.is-ready .recruit-card-hint{animation:none}
+}

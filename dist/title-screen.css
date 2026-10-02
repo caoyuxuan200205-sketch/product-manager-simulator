@@ -1,0 +1,327 @@
+/* =========================================================
+   游戏开始界面 (Title / Start Screen) 样式
+   参考高质感互动叙事风格，深色科技背景、精美排版与金色强调
+========================================================= */
+
+.title-screen {
+  min-height: 100vh;
+  width: 100vw;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #070b13 url('assets/title_cover.jpg') right center / cover no-repeat fixed;
+  display: flex;
+  align-items: center;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #eaf1fb;
+}
+
+/* 渐变遮罩：柔和过渡，保证左侧文字高对比度同时让右侧写字楼场景生动呈现 */
+.title-screen::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #070b13 0%,
+    rgba(7, 11, 19, 0.94) 30%,
+    rgba(7, 11, 19, 0.65) 48%,
+    rgba(7, 11, 19, 0.1) 68%,
+    transparent 85%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.title-content {
+  position: relative;
+  z-index: 2;
+  width: min(560px, 44vw);
+  box-sizing: border-box;
+  margin-left: clamp(48px, 9.5vw, 160px);
+  padding: 42px 20px 42px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* 顶部小标签 */
+.title-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #dcb25f;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.title-eyebrow .dot {
+  opacity: 0.6;
+}
+
+.title-eyebrow .eyebrow-sep {
+  color: rgba(220, 178, 95, 0.45);
+  font-weight: 300;
+  margin: 0 4px;
+}
+
+/* 主标题 */
+.title-main-heading {
+  margin: 0 0 16px 0;
+  font-size: clamp(34px, 4vw, 44px);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  line-height: 1.25;
+  color: #f5f8fc;
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", "STSong", serif;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7);
+}
+
+.title-main-heading .quote-mark {
+  color: #dcb25f;
+  margin: 0 2px;
+}
+
+/* 故事与世界观叙事小引 */
+.title-story-intro {
+  margin-bottom: 22px;
+  font-size: 13px;
+  line-height: 1.85;
+  color: #8ca0b8;
+  font-weight: 400;
+}
+
+.title-story-intro p {
+  margin: 2px 0;
+}
+
+/* 游戏核心特色卡片组 */
+.title-features {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.feature-card {
+  background: rgba(14, 22, 35, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9px;
+  padding: 10px 15px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  transition: all 0.22s cubic-bezier(0.2, 0, 0, 1);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+}
+
+.feature-card:hover {
+  background: rgba(20, 31, 48, 0.88);
+  border-color: rgba(220, 178, 95, 0.35);
+  transform: translateX(4px);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+.feature-card .card-icon {
+  color: #dcb25f;
+  font-size: 13px;
+  margin-top: 1px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.feature-card .card-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.feature-card .card-content {
+  flex: 1;
+}
+
+.feature-card .card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #eaf1fb;
+  margin-bottom: 2px;
+  letter-spacing: 0.3px;
+}
+
+.feature-card .card-desc {
+  font-size: 11px;
+  color: #71849c;
+  line-height: 1.45;
+}
+
+/* 玩家姓名输入区域 */
+.title-input-section {
+  margin-bottom: 12px;
+}
+
+.title-input-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  color: #dcb25f;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+
+.title-input-group {
+  position: relative;
+  width: 100%;
+}
+
+.title-input-group input {
+  width: 100%;
+  box-sizing: border-box;
+  background: rgba(11, 17, 28, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: #f2f7ff;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  outline: none;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(10px);
+}
+
+.title-input-group input:focus {
+  border-color: #dcb25f;
+  background: rgba(14, 22, 36, 0.95);
+  box-shadow: 0 0 0 3px rgba(220, 178, 95, 0.2);
+}
+
+.title-input-group input::placeholder {
+  color: #53647b;
+}
+
+/* 主操作按钮：以我的名字 开始游戏 */
+.title-btn-start {
+  width: 100%;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #d8ab4e 0%, #be8d2e 100%);
+  color: #161205;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  padding: 14px 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 5px 22px rgba(216, 171, 78, 0.38);
+  transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+  margin-top: 5px;
+}
+
+.title-btn-start:hover {
+  background: linear-gradient(135deg, #e4b85d 0%, #c89635 100%);
+  box-shadow: 0 7px 28px rgba(216, 171, 78, 0.5);
+  transform: translateY(-1px);
+}
+
+.title-btn-start:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 12px rgba(216, 171, 78, 0.3);
+}
+
+.title-btn-start .arrow {
+  font-size: 16px;
+  transition: transform 0.2s ease;
+}
+
+.title-btn-start:hover .arrow {
+  transform: translateX(3px);
+}
+
+/* 次级操作：查看三个存档格 */
+.title-btn-saves {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 9px;
+  padding: 11px 18px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(14, 21, 33, 0.6);
+  color: #8c9fb6;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: all 0.2s ease;
+}
+
+.title-btn-saves:hover {
+  background: rgba(22, 33, 50, 0.85);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #e0ecfb;
+}
+
+.title-btn-saves svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* 底部状态与加载信息 */
+.title-footer-status {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #55677e;
+  letter-spacing: 0.5px;
+  padding: 0 2px;
+}
+
+.title-footer-status .status-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.title-footer-status .status-left svg {
+  width: 12px;
+  height: 12px;
+  color: #6eb79e;
+}
+
+.title-footer-status .status-percent {
+  font-weight: 600;
+  color: #dcb25f;
+}
+
+/* 移动端与较小屏幕适配 */
+@media (max-width: 900px) {
+  .title-screen {
+    background-position: center center;
+  }
+  .title-screen::before {
+    background: rgba(8, 13, 23, 0.92);
+  }
+  .title-content {
+    padding: 30px 20px;
+    width: 100%;
+  }
+  .title-main-heading {
+    font-size: 28px;
+  }
+}

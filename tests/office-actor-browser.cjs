@@ -1,0 +1,24 @@
+const {chromium}=require('C:/Users/24203/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+(async()=>{
+const b=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--disable-gpu']});
+const p=await b.newPage({viewport:{width:1600,height:1050}});const errors=[];p.on('pageerror',e=>errors.push(e.message));
+await p.goto('http://127.0.0.1:8765/dist/index.html');
+await p.evaluate(()=>{state.career=Career.init(people);state.page='office';Office.ensure(state.career,people);Office.assign(state.career,people,1,'A01','player');render();});
+await p.waitForFunction(()=>!document.querySelector('#office-player-hit').hidden);
+await p.evaluate(()=>OfficeActor.action('pause'));
+await p.screenshot({path:'.shots/player-arrival.png',animations:'disabled'});
+await p.evaluate(()=>{OfficeActor.action('pause');OfficeActor.advance(20000);OfficeActor.action('pause');});
+console.log('working',await p.evaluate(()=>OfficeActor.snapshot()));
+await p.screenshot({path:'.shots/player-working.png',animations:'disabled'});
+await p.evaluate(()=>{OfficeActor.action('pause');OfficeActor.action('water');OfficeActor.advance(2200);OfficeActor.action('pause');});
+await p.screenshot({path:'.shots/player-walking.png',animations:'disabled'});
+await p.evaluate(()=>{OfficeActor.action('pause');for(let i=0;i<400&&OfficeActor.snapshot().phase!=='drinking';i++)OfficeActor.advance(100);OfficeActor.action('pause');});
+await p.screenshot({path:'.shots/player-drinking.png',animations:'disabled'});
+console.log('drinking',await p.evaluate(()=>OfficeActor.snapshot()));
+await p.evaluate(()=>{OfficeActor.action('pause');OfficeActor.action('return');OfficeActor.advance(30000);OfficeActor.action('pause');});
+if(await p.evaluate(()=>OfficeActor.snapshot().phase)!=='working')throw Error('did not return');
+await p.locator('[data-office="labels"]').click();if(await p.evaluate(()=>OfficeActor.snapshot().phase)!=='working')throw Error('remount reset');
+await p.locator('[data-office="floor"][data-floor="2"]').click();if(!await p.locator('#office-player-hit').isHidden())throw Error('actor leaked into other floor');
+await p.locator('[data-page="team"]').click();if(await p.locator('.office-actor-layer').count())throw Error('actor still present on team page');
+console.log(JSON.stringify({errors,ok:true}));await b.close();if(errors.length)process.exitCode=1;
+})().catch(e=>{console.error(e);process.exit(1)});
