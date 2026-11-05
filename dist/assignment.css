@@ -49,3 +49,11 @@
   .assign-person{grid-template-columns:52px minmax(0,1fr) 72px}
   .assign-person .avatar.assign-portrait{width:52px!important;height:52px!important}
 }
+
+/* Consistent line icons for empty and locked assignment seats. */
+.project-task-card .ptc-seat-box .seat-icon{display:grid;place-items:center;width:32px;height:32px;margin:2px auto 5px;color:#9fbccc;font-size:0}
+.project-task-card .ptc-seat-box .seat-icon svg{width:25px;height:25px;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;fill:none;transition:color .18s ease,transform .18s ease}
+.project-task-card .ptc-seat-box.empty .seat-icon{color:#a8d5e5}
+.project-task-card .ptc-seat-box:is(:hover,:focus-visible) .seat-icon{color:#d8f4ff}
+.project-task-card .ptc-seat-box.empty:hover .seat-icon svg{transform:scale(1.08)}
+@media(prefers-reduced-motion:reduce){.project-task-card .ptc-seat-box .seat-icon svg{transition:none;transform:none}}

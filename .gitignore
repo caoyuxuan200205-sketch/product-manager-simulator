@@ -4,6 +4,8 @@
 !/.gitignore
 !/.gitattributes
 !/README.md
+!/AGENTS.md
+!/启动游戏.cmd
 !/dist/
 !/tests/
 !/tools/
@@ -22,3 +24,10 @@ Thumbs.db
 .shots/
 playwright-report/
 test-results/
+
+# ===== 桌面壳与 CI =====
+# 纳入桌面壳源码与图标（构建产物 release/ 仍排除）
+!/desktop/
+desktop/release/
+# 纳入 GitHub Actions 工作流
+!/.github/

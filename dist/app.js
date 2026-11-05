@@ -1,4 +1,4 @@
-const icons={home:'M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',chat:'M21 11a8 8 0 0 1-8 8H7l-4 3V11a9 9 0 0 1 18 0ZM7 10h10M7 14h6',calendar:'M4 5h16v16H4zM8 2v6M16 2v6M4 10h16M8 14h2M14 14h2M8 17h2',project:'M3 6h7l2 3h9v12H3zM3 6V3h7l2 3h8v3',people:'M16 21v-3a5 5 0 0 0-10 0v3M11 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8M19 10a3 3 0 0 0 0-6M19 14a4 4 0 0 1 3 4v3',cap:'m2 8 10-5 10 5-10 5L2 8Zm4 3v6c4 3 8 3 12 0v-6M22 8v8',chart:'M4 21V11h4v10M10 21V7h4v14M16 21V3h4v18',building:'M4 21V3h12v18M16 10h5v11M8 7h4M8 11h4M8 15h4M8 21v-3h4v3',settings:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2',sun:'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10M12 1v2M12 21v2M1 12h2M21 12h2M4 4l2 2M18 18l2 2M4 20l2-2M18 6l2-2',search:'M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14M15 15l6 6',arrow:'m9 5 7 7-7 7',plus:'M12 4v16M4 12h16',file:'M5 2h10l4 4v16H5zM14 2v5h5M8 12h8M8 16h8',link:'m9 15 6-6M8 16l-1 1a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0M16 8l1-1a4 4 0 0 1 6 6l-5 5a4 4 0 0 1-6 0',send:'m3 3 19 9-19 9 4-9-4-9Zm4 9h15',check:'m4 12 5 5L20 6',clock:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M12 6v6l4 2',bell:'M5 17h14l-2-3V9a5 5 0 0 0-10 0v5l-2 3ZM10 21h4',brief:'M3 7h18v14H3zM8 7V3h8v4M3 12h18M10 12v3h4v-3',tactics:'M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.5 2.5M16.5 16.5l2.5 2.5M5 19l2.5-2.5M16.5 7.5l2.5-2.5M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8',trophy:'M7 4h10v5a5 5 0 0 1-10 0V4ZM7 5H4v1a3 3 0 0 0 3 4M17 5h3v1a3 3 0 0 1-3 4M12 14v4M8 21h8M10 18h4'};
+const icons={home:'M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',chat:'M21 11a8 8 0 0 1-8 8H7l-4 3V11a9 9 0 0 1 18 0ZM7 10h10M7 14h6',calendar:'M4 5h16v16H4zM8 2v6M16 2v6M4 10h16M8 14h2M14 14h2M8 17h2',project:'M3 6h7l2 3h9v12H3zM3 6V3h7l2 3h8v3',tasks:'M9 3h6v3H9zM9 4H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2M8.5 12.5l2.5 2.5 4.5-4.5',people:'M16 21v-3a5 5 0 0 0-10 0v3M11 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8M19 10a3 3 0 0 0 0-6M19 14a4 4 0 0 1 3 4v3',cap:'m2 8 10-5 10 5-10 5L2 8Zm4 3v6c4 3 8 3 12 0v-6M22 8v8',chart:'M4 21V11h4v10M10 21V7h4v14M16 21V3h4v18',building:'M4 21V3h12v18M16 10h5v11M8 7h4M8 11h4M8 15h4M8 21v-3h4v3',settings:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2',sun:'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10M12 1v2M12 21v2M1 12h2M21 12h2M4 4l2 2M18 18l2 2M4 20l2-2M18 6l2-2',search:'M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14M15 15l6 6',arrow:'m9 5 7 7-7 7',plus:'M12 4v16M4 12h16',file:'M5 2h10l4 4v16H5zM14 2v5h5M8 12h8M8 16h8',link:'m9 15 6-6M8 16l-1 1a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0M16 8l1-1a4 4 0 0 1 6 6l-5 5a4 4 0 0 1-6 0',send:'m3 3 19 9-19 9 4-9-4-9Zm4 9h15',check:'m4 12 5 5L20 6',clock:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M12 6v6l4 2',bell:'M5 17h14l-2-3V9a5 5 0 0 0-10 0v5l-2 3ZM10 21h4',brief:'M3 7h18v14H3zM8 7V3h8v4M3 12h18M10 12v3h4v-3',tactics:'M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.5 2.5M16.5 16.5l2.5 2.5M5 19l2.5-2.5M16.5 7.5l2.5-2.5M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8',trophy:'M7 4h10v5a5 5 0 0 1-10 0V4ZM7 5H4v1a3 3 0 0 0 3 4M17 5h3v1a3 3 0 0 1-3 4M12 14v4M8 21h8M10 18h4',music:'M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',volume:'M11 5L6 9H2v6h4l5 4V5Zm4.5 3.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14'};
 const I=(n)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[n]||icons.grid}"/></svg>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -49,7 +49,7 @@ const PLAYER_BACKGROUNDS = {
     badge: '跨界逆袭'
   }
 };
-const navs=[['office','grid','办公楼层'],['messages','chat','消息'],['calendar','calendar','日程'],['projects','project','项目'],['hackathon','brief','赛事'],['tactics','tactics','战术'],['interns','cap','实习生招聘'],['team','people','团队'],['orgchart','building','公司'],['analytics','chart','数据']];
+const navs=[['office','grid','办公楼层'],['messages','chat','消息'],['calendar','calendar','日程'],['projects','project','项目'],['hackathon','brief','赛事'],['interns','cap','实习生招聘'],['orgchart','building','公司'],['tasks','tasks','任务'],['analytics','chart','数据'],['title','home','开始主页']];
 var state={
   page:'title',lastGamePage:'projects',playerName:'陈默',person:0,channel:'all',filter:'全部',catalogArchFilter:'all',catalogChannelFilter:'all',query:'',tab:'对话',contact:0,day:2,period:'本周',done:{},chats:{},notes:{},ratings:{},started:{},finished:{},messages:{},tasks:[{name:'梳理知识库问答的核心场景',owner:'你',type:'需求分析',stage:0},{name:'完成首轮用户访谈',owner:'你',type:'用户研究',stage:1},{name:'AI 助手首页交互方案',owner:'陈可 · 设计',type:'交互设计',stage:1},{name:'知识库检索效果评估',owner:'周予 · 研发',type:'技术验证',stage:2}],drafts:{},
   setup:{
@@ -66,27 +66,72 @@ if(typeof window !== 'undefined') window.state = state;
 
 const initialState=JSON.parse(JSON.stringify(state));
 
-const toast=(msg)=>{
-  const el=document.getElementById('toast');
-  if(!el)return;
+const toast=(msg,type)=>{
+  let el=document.getElementById('toast');
+  if(!el){
+    // 若 #toast 曾随 modal dialog 被一并移除，则在 body 中重建，保证后续提示可用
+    el=document.createElement('div');
+    el.id='toast';
+    el.setAttribute('role','status');
+    document.body.appendChild(el);
+  }
+  // showModal() 会把 dialog 提升到 Top Layer，body 里的 #toast 无论 z-index 多大都会被遮住；
+  // 因此若存在打开中的模态 dialog，就把 #toast 移入其中，确保提示浮在弹窗最上层可见。
+  const openDialog=document.querySelector('dialog[open]:not(.workspace-window):not(.message-window)');
+  const host=openDialog||document.body;
+  if(el.parentElement!==host)host.appendChild(el);
   el.textContent=msg;
   el.classList.add('show');
+  if(type==='error'||type==='err'||/失败|非法|打回|不能|错误|超限/.test(msg))window.SFX?.play('error');
+  else if(type==='warn'||type==='warning'||/超预算|风险|预警|警告|必须/.test(msg))window.SFX?.play('warning');
+  else window.SFX?.play('pop');
   clearTimeout(toast._timer);
-  toast._timer=setTimeout(()=>el.classList.remove('show'),2500);
+  toast._timer=setTimeout(()=>{
+    el.classList.remove('show');
+    // 隐藏后归还 body，避免 dialog 关闭/移除时把 toast 一起销毁
+    if(el.parentElement!==document.body)document.body.appendChild(el);
+  },2500);
 };
+
+// Reading surfaces pause a running workday and return it to its previous state
+// when the last surface closes. A pause the player made stays paused.
+let resumeClockAfterReading=false;
+let readingPausedDay=null;
+function pauseForReading(){
+  if(!state.career)return;
+  if(window.Career?.clockPause(state.career)){
+    resumeClockAfterReading=true;
+    readingPausedDay=state.career.day;
+    window.refreshOfficeClock?.();
+    window.persistCareer?.();
+  }
+}
+function resumeAfterReading(){
+  if(!resumeClockAfterReading||!state.career||state.page!=='office'||state.messageWindowOpen||document.querySelector('dialog[open]')||window.GuidanceFeedback?.active())return;
+  resumeClockAfterReading=false;
+  if(state.career.day!==readingPausedDay)return;
+  const clock=window.Career.clock(state.career);
+  if(clock.paused&&!(!clock.settled&&clock.minute>=1440))clock.paused=false;
+  window.refreshOfficeClock?.();
+  window.persistCareer?.();
+}
+document.addEventListener('close',()=>queueMicrotask(resumeAfterReading),true);
+window.resumeAfterReading=resumeAfterReading;
+window.pauseForReading=pauseForReading;
 
 const modal=(title,body,actions='',opts={})=>{
   const el=document.getElementById('modal');
   if(!el)return;
-  if(state.career&&window.Career?.clockPause(state.career)){window.refreshOfficeClock?.();window.persistCareer?.();}
-  el.className = opts.cls || '';
+  pauseForReading();
+  el.oncancel=null;
+  el.className = (opts.cls || '')+' event-surface';
   if(opts.customContent){
     el.innerHTML = opts.customContent;
   } else {
     el.innerHTML=`
       <div class="modal-default-inner">
         <div class="modal-header-row">
-          <h2>${title}</h2>
+          <div><span class="event-eyebrow">WORKPLACE EVENT</span><h2>${title}</h2></div>
           <button class="modal-close-icon-btn" data-action="close" aria-label="关闭" title="关闭窗口">✕</button>
         </div>
         <div class="modal-body-content">${body}</div>
@@ -94,7 +139,10 @@ const modal=(title,body,actions='',opts={})=>{
       </div>
     `;
   }
-  if(typeof el.showModal==='function'&&!el.open)el.showModal();
+  if(typeof el.showModal==='function'&&!el.open){
+    el.showModal();
+    window.SFX?.play('tap');
+  }
 };
 window.toast=toast;window.modal=modal;   // 显式暴露：const 声明不挂 window，跨模块 root.toast?.() 依赖此赋值
 
@@ -106,6 +154,9 @@ const avatar=(p,cls='')=>{
   } else if(!p || !Number.isInteger(p.id) || p.isPlayer){
     isPl = true;
     const gender = p?.gender || state.career?.player?.gender || state.setup?.gender || '男';
+    const appearanceId=p&&Object.prototype.hasOwnProperty.call(p,'appearanceId')?p.appearanceId:state.career?.player?.appearanceId;
+    const look=window.PlayerLooks?.get(appearanceId,gender);
+    if(look)return `<span class="avatar portrait player-avatar ${cls}" data-appearance-id="${look.id}" role="img" aria-label="${esc(p?.name||state.career?.player?.name||'你')}的立绘"><span class="portrait-art"><img class="player-look-sheet" src="${look.src}" alt="" draggable="false" style="left:-${look.left}%;transform:translateY(-${look.top}%)"></span></span>`;
     portId = gender === '女' ? 30 : 32;
   } else {
     portId = p.portraitId !== undefined ? p.portraitId : (p.id % window.InternPool.PORTRAIT_GENDERS.length);
@@ -114,7 +165,7 @@ const avatar=(p,cls='')=>{
   const sheetNumber = (window.InternPool?.PORTRAIT_SHEETS && window.InternPool.PORTRAIT_SHEETS[sheetIdx]) || 1;
   const isFile = typeof location !== 'undefined' && location.protocol === 'file:';
   const vQ = isFile ? '' : '?v=0.8.6';
-  const sheet = sheetNumber === 1 ? `assets/portraits.png${vQ}` : `assets/portraits_${sheetNumber}.png${vQ}`;
+  const sheet = sheetNumber === 1 ? `assets/portraits.webp${vQ}` : `assets/portraits_${sheetNumber}.webp${vQ}`;
   const localId = portId % 6;
   const px = (localId % 3) * 50;
   const py = localId < 3 ? 0 : 100;
@@ -126,240 +177,52 @@ const pill=(text,cls='')=>`<span class="pill ${cls}">${esc(text)}</span>`;
 const button=(text,action,cls='secondary',icon='')=>`<button class="${cls}" data-action="${action}">${icon?I(icon):''}${text}</button>`;
 
 function titlePage(){
-  return `
-  <div class="title-screen">
-    <div class="title-content">
-      <div class="title-eyebrow">
-        <span>LIGHTECH</span>
-        <span class="eyebrow-sep">/</span>
-        <span>AI 产品团队招募与决策模拟</span>
-      </div>
-
-      <h1 class="title-main-heading">燃烧吧！产品经理</h1>
-
-      <div class="title-story-intro">
-        <p>你作为向光科技 AI 产品组的负责人，正面临核心产品推进的关键节点。</p>
-        <p>从海量投递中筛选潜力新人，通过多轮追问核验真实经历与隐性动机。</p>
-        <p>辨识过度包装，提防秋招跑路，组建属于你的专属 AI 产品战队。</p>
-      </div>
-
-      <div class="title-features">
-        <div class="feature-card">
-          <span class="card-icon">⚡</span>
-          <div class="card-content">
-            <div class="card-title">${people.length} 位候选人 · 分批推荐</div>
-            <div class="card-desc">涵盖建筑学、产品设计、心理学等 26 类转行与科班专业池</div>
-          </div>
-        </div>
-        <div class="feature-card">
-          <span class="card-icon">⚡</span>
-          <div class="card-content">
-            <div class="card-title">三层身份解耦与隐性动机</div>
-            <div class="card-desc">简历表象与真实能力内核，结合抗压、野心与离职暗坑预警</div>
-          </div>
-        </div>
-        <div class="feature-card">
-          <span class="card-icon">⚡</span>
-          <div class="card-content">
-            <div class="card-title">动态面试质询系统</div>
-            <div class="card-desc">针对具体经历多轮深挖追问，现场推断破绽，提炼关键突破线索</div>
-          </div>
-        </div>
-        <div class="feature-card">
-          <span class="card-icon">⚡</span>
-          <div class="card-content">
-            <div class="card-title">团队全周期招募决策闭环</div>
-            <div class="card-desc">三大投递渠道、面试、Offer 回复、议价、入职与每日薪资</div>
-          </div>
-        </div>
-      </div>
-
-      ${(state.career && (typeof activeSlot !== 'undefined' && activeSlot)) ? `
-      <button class="title-btn-start" data-action="resume-game" style="margin-bottom:10px">
-        继续当前进度（第 ${state.career.day} 天 · ${esc(state.career.player?.name || state.playerName || '陈默')}） <span class="arrow">→</span>
-      </button>
-      <button class="title-btn-saves" data-action="new-game" style="margin-bottom:8px">
-        ${I('plus')} 定制背景 开启新档
-      </button>
-      ` : `
-      <button class="title-btn-start" data-action="start-game">
-        定制背景 开始生涯 <span class="arrow">→</span>
-      </button>
-      `}
-
-      <button class="title-btn-saves" data-action="view-saves">
-        ${I('file')} 查看三个存档格
-      </button>
-
-      <div class="title-footer-status">
-        <span class="status-left">${I('check')} 本地运行 · 自动保存进度</span>
-        <span class="status-percent">100%</span>
-      </div>
-    </div>
-  </div>
-  `;
+  return window.TitleScreen.render({
+    hasSave: Boolean(state.career && typeof activeSlot !== 'undefined' && activeSlot),
+    name: state.career?.player?.name || state.playerName || '陈默',
+    day: state.career?.day || 1,
+    gender: state.career?.player?.gender || '男'
+  });
 }
-
 function setupWizardPage(){
-  const setup = state.setup;
-  const compConfig = (window.InternPool?.COMPANY_TIERS && window.InternPool.COMPANY_TIERS[setup.companyTier]) || {
-    id: 'unicorn', name: '向光科技', tierName: 'B轮明星独角兽', cash: 10000, dailyCap: 600, badge: '独角兽', badgeColor: '#3075fa', desc: '明星AI独角兽，赛道黑马、融资充足。在青年人才中小有名气，名校与务实梯队均衡。', schoolWeights: { T0: 0.35, T1: 0.45, T2: 0.20 }
-  };
-  const bg = PLAYER_BACKGROUNDS[setup.backgroundId] || PLAYER_BACKGROUNDS.top985;
-  const companies = window.InternPool?.COMPANY_TIERS ? Object.values(window.InternPool.COMPANY_TIERS) : [];
-
-  return `
-  <div class="title-screen setup-screen">
-    <div class="setup-container">
-      <div class="title-eyebrow">
-        <span>LIGHTECH CAREER</span>
-        <span class="eyebrow-sep">/</span>
-        <span>产品经理建档 · 开启你的职业生涯</span>
-      </div>
-      <h1 class="setup-title">定制你的产品经理起点</h1>
-      <p class="setup-subtitle">选择入职的公司层次，并确立你的个人履历背景。公司层次将直接决定招募到的人才梯队与预算挑战，个人背景将赋予你独特的职场光环与初始优势。</p>
-
-      <div class="setup-grid">
-        <!-- 模块 1：公司层次选择 -->
-        <section class="setup-section">
-          <div class="setup-section-head">
-            <span class="setup-step-num">1</span>
-            <div>
-              <h2>选择入职公司层次</h2>
-              <p>影响招募候选人的高校梯队分布、薪资预期与起步预算</p>
-            </div>
-          </div>
-
-          <div class="company-tier-cards">
-            ${companies.map(c => {
-              const active = setup.companyTier === c.id;
-              return `
-              <div class="company-card ${active ? 'active' : ''}" data-action="setup-company" data-company-tier="${c.id}">
-                <div class="company-card-header">
-                  <span class="company-badge" style="background:${c.badgeColor}20;color:${c.badgeColor};border:1px solid ${c.badgeColor}60">${c.badge}</span>
-                  <strong>${esc(c.name)}</strong>
-                  <span class="company-tier-tag">${esc(c.tierName)}</span>
-                </div>
-                <p class="company-desc">${esc(c.desc)}</p>
-                ${c.prestigeFlavor?`<p class="company-flavor"><b>${esc(c.prestigeLabel||'')}</b> · ${esc(c.prestigeFlavor)}</p>`:''}
-                <div class="company-stats">
-                  <div><span>初始资金</span><strong>¥${c.cash.toLocaleString()}</strong></div>
-                  <div><span>日薪预算</span><strong>¥${c.dailyCap}</strong></div>
-                  <div><span>T0名校占比</span><strong>约 ${Math.round((c.schoolWeights?.T0 || 0.35) * 100)}%</strong></div>
-                  <div class="prestige-stat"><span>📣 初始声望</span><strong>${c.initialPrestige||0} <em>· 加分 ×${c.prestigeMultiplier||1.0}</em></strong></div>
-                </div>
-                ${active ? '<i class="check-icon">✓</i>' : ''}
-              </div>`;
-            }).join('')}
-          </div>
-        </section>
-
-        <!-- 模块 2：个人履历与背景 -->
-        <section class="setup-section">
-          <div class="setup-section-head">
-            <span class="setup-step-num">2</span>
-            <div>
-              <h2>确立个人履历背景</h2>
-              <p>定制你的性别、姓名与学校学历，获得专属职场特质光环</p>
-            </div>
-          </div>
-
-          <!-- 性别与姓名 -->
-          <div class="player-basic-row">
-            <div class="gender-selector">
-              <label class="setup-field-label">角色性别与形象</label>
-              <div class="gender-btn-group">
-                <button type="button" class="gender-btn ${setup.gender === '男' ? 'active' : ''}" data-action="setup-gender" data-gender="男">
-                  ${avatar({ isPlayer: true, gender: '男' }, 'mini-avatar')}
-                  <span>👨 职场男PM</span>
-                </button>
-                <button type="button" class="gender-btn ${setup.gender === '女' ? 'active' : ''}" data-action="setup-gender" data-gender="女">
-                  ${avatar({ isPlayer: true, gender: '女' }, 'mini-avatar')}
-                  <span>👩 职场女PM</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="name-field">
-              <label class="setup-field-label" for="wizard-name-input">姓名 / PLAYER NAME</label>
-              <input id="wizard-name-input" type="text" maxlength="10" value="${esc(setup.name)}" placeholder="输入你的姓名" autocomplete="off">
-            </div>
-          </div>
-
-          <!-- 学历背景卡片 -->
-          <label class="setup-field-label" style="margin-top:14px">学历档次与职场光环</label>
-          <div class="bg-cards-grid">
-            ${Object.values(PLAYER_BACKGROUNDS).map(b => {
-              const active = setup.backgroundId === b.id;
-              return `
-              <div class="bg-card ${active ? 'active' : ''}" data-action="setup-bg" data-bg-id="${b.id}">
-                <div class="bg-card-top">
-                  <span class="bg-badge">${b.badge}</span>
-                  <strong>${esc(b.name)}</strong>
-                </div>
-                <div class="bg-trait">
-                  <span class="trait-sparkle">✦</span>
-                  <strong>${esc(b.traitTitle)}</strong>：${esc(b.traitDesc)}
-                </div>
-                <small class="bg-default-school">默认：${esc(b.school)} · ${esc(b.major)}</small>
-                ${active ? '<i class="check-icon">✓</i>' : ''}
-              </div>`;
-            }).join('')}
-          </div>
-
-          <!-- 自定义学校与专业输入 -->
-          <div class="school-edit-row">
-            <div>
-              <label class="setup-field-label" for="wizard-school-input">毕业院校</label>
-              <input id="wizard-school-input" type="text" maxlength="20" value="${esc(setup.school)}" placeholder="输入毕业院校">
-            </div>
-            <div>
-              <label class="setup-field-label" for="wizard-major-input">所学专业</label>
-              <input id="wizard-major-input" type="text" maxlength="20" value="${esc(setup.major)}" placeholder="输入所学专业">
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <!-- 底部预览与确认 -->
-      <div class="setup-footer-bar">
-        <div class="setup-preview-card">
-          <div class="preview-avatar-box">
-            ${avatar({ isPlayer: true, gender: setup.gender }, 'preview-avatar')}
-          </div>
-          <div class="preview-info">
-            <strong>${esc(setup.name || (setup.gender === '女' ? '林舒' : '陈默'))} <span class="pill blue">${esc(bg.traitTitle)}</span></strong>
-            <p>${esc(setup.school || bg.school)} · ${esc(setup.major || bg.major)}</p>
-            <small>即将入职：<b style="color:#203e60">${esc(compConfig.name)}</b>（${esc(compConfig.tierName)}）</small>
-          </div>
-        </div>
-
-        <div class="setup-actions">
-          <button class="title-btn-saves" data-action="setup-cancel">${I('arrow')} 返回主页</button>
-          <button class="title-btn-start" data-action="setup-confirm">
-            确认档案 · 开启生涯 <span class="arrow">→</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-  `;
+  return window.CareerSetup.render(state.setup, Object.values(window.InternPool.COMPANY_TIERS), Object.values(PLAYER_BACKGROUNDS));
 }
-
-function startGame(){careerStart();}
+function startGame(){if(window.GamePurchase)window.GamePurchase.run(careerStart);else careerStart();}
 
 function refreshOfficeClock(){
+  window.InternShifts?.notify();
   const c=state.career,bar=document.querySelector('.office-time');
   if(!c||!bar)return;
   const t=Career.clock(c),time=bar.querySelector('#office-clock-label'),pause=bar.querySelector('#office-clock-pause'),speed=bar.querySelector('#office-clock-speed');
   if(time)time.textContent=Career.clockLabel(c);
-  if(pause){pause.textContent=t.paused?'▶':'Ⅱ';pause.setAttribute('aria-label',t.minute>=Career.WORK_END?'工作日已结束':t.paused?'继续时间':'暂停时间');pause.setAttribute('aria-pressed',String(t.paused));pause.disabled=t.minute>=Career.WORK_END;}
-  if(speed){speed.textContent=`${t.speed}×`;speed.setAttribute('aria-label',`当前 ${t.speed} 倍速，点击切换`);}
-  const fill=bar.querySelector('#office-clock-fill'),progress=Math.max(0,Math.min(100,(t.minute-Career.WORK_START)/(Career.WORK_END-Career.WORK_START)*100));
+  const phase=Career.clockPhase(c),night=t.minute>=Career.LIGHTS_OUT,atMorning=!t.settled&&t.minute>=1440;
+  const sky=document.querySelector('.topbar .sun');
+  if(sky){sky.dataset.dayHtml??=sky.innerHTML;const skyPhase=phase==='day'?'day':phase==='evening'?'evening':phase==='dawn'||phase==='morning'?'dawn':'night';if(sky.dataset.phase!==skyPhase){sky.dataset.phase=skyPhase;sky.innerHTML=skyPhase==='day'?sky.dataset.dayHtml:`<span aria-hidden="true" style="font-size:32px;line-height:1">${skyPhase==='night'?'☾':skyPhase==='evening'?'◐':'☀'}</span><small>${skyPhase==='night'?'深夜':skyPhase==='evening'?'夜幕':'清晨'}</small>`;sky.title=skyPhase==='day'?'办公室氛围':'办公室时间 · '+({night:'深夜',evening:'晚间',dawn:'清晨'})[skyPhase];}}
+  if(pause){pause.textContent=atMorning?'午夜结算':t.paused?'▶':'Ⅱ';pause.setAttribute('aria-label',atMorning?'处理待办并开始新一天':t.paused?'继续时间':'暂停时间');pause.setAttribute('aria-pressed',String(t.paused));pause.disabled=false;}
+  if(speed){speed.textContent=`${t.speed*(night?Career.NIGHT_SPEED:1)}×`;speed.setAttribute('aria-label',`当前 ${t.speed*(night?Career.NIGHT_SPEED:1)} 倍速，点击切换`);}
+  const fill=bar.querySelector('#office-clock-fill'),progress=Math.max(0,Math.min(100,(t.minute-Career.WORK_START)/(Career.NEXT_MORNING-Career.WORK_START)*100));
   if(fill)fill.style.width=`${progress}%`;
   const status=bar.querySelector('#office-clock-status');
-  const interaction=window.OfficeActor?.interaction();
-  if(status)status.textContent=t.minute>=Career.WORK_END?'今日已结束':t.paused?'已暂停':window.OfficeMessages?.isOpen?.()||interaction?.state==='talking'||!interaction&&(window.OfficeSocial?.isOpen?.()||window.OfficeDecor?.isOpen?.()||document.querySelector('.office-people-panel'))?'阅读中':'进行中';
+  const interaction=window.Office3DGame?.current?window.Office3DGame.interaction():window.OfficeActor?.interaction();
+  if(status)status.textContent=atMorning?'午夜待结算':t.paused?'已暂停':window.OfficeMessages?.isOpen?.()||window.Office3DGame?.editing()||(interaction?.state==='talking'&&window.OfficeSocial?.KINDS[interaction.kind]?.cost>0)||!interaction&&(window.Office3DGame?.isOpen()||window.OfficeSocial?.isOpen?.()||window.OfficeDecor?.isOpen?.()||document.querySelector('.office-people-panel'))?'阅读中':({day:'办公时间',evening:'晚间办公 · 陆续下班',night:'办公室熄灯 · 夜间快进',dawn:'天色渐亮 · 等待早晨'})[phase];
+  const dayLabel=bar.querySelector('.office-clock-day');if(dayLabel)dayLabel.textContent=`${t.minute>=1440?'AFTER MIDNIGHT':'WORKDAY'} / 第 ${c.day+(!t.settled&&t.minute>=1440?1:0)} 天`;
+  const office=document.querySelector('.office-page');
+  if(office){
+    office.dataset.timePhase=phase;
+    const brightness=phase==='night'?.18:phase==='dawn'?.18+.82*(t.minute-1800)/180:phase==='evening'?1-.42*(t.minute-Career.WORK_END)/(Career.LIGHTS_OUT-Career.WORK_END):1;
+    office.style.setProperty('--office-brightness',brightness.toFixed(3));
+    for(const marker of office.querySelectorAll('.office-seat[data-ref]'))marker.classList.toggle('shift-away',!!marker.dataset.ref&&t.minute>=Career.departure(c,marker.dataset.ref));
+    let note=office.querySelector('.office-night-note');if(!note){note=document.createElement('div');note.className='office-night-note';note.setAttribute('role','status');office.append(note);}
+    const members=Office.roster(c,people).filter(m=>m.ref!=='player'&&Office.locate(c,m.ref));
+    const remaining=members.filter(m=>Career.departure(c,m.ref)>t.minute).length;
+    note.hidden=phase==='day';
+    if(phase==='evening'){const interns=Object.values(c.internShifts?.day===c.day?c.internShifts.records:{}).filter(r=>!r.left&&r.until>t.minute).length;note.innerHTML=`<span title="实习生自主决定下班时间，未完成任务保留进度">${interns} 位实习生自愿加班 · ${remaining} 位同事留守 · 你可加班至 22:45</span><button type="button" data-action="career-end">下班</button>`;}
+    else{note.textContent=phase==='night'?(t.paused?'夜深了，办公室已经熄灯。点击播放继续夜间。':'夜深了，办公室已经熄灯。时间正在加速流逝……'):phase==='dawn'?'天色渐亮，新的一天即将开始。':'00:00 · 处理昨日待办，完成每日结算';}
+    // Overtime spotlight: focus the player and dim the rest of the floor.
+    let spot=office.querySelector('.office-spotlight');if(!spot){spot=document.createElement('div');spot.className='office-spotlight';spot.setAttribute('aria-hidden','true');office.append(spot);}
+    spot.hidden=phase!=='evening';
+    if(phase==='evening'){const hit=office.querySelector('.office-player-hit:not([hidden])');if(hit){const op=office.getBoundingClientRect(),hr=hit.getBoundingClientRect();spot.style.setProperty('--sx',((hr.left+hr.width/2-op.left)/op.width*100)+'%');spot.style.setProperty('--sy',((hr.top+hr.height/2-op.top)/op.height*100)+'%');}}
+  }
   bar.classList.toggle('is-paused',t.paused);
 }
 window.refreshOfficeClock=refreshOfficeClock;
@@ -368,19 +231,40 @@ function mountOfficeClock(){
   if(!footer||!c)return;
   footer.querySelector('.office-legend')?.remove();
   const bar=document.createElement('div');bar.className='office-time';
-  bar.innerHTML=`<div class="office-clock-face"><span class="office-clock-day">WORKDAY / 第 ${c.day} 天</span><strong id="office-clock-label"></strong><small id="office-clock-status" role="status"></small></div><div class="office-clock-actions"><button type="button" id="office-clock-pause" data-action="office-time-pause"></button><button type="button" id="office-clock-speed" data-action="office-time-speed"></button></div><div class="office-clock-progress" aria-label="工作日 09:00 至 18:00"><div class="office-clock-marks"><span>09:00</span><span>12:00</span><span>18:00</span></div><div class="office-clock-rail"><i id="office-clock-fill"></i></div></div>`;
+  bar.innerHTML=`<div class="office-clock-face"><span class="office-clock-day">WORKDAY / 第 ${c.day} 天</span><strong id="office-clock-label"></strong><small id="office-clock-status" role="status"></small></div><div class="office-clock-actions"><button type="button" id="office-clock-pause" data-action="office-time-pause"></button><button type="button" id="office-clock-speed" data-action="office-time-speed"></button></div><div class="office-clock-progress" aria-label="完整一天 09:00 至次日 09:00"><div class="office-clock-marks"><span>09:00</span><span>18:00</span><span>23:00</span><span>次日 09:00</span></div><div class="office-clock-rail"><i id="office-clock-fill"></i></div></div>`;
   footer.prepend(bar);
   refreshOfficeClock();
 }
 
+window.syncWindowInert=function(){const app=document.getElementById('app');if(app)app.inert=!!document.querySelector('dialog.message-window[open]')&&!window.OnboardingMeeting?.active();};
+function syncWindowInert(){window.syncWindowInert();}
 function render(options = {}){
-  if(state.page!=='office'){if(state.career)window.Career?.clockPause(state.career);window.OfficeActor?.stop();window.OfficeDecor?.unmount();}
+  window.GuidanceFeedback?.mount();
+  window.BenefitFeedbackUI?.mount();
+  window.OfficeUI?.rememberViewport();
+  window.OnboardingMeeting?.prepare();
+  if(state.page==='messages'){state.messageWindowOpen=true;state.page='office';window.OfficeActor?.cancelFollow();}
+  if(state.page!=='office')state.messageWindowOpen=false;
+  document.querySelector('.message-window')?.remove();
+  document.querySelector('.workspace-window')?.remove();
+  if(state.career){
+    window.Tasks?.sync(state.career,people,state);
+    if(state.page==='analytics')for(const product of window.Tasks?.products(state.career)||[])if(product.dailyStats?.length&&(product.voices?.length||product.latestLaunch?.feedback?.length))window.Tasks.record(state.career,'analyticsRead',product.id);
+  }
+  if(state.page==='team'){state.page='orgchart';state.companyTab='team';state.lastGamePage='orgchart';}
+  if(state.page==='office')window.Office3DGame?.park();else window.Office3DGame?.stop();
+  if(state.page!=='office'||state.messageWindowOpen){pauseForReading();}
+  if(state.page!=='office'){window.OfficeMessages?.close();window.OfficeActor?.stop();window.OfficeDecor?.unmount();}
   if(state.page!=='hackathon'&&state.page!=='tactics')window.HackathonUI?.stop();
+  if(state.page!=='combat')window.CombatUI?.stop();
   if(state.career&&state.page!=='title'&&state.page!=='setup')window.Hackathon?.invite(state.career);
   if(state.career&&state.page!=='title'&&state.page!=='setup')window.OrgChart?.ensure(state.career,people);
   state.page = state.page || 'title';
+  window.BGM?.sync(state.page);
+  window.TitleScreen?.stopCarousel();
   if(state.page === 'title'){
     document.getElementById('app').innerHTML = titlePage();
+    window.TitleScreen?.startCarousel();
     return;
   }
   if(state.page === 'setup'){
@@ -421,22 +305,34 @@ function render(options = {}){
   };
   const sp = (window.Spine && state.career) ? window.Spine.summary(state.career) : null;
   const prestige = (window.Prestige && state.career) ? window.Prestige.summary(state.career) : null;
-  const prestigeChip=prestige?`<button class="player-prestige-chip prestige-${prestige.rank.id}" data-action="prestige-open" title="${esc(prestige.rank.name)} · ${prestige.score.toLocaleString()} 分${prestige.company?.label?` · ${esc(prestige.company.name)}（${esc(prestige.company.label)}）加分 ×${prestige.company.mult}`:''}"><i>✦</i><span>${esc(prestige.rank.name)}</span><b>${window.Prestige.formatShort(prestige.score)}</b>${prestige.recentDelta?`<em>${prestige.recentDelta>0?'+':''}${window.Prestige.formatShort(prestige.recentDelta)}</em>`:''}</button>`:'';
-  const spUnread = sp ? sp.unread : 0;
-  const spMetrics = [['精力', Math.round((state.career?.ap ?? 6) / (state.career?.maxAp || 6) * 100), 'ϟ']]
-    .concat(sp ? [['信任', Math.round(sp.trust), '★'], ['压力', Math.round(sp.pressure), '!'], ['幸福感', Math.round(sp.wellbeing), '♥']] : []);
+  const prestigeChip=prestige?`<button class="player-prestige-chip prestige-${prestige.rank.id}" data-action="prestige-open" style="--prestige-progress:${prestige.progress}%" title="${esc(prestige.rank.name)} · ${prestige.score.toLocaleString()} 分${prestige.company?.label?` · ${esc(prestige.company.name)}（${esc(prestige.company.label)}）加分 ×${prestige.company.mult}`:''}"><i>✦</i><span>${esc(prestige.rank.name)}</span><b>${window.Prestige.formatShort(prestige.score)}</b>${prestige.recentDelta?`<em>${prestige.recentDelta>0?'+':''}${window.Prestige.formatShort(prestige.recentDelta)}</em>`:''}</button>`:'';
+  const spUnread = state.career&&window.OfficeMessages?OfficeMessages.history(state.career).filter(m=>!m.read).length:sp?sp.unread:0;
+  const spMetrics = sp ? [['信任', Math.round(sp.trust), '★'], ['压力', Math.round(sp.pressure), '!'], ['幸福感', Math.round(sp.wellbeing), '♥']] : [];
 
-  document.getElementById('app').innerHTML=`<div class="layout"><aside class="sidebar"><div class="sidebar-day"><div class="clock">第 ${state.career?.day||1} 天 <span>工作日</span></div><div class="date">${careerDate()}${sp&&sp.stage?` · ${sp.stage.status==='进行中'?`距阶段期限 ${Math.max(0,sp.stage.deadlineDay-(state.career?.day||1))} 天`:`阶段${sp.stage.status}`}`:''}</div></div><div class="navlabel">工作空间</div><nav>${navs.map(([id,icon,name])=>{
+  document.getElementById('app').innerHTML=`<div class="layout" ${window.SidebarUI?.attributes()||''}><aside class="sidebar">${window.SidebarUI?.button()||''}<div class="sidebar-day"><div class="clock">第 ${state.career?.day||1} 天 <span>工作日</span></div><div class="date">${careerDate()}${sp&&sp.stage?` · ${sp.stage.status==='进行中'?`距阶段期限 ${Math.max(0,sp.stage.deadlineDay-(state.career?.day||1))} 天`:`阶段${sp.stage.status}`}`:''}</div></div><div class="navlabel">工作空间</div><nav>${navs.map(([id,icon,name])=>{
     const hasLaunch = !!(state.career?.product?.latestLaunch);
-    const isOpen = id==='interns' || id==='catalog' || id==='team' || id==='projects' || id==='messages' || id==='calendar' || id==='analytics' || id==='hackathon' || id==='orgchart' || id==='office' || id==='tactics';
-    const isActive = id===state.page||(id==='interns'&&state.page==='catalog');
-    const badge = (id==='messages' && spUnread) ? `<b class="nav-badge">${spUnread}</b>` : (id==='analytics' && hasLaunch && [...(state.career?.products||[]),state.career?.product].some(p=>p?.analyticsNewBadge)) ? '<b class="nav-badge new">NEW</b>' : '';
+    const isOpen = id==='tasks' || id==='title' || id==='interns' || id==='catalog' || id==='team' || id==='projects' || id==='messages' || id==='calendar' || id==='analytics' || id==='hackathon' || id==='orgchart' || id==='office' || id==='tactics';
+    const isActive = (state.messageWindowOpen?id==='messages':id===state.page)||(id==='hackathon'&&['tactics','combat'].includes(state.page))||(id==='interns'&&state.page==='catalog');
+    const badge = id==='tasks'&&state.career&&window.Tasks?.pending(state.career).length?`<b class="nav-badge">${Tasks.pending(state.career).length}</b>`:(id==='messages' && spUnread) ? `<b class="nav-badge">${spUnread}</b>` : (id==='analytics' && hasLaunch && [...(state.career?.products||[]),state.career?.product].some(p=>p?.analyticsNewBadge)) ? '<b class="nav-badge new">NEW</b>' : '';
     return `<button title="${name}${isOpen?'':' · 暂未开放'}" class="nav ${isActive?'active':''} ${isOpen?'':'reserved'}" ${isOpen?`data-page="${id}"`:'disabled aria-disabled="true"'}>${I(icon)}<span>${name}</span>${badge}${isActive?'<i class="nav-light"></i>':''}</button>`;
-  }).join('')}</nav><div class="navbottom"><div class="city-peek"><span>SHENZHEN</span><strong>深圳 · 南山</strong></div><div class="navlabel">生活空间</div>${[['home','家庭']].map(([icon,name])=>`<button title="${name} · 后续开放" class="nav reserved" disabled aria-disabled="true">${I(icon)}<span>${name}</span><span class="soon">待开放</span></button>`).join('')}<button class="nav" data-page="title" title="返回游戏开始界面">${I('home')}<span>开始主页</span></button></div><div class="sidebarfoot"><button class="org-sidebar-link" data-page="orgchart" title="查看公司与我的组织关系">${esc(cProfile.name)}<br><span>${esc(state.career?.org?.units?.[state.career?.org?.positions?.player?.unitId]?.name||'AI 产品组')} · ${esc(pProfile.rank||'产品经理')} ↗</span></button></div></aside><header class="topbar"><div class="row player">${avatar({name: pProfile.name, isPlayer: true, gender: pProfile.gender},'you')}<div><strong>${esc(pProfile.name)} <span class="player-trait-tag">${esc(pProfile.traitTitle || '能力特质')}</span>${pProfile.rank?` <span class="player-trait-tag">${esc(pProfile.rank)}</span>`:''} ${prestigeChip}${sp?` <span class="player-trait-tag spine-chip ${sp.ended?(sp.ended==='达成'?'spine-win':'spine-lose'):''}" title="${esc(sp.boss.title)} ${esc(sp.boss.name)}">${esc(sp.mood)}</span>`:''}</strong><div class="date">${esc(cProfile.name)} · ${esc(pProfile.school)}</div></div></div><div class="row worldtime"><span class="sun" title="办公室氛围（随压力变化）">${I('sun')}<small>${sp?sp.atmosphere:'晴'}</small></span></div><div class="metrics">${spMetrics.map(([n,v,g],i)=>`<div class="metric"><span class="metric-symbol m${i}">${g}</span><div><label>${n}</label><strong>${v}<span class="metric-denom">/100</span></strong><div class="bar"><i style="width:${v}%"></i></div></div></div>`).join('')}</div>${topbarActions()}</header><main class="main">${(state.page==='catalog'?catalogPage():state.page==='team'?teamPage():state.page==='projects'?projectsPage():state.page==='messages'?messagesPage():state.page==='calendar'?calendarPage():state.page==='hackathon'?window.HackathonUI.page():state.page==='tactics'?(window.HackathonUI?.tacticsPage?.()||tacticsPage()):state.page==='orgchart'?window.OrgChartUI.page():state.page==='office'?window.OfficeUI.page():state.page==='analytics'?analyticsPage():recruitment())}</main></div>`;
+  }).join('')}</nav><div class="navbottom"><div class="city-peek"><span>SHENZHEN</span><strong>深圳 · 南山</strong></div></div></aside><header class="topbar"><div class="row player">${avatar({name: pProfile.name, isPlayer: true, gender: pProfile.gender},'you')}<div><strong>${esc(pProfile.name)} <span class="player-trait-tag">${esc(pProfile.traitTitle || '能力特质')}</span>${pProfile.rank?` <span class="player-trait-tag">${esc(pProfile.rank)}</span>`:''} ${prestigeChip}${sp?` <span class="player-trait-tag spine-chip ${sp.ended?(sp.ended==='达成'?'spine-win':'spine-lose'):''}" title="${esc(sp.boss.title)} ${esc(sp.boss.name)}">${esc(sp.mood)}</span>`:''}</strong><div class="date">${esc(cProfile.name)} · ${esc(pProfile.school)}</div></div></div><div class="row worldtime"><div class="hud-date"><strong>${careerDate()}</strong><small>工作日 · 办公室</small></div><span class="sun" title="办公室氛围（随压力变化）">${I('sun')}<small>${sp?sp.atmosphere:'晴'}</small></span></div><div class="metrics">${spMetrics.map(([n,v,g],i)=>`<div class="metric"><span class="metric-symbol m${i+1}">${g}</span><div><label>${n}</label><strong>${v}<span class="metric-denom">/100</span></strong><div class="bar"><i style="width:${v}%"></i></div></div></div>`).join('')}</div>${topbarActions()}<button type="button" class="tb-music-toggle" data-action="toggle-music" data-music-toggle data-label-on="音乐" data-label-off="静音" aria-pressed="${!window.BGM?.muted}" data-muted="${window.BGM?.muted?'1':'0'}" aria-label="${window.BGM?.muted?'开启背景音乐':'关闭背景音乐'}" title="${window.BGM?.muted?'开启背景音乐':'关闭背景音乐'}">${I('music')}<span>${window.BGM?.muted?'静音':'音乐'}</span></button><button type="button" class="tb-sfx-toggle" data-action="toggle-sfx" data-sfx-toggle data-label-on="音效" data-label-off="静音" aria-pressed="${!window.SFX?.muted}" data-muted="${window.SFX?.muted?'1':'0'}" aria-label="${window.SFX?.muted?'开启音效':'关闭音效'}" title="${window.SFX?.muted?'开启音效':'关闭音效'}">${I('volume')}<span>${window.SFX?.muted?'静音':'音效'}</span></button></header><main class="main">${(state.page==='title'?titlePage():state.page==='catalog'?catalogPage():state.page==='projects'?projectsPage():state.page==='messages'?messagesPage():state.page==='calendar'?calendarPage():state.page==='combat'?window.CombatUI.page():state.page==='hackathon'?window.HackathonUI.page():state.page==='tactics'?(window.HackathonUI?.tacticsPage?.()||tacticsPage()):state.page==='orgchart'?window.OrgChartUI.page():state.page==='office'?window.OfficeUI.page():state.page==='tasks'?window.TasksUI.page():state.page==='analytics'?analyticsPage():recruitment())}</main></div>`;
 
+  const workspaceOpen=window.mountWorkspaceWindow?.();
   if(state.page==='orgchart')window.OrgChartUI?.mount();
-  if(state.page==='office')window.OfficeUI?.mount();
-  if(state.page==='office')mountOfficeClock();
+  if(state.page==='office'||workspaceOpen)window.OfficeUI?.mount();
+  if(state.page==='office'||workspaceOpen)mountOfficeClock();
+  if(state.page==='office'||workspaceOpen)window.OfficeUI?.mountFolding();
+  window.TasksUI?.mount();
+  window.OnboardingMeeting?.mount();
+  window.MeetingUI?.mount();
+  window.MemberWelcomeUI?.mount();
+  window.LeadershipCallsUI?.mount();
+  window.GameFeel?.mount();
+  window.CombatUI?.mount();
+  window.LeagueMatchdayUI?.mount();
+  window.mountMessageWindow?.();
+  syncWindowInert();
+  resumeAfterReading();
   const newCl = document.getElementById('candidate-list');
   if (newCl && savedCandidateScroll > 0) {
     newCl.scrollTop = savedCandidateScroll;
@@ -558,7 +454,7 @@ function catalogPage(){
       };
       const ab = arch.realAbilities || { product: 50, ai: 50, data: 50, execution: 50 };
       return `
-      <div class="catalog-card">
+      <div class="catalog-card" ${talentRarityAttrs(p)}>
         <div class="catalog-card-head">
           <div class="catalog-portrait-wrap" data-action="open-intern-fullscreen" data-id="${p.id}" title="点击查看【${esc(p.name)}】的单独全屏档案" style="cursor:pointer">
             ${avatar(p)}
@@ -566,14 +462,13 @@ function catalogPage(){
           <div style="flex:1;min-width:0">
             <div class="catalog-name">
               <span class="catalog-name-link" data-action="open-intern-fullscreen" data-id="${p.id}" title="点击查看【${esc(p.name)}】的单独全屏档案" style="cursor:pointer">${esc(p.name)}</span>
-              <span class="catalog-archetype" style="background:${arch.bg};color:${arch.color}">${arch.badge} · ${arch.name}</span>
+              ${talentRarityBadge(p)}<span class="catalog-archetype" style="background:${arch.bg};color:${arch.color}">${arch.badge} · ${arch.name}</span>
               <span style="margin-left:auto">${pill(p.orgEmployee?'公司内部员工':p.state, p.orgEmployee?'blue':p.state === '已发Offer' ? 'purple' : p.state === '已面试' ? 'green' : 'gray')}</span>
             </div>
             <div class="catalog-meta">
               ${p.gender} · ${p.age} 岁 · ${pill(p.schoolTier || 'T1', 'purple')} <strong>${p.school}</strong> · ${p.major}
             </div>
             <div style="margin-top:6px;display:flex;gap:5px;flex-wrap:wrap">
-              ${p.competitionTeamId?`<button data-action="hack-roster-link" data-team="${esc(p.competitionTeamId)}">${p.orgEmployee?'内部员工':'赛事成员'} · 查看所属队伍 →</button>`:''}
               ${pill(p.orgEmployee?.title||p.role, 'blue')}
               ${pill(labels[p.channel] || p.channel)}
               ${pill(p.tag)}
@@ -650,7 +545,7 @@ function catalogPage(){
           <button class="primary" data-action="inspect-interview" data-person="${p.id}" ${p.revealed?'':'disabled'}>
             ${I('chat')} ${p.revealed?'查看招聘档案':'尚未推荐'}
           </button>
-          <button class="secondary" data-page="team">
+          <button class="secondary" data-page="orgchart" data-company-tab="team">
             团队与 Offer 回复
           </button>
         </div>
@@ -687,7 +582,7 @@ function tacticsPage(){
 }
 
 function profilePanel(p){
-  return `<div class="tabs"><button class="active">候选人档案</button><span class="muted" style="margin-left:auto;padding-top:17px;font-size:11px">${pill(p.state,p.state==='已面试'?'green':'gray')}</span></div><div class="profilehero"><div class="row">${avatar(p,'large')}<div><h2>${p.name} <span style="color:#dcb25f;font-size:16px">✧</span></h2>${pill(p.role)} ${p.schoolTier?pill(p.schoolTier,'purple'):''}<p>${p.age} 岁 · 本科 · ${p.school}</p><p>${p.major}</p><div class="personal-quote">“${p.intro}”</div><span class="availability">${I('calendar')} 可实习 ${p.term}</span></div></div><div class="profilelinks">${button('全屏档案','open-intern-fullscreen','','people',`data-id="${p.id}"`)}${button('简历','resume','','file')}${button('项目经历','portfolio','','brief')}${button('招聘来源','source','','link')}</div></div><div class="profilebody">${careerStatus(p)}${p.channelTerms?`<div class="career-status">${esc(p.channelTerms)}</div>`:''}<div class="section"><h3>${I('file')}简历亮点</h3><ul>${p.highlights.map(h=>`<li>${h}</li>`).join('')}</ul></div><div class="section"><h3>${I('people')}基础信息</h3><div class="infogrid"><div><label>实习经历</label>${p.exp}</div><div><label>可到岗</label>接受 Offer 后下一工作日</div><div><label>期望薪资</label>${p.salary}</div><div><label>实习时长</label>${p.term}</div></div></div><div class="section"><h3>自述技能 <span class="muted" style="font-size:10px;font-weight:400">待面试验证</span></h3><div class="row" style="flex-wrap:wrap;gap:7px">${p.skills.map(s=>pill(s)).join('')}</div></div><div class="section"><h3>${I('search')} 识人推断与破绽线索 <span class="muted" style="font-size:10px;font-weight:400">（面试中自动提炼）</span></h3>${(p.discoveries && p.discoveries.length)?`<div style="display:flex;flex-direction:column;gap:8px">${p.discoveries.map(d=>`<div class="breakthrough-banner ${d.type}"><strong>${d.title}</strong><p style="margin:2px 0 0;font-size:11px">${d.desc}</p></div>`).join('')}</div>`:`<p class="muted" style="font-size:11px;line-height:1.7">尚未在面试中挖掘出关键破绽或隐性优势。建议通过提问其【项目具体难点】、【真实实习期】或【研发冲突应对】进行交叉核验。</p>`}</div><div class="section" style="border-bottom:0"><h3>${labels[p.channel]} · 备注</h3><div class="quote">“${p.hr}”<footer>招聘资料 · 4 月 15 日</footer></div></div></div><div class="detailfoot">${button(p.state==='人才池'?'已加入人才池':'加入人才池','pool','secondary')}${button(p.state==='已发Offer'?'Offer 已发出':'录用并发 Offer','offer','primary hire-candidate-cta','send')}</div>`;
+  return `<div class="tabs"><button class="active">候选人档案</button><span class="muted" style="margin-left:auto;padding-top:17px;font-size:11px">${pill(p.state,p.state==='已面试'?'green':'gray')}</span></div><div class="profilehero" ${talentRarityAttrs(p)}><div class="row">${avatar(p,'large')}<div><h2>${p.name} ${talentRarityBadge(p)}</h2>${pill(p.role)} ${p.schoolTier?pill(p.schoolTier,'purple'):''}<p>${p.age} 岁 · 本科 · ${p.school}</p><p>${p.major}</p><div class="personal-quote">“${p.intro}”</div><span class="availability">${I('calendar')} 可实习 ${p.term}</span></div></div><div class="profilelinks">${button('全屏档案','open-intern-fullscreen','','people',`data-id="${p.id}"`)}${button('简历','resume','','file')}${button('项目经历','portfolio','','brief')}${button('招聘来源','source','','link')}</div></div><div class="profilebody">${careerStatus(p)}${p.channelTerms?`<div class="career-status">${esc(p.channelTerms)}</div>`:''}<div class="section"><h3>${I('file')}简历亮点</h3><ul>${p.highlights.map(h=>`<li>${h}</li>`).join('')}</ul></div><div class="section"><h3>${I('people')}基础信息</h3><div class="infogrid"><div><label>实习经历</label>${p.exp}</div><div><label>可到岗</label>接受 Offer 后下一工作日</div><div><label>期望薪资</label>${p.salary}</div><div><label>实习时长</label>${p.term}</div></div></div><div class="section"><h3>自述技能 <span class="muted" style="font-size:10px;font-weight:400">待面试验证</span></h3><div class="row" style="flex-wrap:wrap;gap:7px">${p.skills.map(s=>pill(s)).join('')}</div></div><div class="section"><h3>${I('search')} 识人推断与破绽线索 <span class="muted" style="font-size:10px;font-weight:400">（面试中自动提炼）</span></h3>${(p.discoveries && p.discoveries.length)?`<div style="display:flex;flex-direction:column;gap:8px">${p.discoveries.map(d=>`<div class="breakthrough-banner ${d.type}"><strong>${d.title}</strong><p style="margin:2px 0 0;font-size:11px">${d.desc}</p></div>`).join('')}</div>`:`<p class="muted" style="font-size:11px;line-height:1.7">尚未在面试中挖掘出关键破绽或隐性优势。建议通过提问其【项目具体难点】、【真实实习期】或【研发冲突应对】进行交叉核验。</p>`}</div><div class="section" style="border-bottom:0"><h3>${labels[p.channel]} · 备注</h3><div class="quote">“${p.hr}”<footer>招聘资料 · 4 月 15 日</footer></div></div></div><div class="detailfoot">${button(p.state==='人才池'?'已加入人才池':'加入人才池','pool','secondary')}${button(p.state==='已发Offer'?'Offer 已发出':'录用并发 Offer','offer','primary hire-candidate-cta','send')}</div>`;
 }
 
 
@@ -710,6 +605,9 @@ function interviewBlockReason(p){
 }
 function interviewPanel(p){
   const open=canInterview(p), talking=!!state.started[p.id];
+  const pendingInterview=window.WorkActivities?.sync(state.career).find(a=>a.kind==='interview'&&a.personId===p.id);
+  if(pendingInterview)return `<div class="interview-ready">${avatar(p,'interview-ready-avatar')}<h2>面试${pendingInterview.paused?'已暂停':'进行中'}</h2><p>${esc(p.name)} · ${Math.floor(WorkActivities.percent(state.career,pendingInterview))}%<br>回到办公楼层播放时钟，完成后继续提问。进度会保留。</p><button class="primary interview-start-cta" data-page="office">查看工作进度</button></div>`;
+  if(!talking&&!state.finished[p.id])return `<div class="interviewhead"><h3>面试准备</h3></div><div class="interview-ready">${avatar(p,'interview-ready-avatar')}<span class="interview-ready-label">候选人已就绪</span><h2>${esc(p.name)}</h2><p>${esc(p.role||'候选人')}<br>先查看左侧档案，准备好后开始交流。</p>${open?button('开始面试','start','primary interview-start-cta','chat'):`<button class="secondary interview-start-cta" disabled>${esc(INTERVIEW_BLOCK_LABEL[p.state]||'暂不可面试')}</button><small>${esc(interviewBlockReason(p))}</small>`}<small>开始后可选择快捷问题，也可以自由追问。</small></div>`;
   const sub=p.name+' · '+(talking?'正在交流':state.finished[p.id]?'面试已结束':open?'面试对话已就绪':interviewBlockReason(p));
   const action=talking
     ? button('结束','end','secondary')
@@ -754,18 +652,19 @@ function recruitment(){
   const launch=recruitmentChannels();
   const active=Career.activeCandidates(state.career,people);
   const catalogShortcut=`<button type="button" class="recruit-catalog-link" data-page="catalog" title="浏览全部实习生档案">${I('brief')}<span>实习生图鉴</span></button>`;
-  if(!active.length)return heading('实习生招聘',state.career.campaigns.length?'本轮招募已发起，等待简历送达。':'选择渠道，发起你的第一轮招募。',catalogShortcut)+launch;
+  const hero=(subtitle,actions)=>`<header class="recruit-hero"><div class="recruit-hero-copy"><span class="recruit-hero-kicker">TALENT / RECRUITMENT</span><h1>实习生招聘</h1><p>${subtitle}</p><div class="recruit-hero-actions">${actions}</div></div></header>`;
+  if(!active.length)return hero(state.career.campaigns.length?'本轮简历已投递，等待渠道反馈。':'选择合适的渠道，开启下一轮招募。',catalogShortcut)+launch;
   if(!active.some(p=>p.id===state.person))state.person=active[0].id;
   let p=people[state.person];
   const hrCount = active.filter(x => x.channel === 'hr').length;
   const socialCount = active.filter(x => x.channel === 'social').length;
   const peerCount = active.filter(x => x.channel === 'peer').length;
-  return heading('实习生招聘',`第 ${state.career.recruitRound} 轮 · 候选人仅在今天有效，请在结束当天前完成判断。`,catalogShortcut+button('招聘计划','plan','secondary','file')+button('面试安排','schedule','primary','calendar'))+launch+`<h3 class="received-heading">今日候选人 · 按来源筛选</h3><div class="channels">${[['hr','building','公司官网投递',`今日 ${hrCount} 位候选人`],['social','chat','小红书直招',`今日 ${socialCount} 位候选人`],['peer','people','同事推荐',`今日 ${peerCount} 位高潜伙伴`]].map(([id,icon,name,sub])=>`<button class="channel ${state.channel===id?'selected':''}" data-channel="${id}" aria-pressed="${state.channel===id}"><span class="iconbox">${I(icon)}</span><span><strong>${name}</strong><p>${sub}</p></span><span class="muted">${I('arrow')}</span></button>`).join('')}</div><div class="workspace"><section class="panel"><div class="panelhead row between"><h3>候选人 <span class="muted small">${active.length}</span></h3><button class="blue small" data-channel="all">全部渠道</button></div><label class="search">${I('search')}<input id="search" value="${esc(state.query)}" placeholder="搜索姓名、学校、技能" aria-label="搜索候选人"></label><div class="listfilter">${['全部','待面试','已面试','人才池'].map(f=>`<button data-filter="${f}" class="${state.filter===f?'active':''}">${f}</button>`).join('')}</div><div class="candidates" id="candidate-list">${candidateList()}</div><div class="listfoot">候选人仅保留至今日结束 · Offer 流程转入团队面板</div></section><section class="panel" id="profile-panel">${profilePanel(p)}</section><section class="panel rightpanel" id="interview-panel">${interviewPanel(p)}</section></div>`;
+  return hero(`第 ${state.career.recruitRound} 轮 · 候选人仅在今天有效，请在结束当天前完成判断。`,catalogShortcut+button('招聘计划','plan','secondary','file')+button('面试安排','schedule','primary','calendar'))+launch+`<h3 class="received-heading">今日候选人 · 按来源筛选</h3><div class="channels">${[['hr','building','公司官网投递',`今日 ${hrCount} 位候选人`],['social','chat','小红书直招',`今日 ${socialCount} 位候选人`],['peer','people','同事推荐',`今日 ${peerCount} 位高潜伙伴`]].map(([id,icon,name,sub])=>`<button class="channel ${state.channel===id?'selected':''}" data-channel="${id}" aria-pressed="${state.channel===id}"><span class="iconbox">${I(icon)}</span><span><strong>${name}</strong><p>${sub}</p></span><span class="muted">${I('arrow')}</span></button>`).join('')}</div><div class="workspace"><section class="panel"><div class="panelhead row between"><h3>候选人 <span class="muted small">${active.length}</span></h3><button class="blue small" data-channel="all">全部渠道</button></div><label class="search">${I('search')}<input id="search" value="${esc(state.query)}" placeholder="搜索姓名、学校、技能" aria-label="搜索候选人"></label><div class="listfilter">${['全部','待面试','已面试','人才池'].map(f=>`<button data-filter="${f}" class="${state.filter===f?'active':''}">${f}</button>`).join('')}</div><div class="candidates" id="candidate-list">${candidateList()}</div><div class="listfoot">候选人仅保留至今日结束 · Offer 流程转入团队面板</div></section><section class="panel" id="profile-panel">${profilePanel(p)}</section><section class="panel rightpanel" id="interview-panel">${interviewPanel(p)}</section></div>`;
 }
 
 function candidateList(){
   let list=Career.activeCandidates(state.career,people).filter(p=>(state.channel==='all'||p.channel===state.channel)&&(state.filter==='全部'||p.state===state.filter)&&[p.name,p.school,p.major,...p.skills].join(' ').toLowerCase().includes(state.query.toLowerCase()));
-  return list.length?list.map(p=>`<button class="candidate ${p.id===state.person?'active':''}" data-person="${p.id}" aria-pressed="${p.id===state.person}">${avatar(p)}<span><strong>${p.name}</strong><span class="candidate-source">${labels[p.channel]}</span><span class="star">${p.state==='已发Offer'?'✓':''}</span><p>${p.school} · ${p.major}</p><span class="row" style="gap:5px">${pill(p.tag)}${pill(p.state,p.state==='已面试'?'green':'gray')}</span></span></button>`).join(''):`<div class="empty">没有符合条件的候选人<br>${button('清空筛选','clear','soft')}</div>`;
+  return list.length?list.map(p=>`<button class="candidate ${p.id===state.person?'active':''}" ${talentRarityAttrs(p)} data-person="${p.id}" aria-pressed="${p.id===state.person}">${avatar(p)}<span><strong>${p.name}</strong>${talentRarityBadge(p)}<span class="candidate-source">${labels[p.channel]}</span><span class="star">${p.state==='已发Offer'?'✓':''}</span><p>${p.school} · ${p.major}</p><span class="row" style="gap:5px">${pill(p.tag)}${pill(p.state,p.state==='已面试'?'green':'gray')}</span></span></button>`).join(''):`<div class="empty">没有符合条件的候选人<br>${button('清空筛选','clear','soft')}</div>`;
 }
 
 function chatMarkup(p){
@@ -774,6 +673,7 @@ function chatMarkup(p){
 }
 
 function interview(p){
+  state.ratings=state.ratings||{};state.notes=state.notes||{};
   if(state.tab==='我的评价')return `<div class="review"><p class="muted" style="font-size:12px">这是你的主观判断，入职后再验证。</p>${['产品思维','技术理解','执行推进','留存稳定'].map((n,i)=>`<div class="rating"><span>${n}</span><span>${[1,2,3,4,5].map(v=>`<button aria-label="${n} ${v} 星" data-rate="${i}:${v}" class="${(state.ratings[p.id]?.[i]||0)>=v?'rated':''}">★</button>`).join('')}</span></div>`).join('')}<textarea class="note" id="note" placeholder="记录你的判断与仍待验证的问题…" aria-label="面试评价">${esc(state.notes[p.id]||'')}</textarea><div style="margin-top:12px">${button('保存评价','save-note','primary')}</div></div>`;
   if(state.tab==='面试记录')return `<div class="review"><h3>与 ${p.name} 的面试</h3><p class="muted" style="font-size:12px;margin:15px 0">${state.finished[p.id]?'本轮面试已结束':state.started[p.id]?'本轮面试正在进行':'尚未开始本轮面试'}</p><div class="quote">已提出 ${(state.chats[p.id]||[]).filter(m=>m.mine).length} 个问题<br>${(p.discoveries&&p.discoveries.length)?`已发现 ${p.discoveries.length} 条关键线索：<br>${p.discoveries.map(d=>d.title).join('、')}`:'暂未发现关键破绽。'}<br><br>${state.notes[p.id]?esc(state.notes[p.id]):'暂无面试评价。'}</div><div style="margin-top:20px">${button('返回对话','conversation','soft')}</div></div>`;
   return chatMarkup(p)+`<div class="quickarea"><p>快速提问（核心试金石）</p><div class="quickbuttons">${['你在项目中具体负责哪部分？','下半年有秋招或考研计划吗？','今晚紧急上线能配合加班吗？','如果研发说需求做不了，你怎么办？','为什么想加入我们向光科技？'].map(q=>`<button data-question="${q}" ${state.started[p.id]?'':'disabled'}>${q}</button>`).join('')}</div></div><div class="composer"><textarea id="question" maxlength="200" placeholder="${state.started[p.id]?'输入你想深入了解的问题…':'开始面试后可以提问…'}" aria-label="面试问题" ${state.started[p.id]?'':'disabled'}>${esc(state.drafts[p.id]||'')}</textarea><div class="row between"><small>Enter 发送 · Shift + Enter 换行</small><button class="primary" data-action="send" aria-label="发送面试问题" ${state.started[p.id]?'':'disabled'}>${I('send')}</button></div></div>`;
@@ -809,7 +709,7 @@ document.addEventListener('input',e=>{
   if(e.target.id==='search'){state.query=e.target.value;document.getElementById('candidate-list').innerHTML=candidateList();}
   if(e.target.id==='question')state.drafts[state.person]=e.target.value;
   if(e.target.id==='note')state.notes[state.person]=e.target.value;
-  if(e.target.id==='wizard-name-input')state.setup.name=e.target.value;
+  if(e.target.id==='wizard-name-input'){state.setup.name=e.target.value;window.CareerSetup?.syncPreview(state.setup);}
   if(e.target.id==='wizard-school-input')state.setup.school=e.target.value;
   if(e.target.id==='wizard-major-input')state.setup.major=e.target.value;
   if(e.target.id==='product-name-input'){
@@ -822,6 +722,9 @@ document.addEventListener('change',e=>{
   if(e.target.dataset.productField){window.ProductComposer?.updateProductDraft(e.target.dataset.productField,e.target.value);}
 });
 document.addEventListener('keydown',e=>{
+  if(e.target.id==='title-player-name'&&e.key==='Enter'){
+    e.preventDefault();document.querySelector('[data-action="title-save-name"]')?.click();
+  }
   if(e.target.id==='question'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask(e.target.value);}
   if(e.target.id==='wizard-name-input'&&e.key==='Enter'){
     e.preventDefault();
@@ -839,22 +742,41 @@ document.addEventListener('scroll', e => {
 document.addEventListener('click',e=>{
   let b=e.target.closest('button, [data-action="open-intern-fullscreen"], .catalog-portrait-wrap[data-action], .catalog-name-link[data-action], .team-portrait-wrap[data-action], .company-card[data-action], .bg-card[data-action], .project-nav-card[data-action], .ptc-seat-box[data-action], .amc-item[data-action], .recruit-flip-card[data-action]');
   if(!b||b.disabled)return;
-  let d=b.dataset,p=people[state.person];
-  if(d.day!==undefined||d.contact!==undefined||d.period!==undefined||d.task!==undefined||d.action==='message-send'||d.action?.startsWith('advance-')||d.action?.startsWith('member-'))return;
-  if(d.action==='office-time-pause'&&state.career){Career.clockToggle(state.career);refreshOfficeClock();persistCareer();return;}
+  let d=b.dataset,p=people.find(x=>x.id===state.person)||people[state.person];
+  if((d.day!==undefined&&!d.action?.startsWith('calendar-'))||d.contact!==undefined||d.period!==undefined||d.task!==undefined||d.action==='message-send'||d.action?.startsWith('advance-')||d.action?.startsWith('member-'))return;
+  if(d.action==='office-time-pause'&&state.career){const t=Career.clock(state.career);if(!t.settled&&t.minute>=1440){window.advanceOfficeMorning();return;}resumeClockAfterReading=false;readingPausedDay=null;Career.clockToggle(state.career);refreshOfficeClock();persistCareer();return;}
   if(d.action==='office-time-speed'&&state.career){Career.clockSpeed(state.career);refreshOfficeClock();persistCareer();return;}
+  if(d.action==='confirm-return-home'){
+    window.OfficeMessages?.close();
+    resumeClockAfterReading=false;
+    readingPausedDay=null;
+    if(state.career)Career.clockPause(state.career);
+    state.messageWindowOpen=false;
+    state.fullscreenPersonId=null;
+    document.getElementById('modal')?.close();
+    persistCareer();
+    state.page='title';
+    render();
+    return;
+  }
   if(d.page){
-    if(!['title','interns','catalog','team','projects','messages','calendar','analytics','hackathon','orgchart','office','tactics'].includes(d.page))return;
+    if(!['tasks','title','interns','catalog','team','projects','messages','calendar','analytics','hackathon','orgchart','office','tactics'].includes(d.page))return;
+    if(d.page==='title'&&state.career&&state.page!=='title'){
+      modal('','','',{cls:'return-home-dialog',customContent:`<div class="modal-default-inner"><div class="modal-header-row"><h2>返回开始主页？</h2><button class="modal-close-icon-btn" data-action="close" aria-label="取消返回主页">×</button></div><div class="modal-body-content"><p>当前进度会自动保存，之后可以从主页继续游戏。</p></div><div class="actions"><button class="secondary" data-action="close">取消</button><button class="primary" data-action="confirm-return-home">确认返回</button></div></div>`});
+      return;
+    }
+    if(d.page!=='messages')state.messageWindowOpen=false;
     state.page=d.page;
+    if(d.page==='orgchart'&&d.companyTab)state.companyTab=d.companyTab;
     if(d.page !== 'title' && d.page !== 'setup'){
       state.lastGamePage = d.page;
     }
     if(d.page==='messages'&&window.Spine&&state.career){
       const c=state.career;window.Spine.ensure(c,people);
-      const msgs=c.spine.messages||[];
+      const msgs=window.OfficeMessages?.history(c)||c.spine.messages||[];
       const fresh=msgs.slice().sort((x,y)=>y.id-x.id);
       const target=fresh.find(m=>m.id===state.msgId)||fresh.find(m=>!m.read)||fresh[0];
-      if(target){state.msgId=target.id;if(!target.read)window.Spine.markRead(c,target.id);}
+      if(target)state.msgId=target.id;
     }
     if(d.page==='analytics'&&state.career?.product){
       for(const product of [...(state.career.products||[]),state.career.product])if(product)product.analyticsNewBadge=false;
@@ -882,7 +804,7 @@ document.addEventListener('click',e=>{
     state.tab=d.tab;
     const interviewEl = document.getElementById('interview-panel');
     if(interviewEl){
-      interviewEl.innerHTML = interviewPanel(people[state.person] || people[0]);
+      interviewEl.innerHTML = interviewPanel(people.find(x=>x.id===state.person) || people[state.person] || people[0]);
       return;
     }
     render();
@@ -891,10 +813,18 @@ document.addEventListener('click',e=>{
   if(d.question){ask(d.question);return;}
   if(d.rate){
     let[i,v]=d.rate.split(':');
-    (state.ratings[p.id]??={})[i]=+v;
+    state.ratings=state.ratings||{};state.notes=state.notes||{};
+    const targetPerson = people.find(x=>x.id===state.person) || people[state.person] || p;
+    if(!targetPerson)return;
+    (state.ratings[targetPerson.id] ??= {})[i]=+v;
+    targetPerson.ratings={...state.ratings[targetPerson.id]};
+    // 打分重绘前，先把备注框里未同步的文字写回，避免重绘清空正在输入的内容
+    const noteEl=document.getElementById('note');
+    if(noteEl){state.notes[targetPerson.id]=noteEl.value;targetPerson.notes=noteEl.value;}
+    if(state.career)window.Tasks?.sync(state.career,people,state);
     const interviewEl = document.getElementById('interview-panel');
     if(interviewEl){
-      interviewEl.innerHTML = interviewPanel(p);
+      interviewEl.innerHTML = interviewPanel(targetPerson);
       return;
     }
     render();
@@ -905,9 +835,18 @@ document.addEventListener('click',e=>{
 
   // ===== 开局背景向导动作分发 =====
   if(a==='open-setup'){openSetupWizard(+d.slot||1);return;}
+  if(a==='setup-next'||a==='setup-prev'){
+    state.setup.step=a==='setup-next'?2:1;
+    render();document.querySelector('.creation-heading h1')?.focus({preventScroll:true});
+    return;
+  }
   if(a==='setup-company'){
     state.setup.companyTier = d.companyTier;
-    render();
+    window.CareerSetup.redraw(render,'.creation-company.is-selected');
+    return;
+  }
+  if(a==='setup-look-prev'||a==='setup-look-next'){
+    window.CareerSetup.cycleAppearance(state.setup,a==='setup-look-prev'?-1:1);
     return;
   }
   if(a==='setup-gender'){
@@ -915,7 +854,7 @@ document.addEventListener('click',e=>{
     if(!state.setup.name || state.setup.name === '陈默' || state.setup.name === '林舒'){
       state.setup.name = d.gender === '女' ? '林舒' : '陈默';
     }
-    render();
+    window.CareerSetup.redraw(render,'.creation-genders .is-selected');
     return;
   }
   if(a==='setup-bg'){
@@ -925,7 +864,7 @@ document.addEventListener('click',e=>{
       state.setup.school = bg.school;
       state.setup.major = bg.major;
     }
-    render();
+    window.CareerSetup.redraw(render,'.creation-origin.is-selected');
     return;
   }
   if(a==='setup-cancel'){
@@ -934,6 +873,7 @@ document.addEventListener('click',e=>{
     return;
   }
   if(a==='setup-confirm'){
+    if(state.setup.step!==2)return;
     const inputName = document.getElementById('wizard-name-input')?.value.trim();
     const inputSchool = document.getElementById('wizard-school-input')?.value.trim();
     const inputMajor = document.getElementById('wizard-major-input')?.value.trim();
@@ -944,14 +884,38 @@ document.addEventListener('click',e=>{
     return;
   }
 
-  if(a==='resume-game'){
-    state.page = 'office';
+  if(a==='audio-settings'){window.TitleScreen.openSettings();return;}
+  if(a==='toggle-music'){
+    window.BGM?.toggle();
     render();
-    window.scrollTo({top:0,behavior:'smooth'});
+    return;
+  }
+  if(a==='toggle-sfx'){
+    window.SFX?.toggle();
+    render();
+    return;
+  }
+  if(a==='title-edit-name'&&state.career){
+    modal('修改角色姓名',`<label class="title-rename-field" for="title-player-name">姓名<input id="title-player-name" maxlength="10" value="${esc(state.career.player?.name||state.playerName)}" autocomplete="off"></label>`, '<button class="primary" data-action="title-save-name">保存姓名</button>');
+    document.getElementById('title-player-name')?.select();
+    return;
+  }
+  if(a==='title-save-name'&&state.career){
+    const name=document.getElementById('title-player-name')?.value.trim().slice(0,10);
+    if(!name){toast('请输入角色姓名');document.getElementById('title-player-name')?.focus();return;}
+    state.career.player=state.career.player||{};
+    state.career.player.name=name;state.playerName=name;
+    persistCareer();document.getElementById('modal')?.close();render();
+    document.querySelector('[data-action="title-edit-name"]')?.focus();
+    return;
+  }
+  if(a==='resume-game'){
+    const resume=()=>{state.page='office';render();window.scrollTo({top:0,behavior:'smooth'});};
+    if(window.GamePurchase)window.GamePurchase.run(resume);else resume();
     return;
   }
   if(a==='start-game'){startGame();return;}
-  if(a==='new-game'){openSetupWizard();return;}
+  if(a==='new-game'){if(window.GamePurchase)window.GamePurchase.run(()=>openSetupWizard());else openSetupWizard();return;}
   if(a==='catalog-clear-focus'){delete state.catalogPersonId;render();return;}
   if(a==='hack-roster-link'){state.page='hackathon';state.lastGamePage='hackathon';state.hackView='squad';state.hackTeamId=d.team;render();return;}
   if(a==='open-intern-fullscreen'||a==='view-intern-fullscreen'){
@@ -1006,12 +970,15 @@ document.addEventListener('click',e=>{
   if(a==='start'){
     if(!canInterview(p)){toast(interviewBlockReason(p));return;}
     if(state.started[p.id])return;
-    try{Career.spend(state.career,2);}catch(error){toast(error.message);return;}
-    state.started[p.id]=true;
-    state.finished[p.id]=false;
-    state.tab='对话';
-    state.chats[p.id]??=[{mine:false,text:`你好，我是${p.name}。${p.intro}`}];
-    render();
+    if(window.OnboardingMeeting?.active()){
+      state.started[p.id]=true;
+      state.finished[p.id]=false;
+      state.chats[p.id]??=[{mine:false,text:`你好，我是${p.name}。${p.intro}`}];
+      render();
+      toast(`已开始与 ${p.name} 的面试，首次引导跳过 30 分钟等待。`);
+      return;
+    }
+    WorkActivities.start(state.career,'interview',{personId:p.id,title:'面试 · '+p.name});
     return;
   }
   if(a==='end'){
@@ -1055,12 +1022,13 @@ window.addEventListener('keydown', e => {
   }
 });
 
-// 刷新或重新进入时，自动恢复活跃的生涯会话与所在页面
+// 读取存档供主页展示；进入游戏必须由玩家点击继续。
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden&&state.career){Career.clockPause(state.career);refreshOfficeClock();persistCareer();}
+  if(document.hidden&&state.career){resumeClockAfterReading=false;readingPausedDay=null;Career.clockPause(state.career);refreshOfficeClock();persistCareer();}
 });
 if(typeof restoreActiveCareerSession === 'function'){
   restoreActiveCareerSession();
+  state.page = 'title';
 }
 
 render();

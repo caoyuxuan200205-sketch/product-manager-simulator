@@ -1,0 +1,5266 @@
+{
+  "styles": [
+    "styles.css",
+    "readability.css",
+    "visual-v2.css?v=web-ready-1",
+    "title-screen.css?v=web-ready-1",
+    "career.css?v=web-ready-1",
+    "tasks.css?v=1.0.3",
+    "rewards.css?v=1.0.0",
+    "hackathon.css?v=1.8.1",
+    "project.css?v=1.3.2",
+    "assignment.css?v=0.7.7",
+    "battle.css?v=0.9.0",
+    "stage-review.css?v=1.0.1",
+    "recruit-card.css?v=1.1.1",
+    "orgchart.css?v=1.0.3",
+    "office.css?v=2.3.9",
+    "office-decor.css?v=1.4.0",
+    "office-messages.css?v=1.1.2",
+    "onboarding-meeting.css?v=1.2.1",
+    "member-welcome.css?v=1.1.1",
+    "event-theme.css?v=1.0.1",
+    "game-purchase.css?v=1.0.0",
+    "hud-theme.css?v=1.0.0",
+    "game-feel.css?v=1.0.0",
+    "sidebar-layout.css?v=1.0.0",
+    "title-lobby.css?v=1.1.0",
+    "career-setup.css?v=1.0.0",
+    "career-dossier.css?v=1.0.0",
+    "onboarding-dossier.css?v=1.0.0",
+    "outcomes.css?v=1.0.0",
+    "revenue.css?v=1.0.0",
+    "leadership-calls.css?v=1.0.0",
+    "viewport-shell.css",
+    "equipment-ui.css",
+    "work-activities.css",
+    "guidance-feedback.css",
+    "analytics-dashboard.css",
+    "project-dashboard.css",
+    "product-launch.css",
+    "combat.css?v=1.0.0",
+    "league-matchday.css?v=1.0.0"
+  ],
+  "scripts": [
+    "internPool.js?v=0.8.5",
+    "battle.js?v=0.9.0",
+    "prestige.js?v=0.7.0",
+    "project.js?v=1.2.6",
+    "mindset.js?v=0.7.3",
+    "member-welcome.js?v=1.0.1",
+    "spine.js?v=1.3.8",
+    "analytics.js?v=0.7.0",
+    "calendar.js?v=1.1.2",
+    "contest.js?v=0.7.0",
+    "hackathon.js?v=0.8.1",
+    "league.js?v=1.3.0",
+    "tactics.js?v=0.1.0",
+    "tasks.js?v=1.0.1",
+    "league-matchday.js?v=1.0.0",
+    "product-revenue.js?v=1.0.0",
+    "leadership-calls.js?v=1.0.0",
+    "workplace-events.js?v=1.0.0",
+    "combat-catalog.js?v=1.0.0",
+    "combat-schools.js?v=1.0.0",
+    "combat-health.js?v=1.0.0",
+    "combat-mana.js?v=1.0.0",
+    "combat-engine.js?v=1.0.0",
+    "league-opponents.js",
+    "career-combat.js?v=1.0.0",
+    "career.js?v=0.7.4",
+    "career-ui.js?v=0.9.10",
+    "project-ui.js?v=1.3.7",
+    "league-ui.js?v=web-ready-1",
+    "hackathon-hub.js?v=1.4.0",
+    "hackathon-ui.js?v=1.7.0",
+    "orgchart.js?v=1.3.0",
+    "orgchart-ui.js?v=1.3.0",
+    "office.js?v=web-ready-1",
+    "office-walk.js?v=1.10.0",
+    "office-sprite-data.js?v=1.0.0",
+    "assets/office/zhao-qihang/sprite-data.js?v=2.1.0",
+    "assets/office/zhong-ziang/sprite-data.js?v=2.1.0",
+    "assets/office/lu-zifeng/sprite-data.js?v=2.1.0",
+    "assets/office/wei-xinglan/sprite-data.js?v=2.1.0",
+    "assets/office/zhou-wenxuan/sprite-data.js?v=2.1.0",
+    "assets/office/lin-ziqian/sprite-data.js?v=2.1.0",
+    "assets/office/huang-jiawen/sprite-data.js?v=2.1.0",
+    "assets/office/huo-yunting/sprite-data.js?v=2.1.0",
+    "assets/office/wen-qing/sprite-data.js?v=2.1.0",
+    "assets/office/shen-yue/sprite-data.js?v=2.1.0",
+    "assets/office/zhou-yan/sprite-data.js?v=2.1.0",
+    "assets/office/lu-qinghe/sprite-data.js?v=2.1.0",
+    "assets/office/meng-xiuyuan/sprite-data.js?v=2.1.0",
+    "assets/office/cheng-chuan/sprite-data.js?v=2.1.0",
+    "assets/office/he-chuan/sprite-data.js?v=2.1.0",
+    "assets/office/ye-qinglan/sprite-data.js?v=2.1.0",
+    "assets/office/lin-yue/sprite-data.js?v=2.1.0",
+    "assets/office/qin-feng/sprite-data.js?v=2.1.0",
+    "assets/office/xu-zhixing/sprite-data.js?v=2.1.0",
+    "assets/office/ren-jing/sprite-data.js?v=2.1.0",
+    "assets/office/du-jingfeng/sprite-data.js?v=2.1.0",
+    "assets/office/liang-xu/sprite-data.js?v=2.1.0",
+    "assets/office/han-zhiwei/sprite-data.js?v=2.1.0",
+    "assets/office/han-muchuan/sprite-data.js?v=2.1.0",
+    "assets/office/gu-heng/sprite-data.js?v=2.1.0",
+    "assets/office/su-wen/sprite-data.js?v=2.1.0",
+    "assets/office/tang-yuan/sprite-data.js?v=2.1.0",
+    "assets/office/song-yu/sprite-data.js?v=2.1.0",
+    "assets/office/jiang-cheng/sprite-data.js?v=2.1.0",
+    "assets/office/wen-jing/sprite-data.js?v=2.1.0",
+    "assets/office/shao-yuan/sprite-data.js?v=2.1.0",
+    "assets/office/fang-yi/sprite-data.js?v=2.1.0",
+    "assets/office/ji-zhou/sprite-data.js?v=2.1.0",
+    "assets/office/ji-ning/sprite-data.js?v=2.1.0",
+    "assets/office/xu-yao/sprite-data.js?v=2.1.0",
+    "assets/office/lin-shuo/sprite-data.js?v=2.1.0",
+    "assets/office/qiu-hanzhang/sprite-data.js?v=2.1.0",
+    "assets/office/qiu-zimo/sprite-data.js?v=2.1.0",
+    "assets/office/gu-chenxi/sprite-data.js?v=2.1.0",
+    "assets/office/xie-chengyu/sprite-data.js?v=2.1.0",
+    "assets/office/ye-huaian/sprite-data.js?v=2.1.0",
+    "assets/office/peng-bowen/sprite-data.js?v=2.1.0",
+    "assets/office/cai-mingxuan/sprite-data.js?v=2.1.0",
+    "assets/office/pan-yichen/sprite-data.js?v=2.1.0",
+    "assets/office/gao-zihan/sprite-data.js?v=2.1.0",
+    "assets/office/luo-jingtian/sprite-data.js?v=2.1.0",
+    "assets/office/wang-qingping/sprite-data.js?v=2.1.0",
+    "assets/office/yuan-shaohua/sprite-data.js?v=2.1.0",
+    "assets/office/yan-zhixu/sprite-data.js?v=2.1.0",
+    "assets/office/xue-mingyang/sprite-data.js?v=2.1.0",
+    "assets/office/tan-siyuan/sprite-data.js?v=2.1.0",
+    "assets/office/duan-yunchuan/sprite-data.js?v=2.1.0",
+    "assets/office/liang-boyuan/sprite-data.js?v=2.1.0",
+    "assets/office/sheng-yiheng/sprite-data.js?v=2.1.0",
+    "assets/office/jiang-chufan/sprite-data.js?v=2.1.0",
+    "assets/office/mo-shaobai/sprite-data.js?v=2.1.0",
+    "assets/office/su-qinghe/sprite-data.js?v=2.1.0",
+    "assets/office/han-zimo/sprite-data.js?v=2.1.0",
+    "assets/office/zhou-muen/sprite-data.js?v=2.1.0",
+    "assets/office/he-muyang/sprite-data.js?v=2.1.0",
+    "assets/office/lin-xiangyang/sprite-data.js?v=2.1.0",
+    "assets/office/xiao-yicheng/sprite-data.js?v=2.1.0",
+    "assets/office/chu-tiankuo/sprite-data.js?v=2.1.0",
+    "assets/office/shen-siqi/sprite-data.js?v=2.1.0",
+    "assets/office/xu-yinuo/sprite-data.js?v=2.1.0",
+    "assets/office/xu-zhiyuan/sprite-data.js?v=2.1.0",
+    "assets/office/zou-mingzhe/sprite-data.js?v=2.1.0",
+    "assets/office/he-xingye/sprite-data.js?v=2.1.0",
+    "assets/office/shao-jingchuan/sprite-data.js?v=2.1.0",
+    "assets/office/ding-siyuan/sprite-data.js?v=2.1.0",
+    "assets/office/ren-tianheng/sprite-data.js?v=2.1.0",
+    "assets/office/ren-shaofeng/sprite-data.js?v=2.1.0",
+    "assets/office/bai-muchuan/sprite-data.js?v=2.1.0",
+    "assets/office/song-zhiqiu/sprite-data.js?v=2.1.0",
+    "assets/office/shao-yuchen/sprite-data.js?v=2.1.0",
+    "assets/office/wen-ziheng/sprite-data.js?v=2.1.0",
+    "assets/office/fang-jingyao/sprite-data.js?v=2.1.0",
+    "assets/office/yin-hengzhi/sprite-data.js?v=2.1.0",
+    "assets/office/chang-sicheng/sprite-data.js?v=2.1.0",
+    "assets/office/kang-jingxing/sprite-data.js?v=2.1.0",
+    "assets/office/lei-zhennan/sprite-data.js?v=2.1.0",
+    "assets/office/shi-haoran/sprite-data.js?v=2.1.0",
+    "assets/office/dai-ruochen/sprite-data.js?v=2.1.0",
+    "assets/office/lu-huaijin/sprite-data.js?v=2.1.0",
+    "assets/office/jin-chengan/sprite-data.js?v=2.1.0",
+    "assets/office/fan-xinghe/sprite-data.js?v=2.1.0",
+    "assets/office/tao-yifei/sprite-data.js?v=2.1.0",
+    "assets/office/hu-zijin/sprite-data.js?v=2.1.0",
+    "assets/office/zhu-mingda/sprite-data.js?v=2.1.0",
+    "assets/office/cao-xiangchen/sprite-data.js?v=2.1.0",
+    "assets/office/chai-xiuyuan/sprite-data.js?v=2.1.0",
+    "assets/office/jia-siyuan/sprite-data.js?v=2.1.0",
+    "assets/office/lin-zihan/sprite-data.js?v=2.1.0",
+    "assets/office/zhang-yumo/sprite-data.js?v=2.1.0",
+    "assets/office/li-mingxuan/sprite-data.js?v=2.1.0",
+    "assets/office/chen-yuqing/sprite-data.js?v=2.1.0",
+    "assets/office/wang-haoran/sprite-data.js?v=2.1.0",
+    "assets/office/zhou-zimo/sprite-data.js?v=2.1.0",
+    "assets/office/guo-yifan/sprite-data.js?v=2.1.0",
+    "assets/office/shen-manning/sprite-data.js?v=2.1.0",
+    "assets/office/zhao-yiming/sprite-data.js?v=2.1.0",
+    "assets/office/xu-qingqing/sprite-data.js?v=2.1.0",
+    "assets/office/xu-yunfeng/sprite-data.js?v=2.1.0",
+    "assets/office/lu-jiajun/sprite-data.js?v=2.1.0",
+    "assets/office/he-yuxuan/sprite-data.js?v=2.1.0",
+    "assets/office/wu-qiming/sprite-data.js?v=2.1.0",
+    "assets/office/fang-rui/sprite-data.js?v=2.1.0",
+    "assets/office/liao-yifan/sprite-data.js?v=2.1.0",
+    "assets/office/jiang-minghao/sprite-data.js?v=2.1.0",
+    "assets/office/qin-zirui/sprite-data.js?v=2.1.0",
+    "assets/office/song-wanqing/sprite-data.js?v=2.1.0",
+    "assets/office/qian-siyu/sprite-data.js?v=2.1.0",
+    "assets/office/dong-zekun/sprite-data.js?v=2.1.0",
+    "assets/office/xiao-zimo/sprite-data.js?v=2.1.0",
+    "assets/office/fang-haotian/sprite-data.js?v=2.1.0",
+    "assets/office/wen-shaobai/sprite-data.js?v=2.1.0",
+    "assets/office/cui-yupeng/sprite-data.js?v=2.1.0",
+    "assets/office/lin-yifan/sprite-data.js?v=2.1.0",
+    "assets/office/su-chengyou/sprite-data.js?v=2.1.0",
+    "assets/office/he-jingxing/sprite-data.js?v=2.1.0",
+    "assets/office/shen-jingnian/sprite-data.js?v=2.1.0",
+    "assets/office/tan-wenbo/sprite-data.js?v=2.1.0",
+    "assets/office/peng-junxi/sprite-data.js?v=2.1.0",
+    "assets/office/ma-shuhang/sprite-data.js?v=2.1.0",
+    "assets/office/lu-mingzhe/sprite-data.js?v=2.1.0",
+    "assets/office/gu-zichen/sprite-data.js?v=2.1.0",
+    "assets/office/qi-jingshen/sprite-data.js?v=2.1.0",
+    "assets/office/zhou-yudie/sprite-data.js?v=2.1.0",
+    "assets/office/zhong-linger/sprite-data.js?v=2.1.0",
+    "assets/office/zhong-liche/sprite-data.js?v=2.1.0",
+    "assets/office/ye-qinghuan/sprite-data.js?v=2.1.0",
+    "assets/office/ye-lingzhou/sprite-data.js?v=2.1.0",
+    "assets/office/yang-jingcheng/sprite-data.js?v=2.1.0",
+    "assets/office/xiao-wanru/sprite-data.js?v=2.1.0",
+    "assets/office/xia-zhiqing/sprite-data.js?v=2.1.0",
+    "assets/office/wen-xunxia/sprite-data.js?v=2.1.0",
+    "assets/office/tang-zhiruo/sprite-data.js?v=2.1.0",
+    "assets/office/tang-yiheng/sprite-data.js?v=2.1.0",
+    "assets/office/su-mucheng/sprite-data.js?v=2.1.0",
+    "assets/office/ren-xinran/sprite-data.js?v=2.1.0",
+    "assets/office/pei-zhiyan/sprite-data.js?v=2.1.0",
+    "assets/office/pei-nianci/sprite-data.js?v=2.1.0",
+    "assets/office/meng-yao/sprite-data.js?v=2.1.0",
+    "assets/office/lu-zhiwei/sprite-data.js?v=2.1.0",
+    "assets/office/lu-siqi/sprite-data.js?v=2.1.0",
+    "assets/office/li-ruogu/sprite-data.js?v=2.1.0",
+    "assets/office/ke-zhenyu/sprite-data.js?v=2.1.0",
+    "assets/office/jiang-xueying/sprite-data.js?v=2.1.0",
+    "assets/office/jiang-yingzhou/sprite-data.js?v=2.1.0",
+    "assets/office/ji-hansheng/sprite-data.js?v=2.1.0",
+    "assets/office/he-muqing/sprite-data.js?v=2.1.0",
+    "assets/office/han-shuyao/sprite-data.js?v=2.1.0",
+    "assets/office/gu-wanning/sprite-data.js?v=2.1.0",
+    "assets/office/fu-tingchen/sprite-data.js?v=2.1.0",
+    "assets/office/fang-yuwei/sprite-data.js?v=2.1.0",
+    "assets/office/du-yichen/sprite-data.js?v=2.1.0",
+    "assets/office/deng-xingran/sprite-data.js?v=2.1.0",
+    "assets/office/chu-qingyi/sprite-data.js?v=2.1.0",
+    "assets/office/cheng-yuanhang/sprite-data.js?v=2.1.0",
+    "assets/office/cheng-wanzhou/sprite-data.js?v=2.1.0",
+    "assets/office/chen-jiashu/sprite-data.js?v=2.1.0",
+    "assets/office/bai-nianan/sprite-data.js?v=2.1.0",
+    "assets/office/bai-chengan/sprite-data.js?v=2.1.0",
+    "assets/office/yin-ruolan/sprite-data.js?v=2.1.0",
+    "assets/office/qiao-wanqing/sprite-data.js?v=2.1.0",
+    "assets/office/cui-ruoxi/sprite-data.js?v=2.1.0",
+    "assets/office/fan-yutong/sprite-data.js?v=2.1.0",
+    "assets/office/jiang-yining/sprite-data.js?v=2.1.0",
+    "assets/office/yu-sihan/sprite-data.js?v=2.1.0",
+    "assets/office/zheng-yuning/sprite-data.js?v=2.1.0",
+    "assets/office/wu-sicheng/sprite-data.js?v=2.1.0",
+    "assets/office/sun-bowen/sprite-data.js?v=2.1.0",
+    "assets/office/liu-ruize/sprite-data.js?v=2.1.0",
+    "assets/office/ruan-jingrou/sprite-data.js?v=2.1.0",
+    "assets/office/li-chuxue/sprite-data.js?v=2.1.0",
+    "assets/office/du-qingzhi/sprite-data.js?v=2.1.0",
+    "assets/office/liang-qiuyue/sprite-data.js?v=2.1.0",
+    "assets/office/qin-yige/sprite-data.js?v=2.1.0",
+    "assets/office/shao-anan/sprite-data.js?v=2.1.0",
+    "assets/office/tang-shiyun/sprite-data.js?v=2.1.0",
+    "office-characters.js?v=1.18.0",
+    "office-interaction.js?v=1.2.0",
+    "office-actor.js?v=web-ready-1",
+    "office-social.js?v=1.2.0",
+    "equipment-catalog.js",
+    "equipment-system.js",
+    "equipment-ui.js",
+    "office-decor.js?v=web-ready-1",
+    "office-ui.js?v=2.11.0",
+    "office-messages.js?v=1.3.0",
+    "meeting-ui.js?v=1.2.1",
+    "member-welcome-ui.js?v=1.2.1",
+    "onboarding-meeting.js?v=1.5.5",
+    "rewards-ui.js?v=1.0.0",
+    "sidebar-ui.js?v=1.0.0",
+    "game-feel.js?v=1.0.0",
+    "revenue-ui.js?v=1.0.0",
+    "tasks-ui.js?v=1.1.0",
+    "player-looks.js?v=1.0.0",
+    "game-chrome.js",
+    "title-ui.js?v=1.1.0",
+    "vendor/pinyin-pro/pinyin-pro-3.29.5.js",
+    "career-setup.js?v=1.0.0",
+    "outcomes-ui.js?v=1.0.0",
+    "call-audio.js?v=1.0.0",
+    "audio.js?v=1.0.0",
+    "leadership-calls-ui.js?v=1.0.0",
+    "intern-shifts.js?v=1.0.0",
+    "work-activities.js",
+    "guidance-feedback.js",
+    "benefit-feedback.js",
+    "benefit-feedback-ui.js",
+    "combat-view-style.js?v=1.0.0",
+    "combat-tutorial.js",
+    "combat-ui.js?v=1.0.0",
+    "league-matchday-ui.js?v=1.0.0",
+    "game-purchase.js?v=1.0.0",
+    "app.js?v=rating-fix-2"
+  ],
+  "version": "a751fa47521411457c37",
+  "resources": [
+    {
+      "url": "analytics-dashboard.css",
+      "bytes": 17204,
+      "hash": "56ac14541571b10c6d2d",
+      "kind": "style"
+    },
+    {
+      "url": "analytics.js?v=0.7.0",
+      "bytes": 18002,
+      "hash": "222470f8096633da6f3c",
+      "kind": "code"
+    },
+    {
+      "url": "app.js?v=rating-fix-2",
+      "bytes": 71871,
+      "hash": "4ffe8b3a3d8e0f280781",
+      "kind": "code"
+    },
+    {
+      "url": "assets/audio/apple-reflection.m4a",
+      "bytes": 200736,
+      "hash": "ea6d72beb2d9116ea5f6",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/feeling-happy.mp3",
+      "bytes": 4736484,
+      "hash": "73f8fa95c7fa9f835fcc",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/serene-view.mp3",
+      "bytes": 3647991,
+      "hash": "556ae7a19c783bd66659",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/sfx/accept.mp3",
+      "bytes": 103292,
+      "hash": "c543ed894603c172c4f5",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/sfx/error.mp3",
+      "bytes": 24237,
+      "hash": "84c4cf3ac8a088886d15",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/sfx/pop.mp3",
+      "bytes": 34316,
+      "hash": "e0653cef1c85d54bdb8e",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/sfx/sparkle.mp3",
+      "bytes": 58797,
+      "hash": "44976b8df72acd5c2391",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/sfx/success.mp3",
+      "bytes": 51309,
+      "hash": "90d1828cd44b9cc39676",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/sfx/tap.mp3",
+      "bytes": 12717,
+      "hash": "a61cc6c81c943d1efd81",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/sfx/warning.mp3",
+      "bytes": 36909,
+      "hash": "ee9d51fb1a6b621ec1e7",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/sfx/win-bell.mp3",
+      "bytes": 101372,
+      "hash": "f8f3332c562ab586d9cf",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/call-lin-yue-wide.webp",
+      "bytes": 166694,
+      "hash": "8b5a278018becf5358de",
+      "kind": "image"
+    },
+    {
+      "url": "assets/call-qin-feng-wide.webp",
+      "bytes": 166534,
+      "hash": "57af9bd86091555d95fa",
+      "kind": "image"
+    },
+    {
+      "url": "assets/call-xu-zhixing-wide.webp",
+      "bytes": 228172,
+      "hash": "b1a8659d3df15bdc5c3e",
+      "kind": "image"
+    },
+    {
+      "url": "assets/call-zhou-yan-wide.webp",
+      "bytes": 169624,
+      "hash": "ea67df7340586da3a7a4",
+      "kind": "image"
+    },
+    {
+      "url": "assets/career-observatory-v1.webp",
+      "bytes": 278386,
+      "hash": "c8da0ec8be5101644655",
+      "kind": "image"
+    },
+    {
+      "url": "assets/career-origins-v1.webp",
+      "bytes": 396978,
+      "hash": "33f113d3020c940baa8b",
+      "kind": "image"
+    },
+    {
+      "url": "assets/combat-arena-v1.webp",
+      "bytes": 228922,
+      "hash": "9e67c9d51f317d5fea4f",
+      "kind": "image"
+    },
+    {
+      "url": "assets/combat-icons-v1.webp",
+      "bytes": 484206,
+      "hash": "3970709c10c8f51d5a85",
+      "kind": "image"
+    },
+    {
+      "url": "assets/combat-preparation-daylight-v1.webp",
+      "bytes": 195286,
+      "hash": "ce548ff143c4a41fb405",
+      "kind": "image"
+    },
+    {
+      "url": "assets/combat-status-icons-v1.png",
+      "bytes": 2020756,
+      "hash": "7cd632f2438906e72021",
+      "kind": "image"
+    },
+    {
+      "url": "assets/contact-support.png",
+      "bytes": 417394,
+      "hash": "9dcd85ea03d9f2f1dbe0",
+      "kind": "image"
+    },
+    {
+      "url": "assets/contact-xiaohongshu.png",
+      "bytes": 326494,
+      "hash": "07e9d1bc1bd780e388a7",
+      "kind": "image"
+    },
+    {
+      "url": "assets/daxuan-logo.webp",
+      "bytes": 59776,
+      "hash": "e6505557a1587633d104",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/E101.png",
+      "bytes": 52158,
+      "hash": "d18648aa69739825c6f7",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/E102.png",
+      "bytes": 81946,
+      "hash": "ffb9181844b9d0cd2d54",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/E103.png",
+      "bytes": 74303,
+      "hash": "0d31a087e05ba1834d2e",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/E104.png",
+      "bytes": 76822,
+      "hash": "04e4d937dcc04bd66de9",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/E105.png",
+      "bytes": 78885,
+      "hash": "fd2ca909d2f4a7a184b1",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/E106.png",
+      "bytes": 56368,
+      "hash": "4620c64080fbf2baf5a6",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/E201.png",
+      "bytes": 51564,
+      "hash": "d99b5f18ec9e16a72bf9",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/E202.png",
+      "bytes": 71045,
+      "hash": "3adf102adc6461d1b40e",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/E203.png",
+      "bytes": 76046,
+      "hash": "9f302a6d30277b40a4c6",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/E204.png",
+      "bytes": 62648,
+      "hash": "f21e26d34e2c406d7f98",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/E205.png",
+      "bytes": 46969,
+      "hash": "7247cd49e97e9fcfbc02",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/E206.png",
+      "bytes": 70073,
+      "hash": "76bf543f5a9843791396",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/E301.png",
+      "bytes": 78196,
+      "hash": "4c4721ebce1f983ed062",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/E302.png",
+      "bytes": 78073,
+      "hash": "6d8a5a6f77556d2b5ca5",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/E303.png",
+      "bytes": 74880,
+      "hash": "4c48bd3975c754ebddaa",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/E304.png",
+      "bytes": 66725,
+      "hash": "fd3b70ede228c1fab12f",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/E305.png",
+      "bytes": 74908,
+      "hash": "812c1ea34244c51263d2",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/E306.png",
+      "bytes": 63983,
+      "hash": "3146de092dbad883bde8",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/E401.png",
+      "bytes": 72408,
+      "hash": "e3ad4812205e47067cac",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/E402.png",
+      "bytes": 77095,
+      "hash": "852c9d92d067aa06b808",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/E403.png",
+      "bytes": 64321,
+      "hash": "aa217373667d59dafb73",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/E404.png",
+      "bytes": 75699,
+      "hash": "d642d7c5a0b8a7837c18",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/E405.png",
+      "bytes": 67141,
+      "hash": "f342908c6e2d71577123",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/E406.png",
+      "bytes": 70697,
+      "hash": "562b96ce5ed02e2d7894",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/I101.png",
+      "bytes": 55029,
+      "hash": "c50273a3757ca5d00c41",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/I102.png",
+      "bytes": 60166,
+      "hash": "cd3e264710e1dead790e",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/I103.png",
+      "bytes": 67109,
+      "hash": "d6996569fc2c34614e36",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/I104.png",
+      "bytes": 57681,
+      "hash": "55b5159981f653ff11c7",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/I105.png",
+      "bytes": 62127,
+      "hash": "19f67911e39f8b6900e5",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/I201.png",
+      "bytes": 72153,
+      "hash": "488d95c8f434f95e3057",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/I202.png",
+      "bytes": 56863,
+      "hash": "cb27852aaa0aba7cb475",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/I203.png",
+      "bytes": 72727,
+      "hash": "2572bfa36517cac71aac",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/I204.png",
+      "bytes": 79307,
+      "hash": "1ef5d687f07983bc5ec8",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/I205.png",
+      "bytes": 70433,
+      "hash": "4a3a5c794f964f12602d",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/I301.png",
+      "bytes": 59540,
+      "hash": "50d5795559541b868286",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/I302.png",
+      "bytes": 55943,
+      "hash": "3a0c8729b5c620d89a8b",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/I303.png",
+      "bytes": 64782,
+      "hash": "e5bafa9b504acbd4b6c5",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/I304.png",
+      "bytes": 66356,
+      "hash": "32229f4daedaed7c9d88",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/I305.png",
+      "bytes": 73775,
+      "hash": "df6647f77f46ca5d851d",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/I401.png",
+      "bytes": 82868,
+      "hash": "5ef9c0978ee392eaa568",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/I402.png",
+      "bytes": 85996,
+      "hash": "dbe551c78db65dbf4e81",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/I403.png",
+      "bytes": 61031,
+      "hash": "3e1b7b1394bbc8aee473",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/I404.png",
+      "bytes": 81831,
+      "hash": "bbfb95785919db8d6068",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/I405.png",
+      "bytes": 77505,
+      "hash": "c67f5410bfc085db8e29",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/M101.png",
+      "bytes": 61990,
+      "hash": "2b9c4157ddf2ab3c4806",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/M201.png",
+      "bytes": 79873,
+      "hash": "e3411a73450184be3e2f",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/M301.png",
+      "bytes": 79911,
+      "hash": "cd67181056fb0cf495fd",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/M401.png",
+      "bytes": 60924,
+      "hash": "31f35d831fef8c8eda4a",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/M402.png",
+      "bytes": 59112,
+      "hash": "6aa7df2f63424f068241",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/M403.png",
+      "bytes": 68037,
+      "hash": "1909a2a381fcb5863dad",
+      "kind": "image"
+    },
+    {
+      "url": "assets/equipment/M404.png",
+      "bytes": 76823,
+      "hash": "ac5582dd3fa2ef0ad71a",
+      "kind": "image"
+    },
+    {
+      "url": "assets/fonts/OFL.txt",
+      "bytes": 4388,
+      "hash": "1c05c68c34f9708415aa",
+      "kind": "code"
+    },
+    {
+      "url": "assets/fonts/pm-ui-sans.woff",
+      "bytes": 108296,
+      "hash": "0be1aff9cfecae58aeca",
+      "kind": "font"
+    },
+    {
+      "url": "assets/hud-gold-coin-v1.webp",
+      "bytes": 325474,
+      "hash": "25240fd40d7d08937432",
+      "kind": "image"
+    },
+    {
+      "url": "assets/iphone-18-pro-frame.webp",
+      "bytes": 188884,
+      "hash": "7ab4b0e58f2d847274ca",
+      "kind": "image"
+    },
+    {
+      "url": "assets/league-companies/alibaba.webp",
+      "bytes": 3620,
+      "hash": "5962d6c525e907650114",
+      "kind": "image"
+    },
+    {
+      "url": "assets/league-companies/baidu.webp",
+      "bytes": 5534,
+      "hash": "2e614e37c3c99e3f0d69",
+      "kind": "image"
+    },
+    {
+      "url": "assets/league-companies/bilibili.webp",
+      "bytes": 3412,
+      "hash": "6882dad41868d60e70d1",
+      "kind": "image"
+    },
+    {
+      "url": "assets/league-companies/bytedance.webp",
+      "bytes": 1694,
+      "hash": "b0c29c04f2054d9213e4",
+      "kind": "image"
+    },
+    {
+      "url": "assets/league-companies/ctrip.webp",
+      "bytes": 4094,
+      "hash": "3ec5922ca86e1dda6cf3",
+      "kind": "image"
+    },
+    {
+      "url": "assets/league-companies/didi.webp",
+      "bytes": 2018,
+      "hash": "643f4b20975916e1a118",
+      "kind": "image"
+    },
+    {
+      "url": "assets/league-companies/huawei-generated-v1.png",
+      "bytes": 1072786,
+      "hash": "944b0e3d7f641e3bd592",
+      "kind": "image"
+    },
+    {
+      "url": "assets/league-companies/jd.webp",
+      "bytes": 1792,
+      "hash": "a1e560f76f12e542018f",
+      "kind": "image"
+    },
+    {
+      "url": "assets/league-companies/kuaishou.webp",
+      "bytes": 4766,
+      "hash": "3d9d70e36eeb0110f0cf",
+      "kind": "image"
+    },
+    {
+      "url": "assets/league-companies/meituan.webp",
+      "bytes": 3216,
+      "hash": "b58e9a95538eec8c76ba",
+      "kind": "image"
+    },
+    {
+      "url": "assets/league-companies/netease.webp",
+      "bytes": 7440,
+      "hash": "92ecf74e21c07e54bcc0",
+      "kind": "image"
+    },
+    {
+      "url": "assets/league-companies/pdd.webp",
+      "bytes": 8496,
+      "hash": "9349c2e711095bced980",
+      "kind": "image"
+    },
+    {
+      "url": "assets/league-companies/player-company-v1.png",
+      "bytes": 1013505,
+      "hash": "962862daa9f06180beef",
+      "kind": "image"
+    },
+    {
+      "url": "assets/league-companies/tencent.webp",
+      "bytes": 5294,
+      "hash": "950d94747e8d2d4f6b40",
+      "kind": "image"
+    },
+    {
+      "url": "assets/league-companies/xiaohongshu.webp",
+      "bytes": 3062,
+      "hash": "c5ad601ca098a491a3b9",
+      "kind": "image"
+    },
+    {
+      "url": "assets/league-companies/xiaomi-generated-v1.png",
+      "bytes": 1062785,
+      "hash": "e7774d4d2e129f40d468",
+      "kind": "image"
+    },
+    {
+      "url": "assets/league-emblem-internet-v1.png",
+      "bytes": 557441,
+      "hash": "319e3c9445d5741174f5",
+      "kind": "image"
+    },
+    {
+      "url": "assets/loading-poster-v1.webp",
+      "bytes": 316088,
+      "hash": "8b192bff7442d8c4204b",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office.webp",
+      "bytes": 222964,
+      "hash": "78b70bd10ca39b310689",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/bai-chengan/atlas-v2.webp",
+      "bytes": 286076,
+      "hash": "6e21331fa0b102adbc57",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/bai-chengan/atlas.json",
+      "bytes": 4914,
+      "hash": "9fc47486ccafc07f173b",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/bai-chengan/sprite-data.js?v=2.1.0",
+      "bytes": 2391,
+      "hash": "625d5a5b9576bed93bd8",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/bai-muchuan/atlas-v2.webp",
+      "bytes": 242092,
+      "hash": "75b1d66c6dafe7a36e0e",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/bai-muchuan/atlas.json",
+      "bytes": 4917,
+      "hash": "fa675231cfac0d6ceb10",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/bai-muchuan/sprite-data.js?v=2.1.0",
+      "bytes": 2394,
+      "hash": "04e28e267243ea29cdba",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/bai-nianan/atlas-v2.webp",
+      "bytes": 289756,
+      "hash": "2f5ec9ba85fba5505055",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/bai-nianan/atlas.json",
+      "bytes": 4919,
+      "hash": "b6f0ea86fad6859cdf5b",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/bai-nianan/sprite-data.js?v=2.1.0",
+      "bytes": 2395,
+      "hash": "6f3192616725c368b265",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/cai-mingxuan/atlas-v2.webp",
+      "bytes": 274986,
+      "hash": "da9c7ffe6242b753d577",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/cai-mingxuan/atlas.json",
+      "bytes": 4920,
+      "hash": "4efd2da5a9537deceeae",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/cai-mingxuan/sprite-data.js?v=2.1.0",
+      "bytes": 2398,
+      "hash": "14c2f0493b969466a40a",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/cao-xiangchen/atlas-v2.webp",
+      "bytes": 242378,
+      "hash": "84508b8c5b4f2751ee42",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/cao-xiangchen/atlas.json",
+      "bytes": 4919,
+      "hash": "4aec800da0de509e0ef2",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/cao-xiangchen/sprite-data.js?v=2.1.0",
+      "bytes": 2398,
+      "hash": "0a8d89e7cefc24b72333",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/chai-xiuyuan/atlas-v2.webp",
+      "bytes": 253884,
+      "hash": "b73ca385a9eb91c63af3",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/chai-xiuyuan/atlas.json",
+      "bytes": 4918,
+      "hash": "e56b7419a6a2d1fdb697",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/chai-xiuyuan/sprite-data.js?v=2.1.0",
+      "bytes": 2396,
+      "hash": "070353d2bd2b0ce7fda6",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/chang-sicheng/atlas-v2.webp",
+      "bytes": 272068,
+      "hash": "a001b491cf156c90d291",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/chang-sicheng/atlas.json",
+      "bytes": 4920,
+      "hash": "b4416516d52902e295ea",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/chang-sicheng/sprite-data.js?v=2.1.0",
+      "bytes": 2399,
+      "hash": "41f637190e3a264c2dc4",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/chen-jiashu/atlas-v2.webp",
+      "bytes": 290936,
+      "hash": "57c1dc3488d18c85df99",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/chen-jiashu/atlas.json",
+      "bytes": 4919,
+      "hash": "6ad4e434490a8fd15e93",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/chen-jiashu/sprite-data.js?v=2.1.0",
+      "bytes": 2396,
+      "hash": "f227a8fae646fbdab228",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/chen-yuqing/atlas-v2.webp",
+      "bytes": 287548,
+      "hash": "997381374c75e8e2a435",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/chen-yuqing/atlas.json",
+      "bytes": 4916,
+      "hash": "1524bda2d113c6a7b5c5",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/chen-yuqing/sprite-data.js?v=2.1.0",
+      "bytes": 2393,
+      "hash": "cbf126a3955780af34ea",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/cheng-chuan/atlas-v2.webp",
+      "bytes": 257700,
+      "hash": "5dbd1e177882bea8adc3",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/cheng-chuan/atlas.json",
+      "bytes": 4916,
+      "hash": "12e44ab607049a43107f",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/cheng-chuan/sprite-data.js?v=2.1.0",
+      "bytes": 2393,
+      "hash": "980854d3d0c36cdf156f",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/cheng-wanzhou/atlas-v2.webp",
+      "bytes": 290330,
+      "hash": "59c3de8d8605b1ba41f3",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/cheng-wanzhou/atlas.json",
+      "bytes": 4915,
+      "hash": "06dad865deaed7faf3b7",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/cheng-wanzhou/sprite-data.js?v=2.1.0",
+      "bytes": 2394,
+      "hash": "0e115f1173a6dfdeec22",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/cheng-yuanhang/atlas-v2.webp",
+      "bytes": 292868,
+      "hash": "7fd25c87131e756cd662",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/cheng-yuanhang/atlas.json",
+      "bytes": 4917,
+      "hash": "e60bb9c4c788fb7630e1",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/cheng-yuanhang/sprite-data.js?v=2.1.0",
+      "bytes": 2397,
+      "hash": "9b73ab678bb6225fdd81",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/chu-qingyi/atlas-v2.webp",
+      "bytes": 289238,
+      "hash": "256d3a3e477d123650fa",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/chu-qingyi/atlas.json",
+      "bytes": 4916,
+      "hash": "05c74e89d8a0e605cb9a",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/chu-qingyi/sprite-data.js?v=2.1.0",
+      "bytes": 2392,
+      "hash": "7dc3186f5828eaee968b",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/chu-tiankuo/atlas-v2.webp",
+      "bytes": 252746,
+      "hash": "fb4bdd928a470bc88005",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/chu-tiankuo/atlas.json",
+      "bytes": 4923,
+      "hash": "3c848b451ad5c99c0142",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/chu-tiankuo/sprite-data.js?v=2.1.0",
+      "bytes": 2400,
+      "hash": "0a156b8844fb4ce4b6dd",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/cui-ruoxi/atlas-v2.webp",
+      "bytes": 289570,
+      "hash": "0225b4d3862232e1fea8",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/cui-ruoxi/atlas.json",
+      "bytes": 4920,
+      "hash": "eeede7fe1a81d04fb752",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/cui-ruoxi/sprite-data.js?v=2.1.0",
+      "bytes": 2395,
+      "hash": "9e6ec2fa3b28920d4b1e",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/cui-yupeng/atlas-v2.webp",
+      "bytes": 264532,
+      "hash": "5bdb1623a3135f02ef21",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/cui-yupeng/atlas.json",
+      "bytes": 4919,
+      "hash": "eb7397ca92d8914546dc",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/cui-yupeng/sprite-data.js?v=2.1.0",
+      "bytes": 2395,
+      "hash": "45d7e8ca9a5caf936c85",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/dai-ruochen/atlas-v2.webp",
+      "bytes": 249104,
+      "hash": "1daaca1b92c1cafadf85",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/dai-ruochen/atlas.json",
+      "bytes": 4918,
+      "hash": "feb9002da988fec3ca76",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/dai-ruochen/sprite-data.js?v=2.1.0",
+      "bytes": 2395,
+      "hash": "71f1f1549347477ce3ec",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/decor/desks-nordic-cream-transparent-v2.webp",
+      "bytes": 93214,
+      "hash": "1364eb53d2f227057c75",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/decor/desks-obsidian-tech-transparent-v2.webp",
+      "bytes": 78808,
+      "hash": "44759a8b922c83b75d76",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/decor/desks-walnut-transparent-v2.webp",
+      "bytes": 72556,
+      "hash": "f89a1cd952e4ecc531fb",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/decor/desks-warm-taupe-transparent-v2.webp",
+      "bytes": 95666,
+      "hash": "0635031bf78d9c46d73a",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/decor/lobby-oak-v1.webp",
+      "bytes": 222378,
+      "hash": "f57db4b7083d1529509a",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/decor/lobby-terrazzo-v1.webp",
+      "bytes": 202338,
+      "hash": "df2e7cb42437e5ae6b0b",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/decor/workspace-carpet-bluegray-herringbone-v1.webp",
+      "bytes": 254554,
+      "hash": "0dd98f770abd0e4b40a5",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/decor/workspace-carpet-charcoal-module-v1.webp",
+      "bytes": 251482,
+      "hash": "d2fac4469e2b9a93c3dd",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/decor/workspace-carpet-warm-greige-v1.webp",
+      "bytes": 233480,
+      "hash": "d974fbc4f1afc072cc79",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/deng-xingran/atlas-v2.webp",
+      "bytes": 317848,
+      "hash": "398d38a218be58964242",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/deng-xingran/atlas.json",
+      "bytes": 4918,
+      "hash": "c79c73956977ef81260d",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/deng-xingran/sprite-data.js?v=2.1.0",
+      "bytes": 2396,
+      "hash": "606a122843a49c124896",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/ding-siyuan/atlas-v2.webp",
+      "bytes": 247782,
+      "hash": "f2176e9d66c3e1c5a827",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/ding-siyuan/atlas.json",
+      "bytes": 4919,
+      "hash": "eb50e029131f93ef83ed",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/ding-siyuan/sprite-data.js?v=2.1.0",
+      "bytes": 2396,
+      "hash": "6c500e5a0f4122dd2b21",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/dong-zekun/atlas-v2.webp",
+      "bytes": 248982,
+      "hash": "4859a83b94fdb013c007",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/dong-zekun/atlas.json",
+      "bytes": 4917,
+      "hash": "de6d123af7a5c28fd263",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/dong-zekun/sprite-data.js?v=2.1.0",
+      "bytes": 2393,
+      "hash": "73a7fd481bc193ef4446",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/du-jingfeng/atlas-v2.webp",
+      "bytes": 250680,
+      "hash": "b5c76a59c61baa39f709",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/du-jingfeng/atlas.json",
+      "bytes": 4919,
+      "hash": "2a8b1d16187b7782f020",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/du-jingfeng/sprite-data.js?v=2.1.0",
+      "bytes": 2396,
+      "hash": "ccdda1cb539e0163369f",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/du-qingzhi/atlas-v2.webp",
+      "bytes": 280370,
+      "hash": "b314bd670fcd7f1f67ae",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/du-qingzhi/atlas.json",
+      "bytes": 4918,
+      "hash": "2beaa9e04dd21adcc0be",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/du-qingzhi/sprite-data.js?v=2.1.0",
+      "bytes": 2394,
+      "hash": "279aaace2ade411fcf1f",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/du-yichen/atlas-v2.webp",
+      "bytes": 274156,
+      "hash": "6a31e8b0fd365ecce62a",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/du-yichen/atlas.json",
+      "bytes": 4914,
+      "hash": "3f3989e3ecf62cacc14c",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/du-yichen/sprite-data.js?v=2.1.0",
+      "bytes": 2389,
+      "hash": "0df626ab12a03c9cd231",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/duan-yunchuan/atlas-v2.webp",
+      "bytes": 284772,
+      "hash": "5c1adc80242c8b0219e8",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/duan-yunchuan/atlas.json",
+      "bytes": 4920,
+      "hash": "1da59927a94ec711b037",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/duan-yunchuan/sprite-data.js?v=2.1.0",
+      "bytes": 2399,
+      "hash": "4a399478c77063054bdc",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/fan-xinghe/atlas-v2.webp",
+      "bytes": 256282,
+      "hash": "054c57d516a0c7c925cc",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/fan-xinghe/atlas.json",
+      "bytes": 4919,
+      "hash": "312997c72640462399a9",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/fan-xinghe/sprite-data.js?v=2.1.0",
+      "bytes": 2395,
+      "hash": "9f6ad31373e6caa0f3e4",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/fan-yutong/atlas-v2.webp",
+      "bytes": 265192,
+      "hash": "13c16b013d268dfed6bb",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/fan-yutong/atlas.json",
+      "bytes": 4919,
+      "hash": "048f6d9a48ffe61c4de1",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/fan-yutong/sprite-data.js?v=2.1.0",
+      "bytes": 2395,
+      "hash": "dc74a7442d3822d93cc2",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/fang-haotian/atlas-v2.webp",
+      "bytes": 252236,
+      "hash": "042166976b7e8ca15e68",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/fang-haotian/atlas.json",
+      "bytes": 4916,
+      "hash": "1212ecd31d5f94969516",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/fang-haotian/sprite-data.js?v=2.1.0",
+      "bytes": 2394,
+      "hash": "6a0ee73c90a6d0e0c181",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/fang-jingyao/atlas-v2.webp",
+      "bytes": 275034,
+      "hash": "b8a3bd2a68fa7f66ca01",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/fang-jingyao/atlas.json",
+      "bytes": 4919,
+      "hash": "633403478c7138fd39fd",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/fang-jingyao/sprite-data.js?v=2.1.0",
+      "bytes": 2397,
+      "hash": "84eabdc15461cce4ee5f",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/fang-rui/atlas-v2.webp",
+      "bytes": 268234,
+      "hash": "3a0f3e1f350c27bbaa96",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/fang-rui/atlas.json",
+      "bytes": 4914,
+      "hash": "8e62ec08db5d30bcabd6",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/fang-rui/sprite-data.js?v=2.1.0",
+      "bytes": 2388,
+      "hash": "876880bedaafd7c15d40",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/fang-yi/atlas-v2.webp",
+      "bytes": 230482,
+      "hash": "f6dd38dd550f46536635",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/fang-yi/atlas.json",
+      "bytes": 4917,
+      "hash": "f985f65558d869fc795e",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/fang-yi/sprite-data.js?v=2.1.0",
+      "bytes": 2390,
+      "hash": "f00608569e7f311c7e29",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/fang-yuwei/atlas-v2.webp",
+      "bytes": 295408,
+      "hash": "b9151c5eb92beb8a5999",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/fang-yuwei/atlas.json",
+      "bytes": 4916,
+      "hash": "e75486574b6a3772fffc",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/fang-yuwei/sprite-data.js?v=2.1.0",
+      "bytes": 2392,
+      "hash": "5649e8ab402bab1d9312",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/fu-tingchen/atlas-v2.webp",
+      "bytes": 317236,
+      "hash": "d26f47cf9e81934b5aba",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/fu-tingchen/atlas.json",
+      "bytes": 4920,
+      "hash": "d4091a4f599c0e62a514",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/fu-tingchen/sprite-data.js?v=2.1.0",
+      "bytes": 2397,
+      "hash": "3f6a8e0637b9847f5ccc",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/gao-zihan/atlas-v2.webp",
+      "bytes": 303384,
+      "hash": "3bec510f7a80eb1c3a55",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/gao-zihan/atlas.json",
+      "bytes": 4918,
+      "hash": "98a6f399766bfe36a683",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/gao-zihan/sprite-data.js?v=2.1.0",
+      "bytes": 2393,
+      "hash": "9ec8ca6dc5ced6d338c3",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/gu-chenxi/atlas-v2.webp",
+      "bytes": 285058,
+      "hash": "6ce1d00dc592b584900c",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/gu-chenxi/atlas.json",
+      "bytes": 4920,
+      "hash": "4753e2a8fcbb9ac166a6",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/gu-chenxi/sprite-data.js?v=2.1.0",
+      "bytes": 2395,
+      "hash": "bde74a864e59b0708cfa",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/gu-heng/atlas-v2.webp",
+      "bytes": 233176,
+      "hash": "6c8b2e4c32fe4976c2ae",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/gu-heng/atlas.json",
+      "bytes": 4916,
+      "hash": "9668009d2a9992ce5e99",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/gu-heng/sprite-data.js?v=2.1.0",
+      "bytes": 2389,
+      "hash": "262968dbcfae06741164",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/gu-wanning/atlas-v2.webp",
+      "bytes": 306760,
+      "hash": "a3ca9916232e26e4c2a1",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/gu-wanning/atlas.json",
+      "bytes": 4920,
+      "hash": "f335bdf7dda27c18e536",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/gu-wanning/sprite-data.js?v=2.1.0",
+      "bytes": 2396,
+      "hash": "73cc1427e74341f73fa0",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/gu-zichen/atlas-v2.webp",
+      "bytes": 254652,
+      "hash": "f90632e7f0a6b1ca184d",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/gu-zichen/atlas.json",
+      "bytes": 4919,
+      "hash": "b2586d81d08bcfdfe58f",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/gu-zichen/sprite-data.js?v=2.1.0",
+      "bytes": 2394,
+      "hash": "6fc48da2df148b91a0e0",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/guo-yifan/atlas-v2.webp",
+      "bytes": 253820,
+      "hash": "71ce6c6f6f644bdd1963",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/guo-yifan/atlas.json",
+      "bytes": 4917,
+      "hash": "6c2e132b0ae219ee9983",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/guo-yifan/sprite-data.js?v=2.1.0",
+      "bytes": 2392,
+      "hash": "349d568c74757834d099",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/han-muchuan/atlas-v2.webp",
+      "bytes": 279814,
+      "hash": "9b86fc3af3ac33a8cf05",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/han-muchuan/atlas.json",
+      "bytes": 4919,
+      "hash": "96884f985940fd23b3dd",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/han-muchuan/sprite-data.js?v=2.1.0",
+      "bytes": 2396,
+      "hash": "328c10163c1aa7b31061",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/han-shuyao/atlas-v2.webp",
+      "bytes": 291762,
+      "hash": "0b3cbc3d2748a24054e0",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/han-shuyao/atlas.json",
+      "bytes": 4919,
+      "hash": "d218b3311b4f4728d082",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/han-shuyao/sprite-data.js?v=2.1.0",
+      "bytes": 2395,
+      "hash": "cc68fbc4300f8fe9be79",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/han-zhiwei/atlas-v2.webp",
+      "bytes": 270076,
+      "hash": "ff0ae9f7cc291f974c2d",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/han-zhiwei/atlas.json",
+      "bytes": 4918,
+      "hash": "9a24318ec9bf7e2a6132",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/han-zhiwei/sprite-data.js?v=2.1.0",
+      "bytes": 2394,
+      "hash": "0080afec165b1b6f1e83",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/han-zimo/atlas-v2.webp",
+      "bytes": 267866,
+      "hash": "4c3fe399edce228d9b99",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/han-zimo/atlas.json",
+      "bytes": 4923,
+      "hash": "09f119729feb57397d00",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/han-zimo/sprite-data.js?v=2.1.0",
+      "bytes": 2397,
+      "hash": "50b2168ed8df07cf522f",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/he-chuan/atlas-v2.webp",
+      "bytes": 265830,
+      "hash": "37639964db4b3b2436eb",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/he-chuan/atlas.json",
+      "bytes": 4915,
+      "hash": "a5e00c648ab88dfdc62f",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/he-chuan/sprite-data.js?v=2.1.0",
+      "bytes": 2389,
+      "hash": "9680f6d8c448140d1252",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/he-jingxing/atlas-v2.webp",
+      "bytes": 269102,
+      "hash": "c73dc559a981b66ba175",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/he-jingxing/atlas.json",
+      "bytes": 4919,
+      "hash": "b1bf36a4f4d58fdd543c",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/he-jingxing/sprite-data.js?v=2.1.0",
+      "bytes": 2396,
+      "hash": "283f16f490750b541d3a",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/he-muqing/atlas-v2.webp",
+      "bytes": 297304,
+      "hash": "62dc892b43b1893f826a",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/he-muqing/atlas.json",
+      "bytes": 4918,
+      "hash": "56b1588c1d786f23c4b6",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/he-muqing/sprite-data.js?v=2.1.0",
+      "bytes": 2393,
+      "hash": "933d34a36f48ff03c073",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/he-muyang/atlas-v2.webp",
+      "bytes": 272272,
+      "hash": "22e156bb25c61d4bead5",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/he-muyang/atlas.json",
+      "bytes": 4919,
+      "hash": "c7dd850e35748468cefa",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/he-muyang/sprite-data.js?v=2.1.0",
+      "bytes": 2394,
+      "hash": "632ddbe1caf800fe1f28",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/he-xingye/atlas-v2.webp",
+      "bytes": 239006,
+      "hash": "266a149e381eb068b808",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/he-xingye/atlas.json",
+      "bytes": 4913,
+      "hash": "1e6a1d25160652b5bd1c",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/he-xingye/sprite-data.js?v=2.1.0",
+      "bytes": 2388,
+      "hash": "9fd5bdfe5386a973d6f1",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/he-yuxuan/atlas-v2.webp",
+      "bytes": 253828,
+      "hash": "4d4a004c1920d2245ea6",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/he-yuxuan/atlas.json",
+      "bytes": 4915,
+      "hash": "1740e9e06651a32c2fcc",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/he-yuxuan/sprite-data.js?v=2.1.0",
+      "bytes": 2390,
+      "hash": "8ff2f0d242902151eb1d",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/hu-zijin/atlas-v2.webp",
+      "bytes": 265854,
+      "hash": "f1902a92c2a543290a8e",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/hu-zijin/atlas.json",
+      "bytes": 4918,
+      "hash": "30e015f7ce8c45576b0c",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/hu-zijin/sprite-data.js?v=2.1.0",
+      "bytes": 2392,
+      "hash": "e556dc0ea30c8890b17f",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/huang-jiawen/atlas-v2.webp",
+      "bytes": 297388,
+      "hash": "a83f5605d2b4212a8ab6",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/huang-jiawen/atlas.json",
+      "bytes": 4915,
+      "hash": "1c8ce0700701ed7cfcaa",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/huang-jiawen/sprite-data.js?v=2.1.0",
+      "bytes": 2393,
+      "hash": "c8b159d6672a728df0df",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/huo-yunting/atlas-v2.webp",
+      "bytes": 287818,
+      "hash": "1974423845e7f0a609c5",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/huo-yunting/atlas.json",
+      "bytes": 4920,
+      "hash": "32e3d5ca45c5830c2d7c",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/huo-yunting/sprite-data.js?v=2.1.0",
+      "bytes": 2397,
+      "hash": "8d5a98e9b2809a025b88",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/ji-hansheng/atlas-v2.webp",
+      "bytes": 282030,
+      "hash": "4302205a412e4f9a1778",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/ji-hansheng/atlas.json",
+      "bytes": 4916,
+      "hash": "328e71eac9ba6536d9af",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/ji-hansheng/sprite-data.js?v=2.1.0",
+      "bytes": 2393,
+      "hash": "0580dbd610035c48f6bf",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/ji-ning/atlas-v2.webp",
+      "bytes": 270760,
+      "hash": "51ac7c82df04a5099377",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/ji-ning/atlas.json",
+      "bytes": 4918,
+      "hash": "9abcce06dacda509dde4",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/ji-ning/sprite-data.js?v=2.1.0",
+      "bytes": 2391,
+      "hash": "5db3488366a19a6c845f",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/ji-zhou/atlas-v2.webp",
+      "bytes": 267508,
+      "hash": "0f567370ce9004d7854f",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/ji-zhou/atlas.json",
+      "bytes": 4914,
+      "hash": "ee3c2e9998833631cac0",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/ji-zhou/sprite-data.js?v=2.1.0",
+      "bytes": 2387,
+      "hash": "d32e6d9c28c4c08d4cfd",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/jia-siyuan/atlas-v2.webp",
+      "bytes": 263702,
+      "hash": "b7e20f5036720fe3a218",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/jia-siyuan/atlas.json",
+      "bytes": 4916,
+      "hash": "0871f68053baf9046985",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/jia-siyuan/sprite-data.js?v=2.1.0",
+      "bytes": 2392,
+      "hash": "f14a065bda8d9976ad31",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/jiang-cheng/atlas-v2.webp",
+      "bytes": 253660,
+      "hash": "62d7f947c0eccd1b9c40",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/jiang-cheng/atlas.json",
+      "bytes": 4915,
+      "hash": "4348b736ccb1c4429541",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/jiang-cheng/sprite-data.js?v=2.1.0",
+      "bytes": 2392,
+      "hash": "7714176fbe767d74376a",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/jiang-chufan/atlas-v2.webp",
+      "bytes": 243586,
+      "hash": "52788f37dbacb335ec52",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/jiang-chufan/atlas.json",
+      "bytes": 4918,
+      "hash": "80ed7eac86e50ce3adfa",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/jiang-chufan/sprite-data.js?v=2.1.0",
+      "bytes": 2396,
+      "hash": "da4f9b6758eb7b222349",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/jiang-minghao/atlas-v2.webp",
+      "bytes": 302050,
+      "hash": "7f4e569d9db4a52c7048",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/jiang-minghao/atlas.json",
+      "bytes": 4919,
+      "hash": "12e87d8cc75b69ade8e6",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/jiang-minghao/sprite-data.js?v=2.1.0",
+      "bytes": 2398,
+      "hash": "395fe6334f984428b084",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/jiang-xueying/atlas-v2.webp",
+      "bytes": 286352,
+      "hash": "35edcf178844ff308a7c",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/jiang-xueying/atlas.json",
+      "bytes": 4919,
+      "hash": "106d4871b52e86ac65a9",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/jiang-xueying/sprite-data.js?v=2.1.0",
+      "bytes": 2398,
+      "hash": "17eab58cab13f0f7d114",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/jiang-yingzhou/atlas-v2.webp",
+      "bytes": 316564,
+      "hash": "24c10348b554cef8900b",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/jiang-yingzhou/atlas.json",
+      "bytes": 4918,
+      "hash": "d7d0ef2b7edc3b35947e",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/jiang-yingzhou/sprite-data.js?v=2.1.0",
+      "bytes": 2398,
+      "hash": "d49921d123170c3c30b6",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/jiang-yining/atlas-v2.webp",
+      "bytes": 310402,
+      "hash": "df3a2f4f6bade6628b4a",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/jiang-yining/atlas.json",
+      "bytes": 4919,
+      "hash": "56053cdce94b1c0320fe",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/jiang-yining/sprite-data.js?v=2.1.0",
+      "bytes": 2397,
+      "hash": "3094876611c8ca6ce2ef",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/jin-chengan/atlas-v2.webp",
+      "bytes": 253044,
+      "hash": "6234baf77685f5c7b839",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/jin-chengan/atlas.json",
+      "bytes": 4919,
+      "hash": "04bdf1f8f0d4474a5cb9",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/jin-chengan/sprite-data.js?v=2.1.0",
+      "bytes": 2396,
+      "hash": "aa1075371d950c4daa9d",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/kang-jingxing/atlas-v2.webp",
+      "bytes": 255720,
+      "hash": "44044b5b8df2d197c22f",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/kang-jingxing/atlas.json",
+      "bytes": 4919,
+      "hash": "1a62e55e85f21c23e063",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/kang-jingxing/sprite-data.js?v=2.1.0",
+      "bytes": 2398,
+      "hash": "702e34bfece57724152f",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/ke-zhenyu/atlas-v2.webp",
+      "bytes": 316462,
+      "hash": "b4cd22009bd807ebb459",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/ke-zhenyu/atlas.json",
+      "bytes": 4917,
+      "hash": "9191427caf6a086859e9",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/ke-zhenyu/sprite-data.js?v=2.1.0",
+      "bytes": 2392,
+      "hash": "9c4f754635ce3dbd86e2",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/lei-zhennan/atlas-v2.webp",
+      "bytes": 310716,
+      "hash": "55d84362e00cb7913773",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/lei-zhennan/atlas.json",
+      "bytes": 4919,
+      "hash": "98e29ea4c179b326ffb2",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/lei-zhennan/sprite-data.js?v=2.1.0",
+      "bytes": 2396,
+      "hash": "fae1cbf4d881c0480b00",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/li-chuxue/atlas-v2.webp",
+      "bytes": 299892,
+      "hash": "5cbe3ab91c67dc3cc5f6",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/li-chuxue/atlas.json",
+      "bytes": 4921,
+      "hash": "27dc073f5520bafe8672",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/li-chuxue/sprite-data.js?v=2.1.0",
+      "bytes": 2396,
+      "hash": "5503cf0764b4c751f977",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/li-mingxuan/atlas-v2.webp",
+      "bytes": 250878,
+      "hash": "52dd9072800edf3e4cd0",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/li-mingxuan/atlas.json",
+      "bytes": 4919,
+      "hash": "098e9ead671bcf1785de",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/li-mingxuan/sprite-data.js?v=2.1.0",
+      "bytes": 2396,
+      "hash": "02707c760c3d47caa629",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/li-ruogu/atlas-v2.webp",
+      "bytes": 304226,
+      "hash": "8a93f561785cb46eeb4f",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/li-ruogu/atlas.json",
+      "bytes": 4918,
+      "hash": "380a55865e69c5decd82",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/li-ruogu/sprite-data.js?v=2.1.0",
+      "bytes": 2392,
+      "hash": "d67966202d3cf1b4c8e7",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/liang-boyuan/atlas-v2.webp",
+      "bytes": 259570,
+      "hash": "08b552a510eafe473cce",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/liang-boyuan/atlas.json",
+      "bytes": 4918,
+      "hash": "34fd837dba7f3ff1524f",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/liang-boyuan/sprite-data.js?v=2.1.0",
+      "bytes": 2396,
+      "hash": "7a178a155db11348822a",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/liang-qiuyue/atlas-v2.webp",
+      "bytes": 274762,
+      "hash": "139009f2f3deaa6c8d34",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/liang-qiuyue/atlas.json",
+      "bytes": 4920,
+      "hash": "e54bd72efb6cda0fc95a",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/liang-qiuyue/sprite-data.js?v=2.1.0",
+      "bytes": 2398,
+      "hash": "f7197ca639c6678d7c9c",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/liang-xu/atlas-v2.webp",
+      "bytes": 271166,
+      "hash": "bf07b3feee4704f71ea7",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/liang-xu/atlas.json",
+      "bytes": 4916,
+      "hash": "20cadcc34081cb4589c5",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/liang-xu/sprite-data.js?v=2.1.0",
+      "bytes": 2390,
+      "hash": "de71497de5494ad3184a",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/liao-yifan/atlas-v2.webp",
+      "bytes": 254308,
+      "hash": "6368432cf46871ed9a3a",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/liao-yifan/atlas.json",
+      "bytes": 4919,
+      "hash": "febda78dbd30039cd14f",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/liao-yifan/sprite-data.js?v=2.1.0",
+      "bytes": 2395,
+      "hash": "3217c1974720b3be745d",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/lin-shuo/atlas-v2.webp",
+      "bytes": 265120,
+      "hash": "13cd4bba1c25483904b3",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/lin-shuo/atlas.json",
+      "bytes": 4914,
+      "hash": "99f7d805d24dec66f54a",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/lin-shuo/sprite-data.js?v=2.1.0",
+      "bytes": 2388,
+      "hash": "e72a15f667e0d861b919",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/lin-xiangyang/atlas-v2.webp",
+      "bytes": 276610,
+      "hash": "f047f836846d4ea596ad",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/lin-xiangyang/atlas.json",
+      "bytes": 4920,
+      "hash": "89bafb92c3dbf80975e7",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/lin-xiangyang/sprite-data.js?v=2.1.0",
+      "bytes": 2399,
+      "hash": "aaa770999ed0c51ca149",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/lin-yifan/atlas-v2.webp",
+      "bytes": 247774,
+      "hash": "ae235f86b39aff0e71c1",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/lin-yifan/atlas.json",
+      "bytes": 4918,
+      "hash": "d27881374c7c143a048a",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/lin-yifan/sprite-data.js?v=2.1.0",
+      "bytes": 2393,
+      "hash": "f5ae3bba0cbbf51a82b6",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/lin-yue/atlas-v2.webp",
+      "bytes": 231096,
+      "hash": "700c08055c509e341270",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/lin-yue/atlas.json",
+      "bytes": 4914,
+      "hash": "24997519ff1f8c6e13a6",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/lin-yue/sprite-data.js?v=2.1.0",
+      "bytes": 2387,
+      "hash": "7d34b654218d3bc1444a",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/lin-zihan/atlas-v2.webp",
+      "bytes": 234354,
+      "hash": "66c7ebe8ffc9d9a91ce1",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/lin-zihan/atlas.json",
+      "bytes": 4907,
+      "hash": "fb4352817a4c3cb0b1ce",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/lin-zihan/sprite-data.js?v=2.1.0",
+      "bytes": 2382,
+      "hash": "d1bdf4aebee35a43e196",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/lin-ziqian/atlas-v2.webp",
+      "bytes": 314388,
+      "hash": "b053b6b96622ac882e68",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/lin-ziqian/atlas.json",
+      "bytes": 4919,
+      "hash": "25de7807e1240bd858ae",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/lin-ziqian/sprite-data.js?v=2.1.0",
+      "bytes": 2395,
+      "hash": "d4c9c099bb63c2bdcded",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/liu-ruize/atlas-v2.webp",
+      "bytes": 308618,
+      "hash": "12a17e9a33202a370d41",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/liu-ruize/atlas.json",
+      "bytes": 4918,
+      "hash": "f60eb1d96c920f2e7b85",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/liu-ruize/sprite-data.js?v=2.1.0",
+      "bytes": 2393,
+      "hash": "96863e7fb9cd19e38a50",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/lu-huaijin/atlas-v2.webp",
+      "bytes": 254154,
+      "hash": "16c9977e384033c1101e",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/lu-huaijin/atlas.json",
+      "bytes": 4920,
+      "hash": "aa89f76882aedd978386",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/lu-huaijin/sprite-data.js?v=2.1.0",
+      "bytes": 2396,
+      "hash": "9289c484df1fb7241bfa",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/lu-jiajun/atlas-v2.webp",
+      "bytes": 244226,
+      "hash": "c9a3e37c51fa9d896321",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/lu-jiajun/atlas.json",
+      "bytes": 4918,
+      "hash": "6a5f9dd8752d18eee9fa",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/lu-jiajun/sprite-data.js?v=2.1.0",
+      "bytes": 2393,
+      "hash": "335eca7942c46fb3098b",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/lu-mingzhe/atlas-v2.webp",
+      "bytes": 287656,
+      "hash": "a6e303adcb70d7ee5998",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/lu-mingzhe/atlas.json",
+      "bytes": 4919,
+      "hash": "490b27ca36eba548baa4",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/lu-mingzhe/sprite-data.js?v=2.1.0",
+      "bytes": 2395,
+      "hash": "204914b4f1a16b824da1",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/lu-qinghe/atlas-v2.webp",
+      "bytes": 285270,
+      "hash": "7febf6f0232d58640552",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/lu-qinghe/atlas.json",
+      "bytes": 4919,
+      "hash": "a4b10724bda1ec1b9af7",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/lu-qinghe/sprite-data.js?v=2.1.0",
+      "bytes": 2394,
+      "hash": "82b134576d20536e74c4",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/lu-siqi/atlas-v2.webp",
+      "bytes": 315624,
+      "hash": "8d4335c35ca934a767ae",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/lu-siqi/atlas.json",
+      "bytes": 4917,
+      "hash": "43254304780248ea727d",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/lu-siqi/sprite-data.js?v=2.1.0",
+      "bytes": 2390,
+      "hash": "9c7f896e537742a9934b",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/lu-zhiwei/atlas-v2.webp",
+      "bytes": 284330,
+      "hash": "21f56cc59ed40204982e",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/lu-zhiwei/atlas.json",
+      "bytes": 4914,
+      "hash": "228004ba89601ead52c7",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/lu-zhiwei/sprite-data.js?v=2.1.0",
+      "bytes": 2389,
+      "hash": "26200f86bfa04da71343",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/lu-zifeng/atlas-v2.webp",
+      "bytes": 262280,
+      "hash": "6bad19e020e458ab14ce",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/lu-zifeng/atlas.json",
+      "bytes": 4914,
+      "hash": "313e493d7c7f76564813",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/lu-zifeng/sprite-data.js?v=2.1.0",
+      "bytes": 2389,
+      "hash": "a21067e1c89e9909e230",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/luo-jingtian/atlas-v2.webp",
+      "bytes": 251644,
+      "hash": "12053c43a64d09b56918",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/luo-jingtian/atlas.json",
+      "bytes": 4916,
+      "hash": "2b775b42e13e8f949b97",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/luo-jingtian/sprite-data.js?v=2.1.0",
+      "bytes": 2394,
+      "hash": "8ff0ced9c25bd596e332",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/ma-shuhang/atlas-v2.webp",
+      "bytes": 265828,
+      "hash": "c1ae514759081f60f064",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/ma-shuhang/atlas.json",
+      "bytes": 4917,
+      "hash": "e9398532b027087d2bb8",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/ma-shuhang/sprite-data.js?v=2.1.0",
+      "bytes": 2393,
+      "hash": "45687a8277f6eae8547a",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/meng-xiuyuan/atlas-v2.webp",
+      "bytes": 276624,
+      "hash": "b0c4894f6234f63b5464",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/meng-xiuyuan/atlas.json",
+      "bytes": 4920,
+      "hash": "6a5efa13874023eb5d96",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/meng-xiuyuan/sprite-data.js?v=2.1.0",
+      "bytes": 2398,
+      "hash": "8166a4736d0b3b1afa1d",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/meng-yao/atlas-v2.webp",
+      "bytes": 294904,
+      "hash": "5688c5934149857df46c",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/meng-yao/atlas.json",
+      "bytes": 4916,
+      "hash": "d41f4d7f1cee8dcf1cab",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/meng-yao/sprite-data.js?v=2.1.0",
+      "bytes": 2390,
+      "hash": "1770e83f963d7a089267",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/mo-shaobai/atlas-v2.webp",
+      "bytes": 238834,
+      "hash": "b23a1ee97fe001bb2972",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/mo-shaobai/atlas.json",
+      "bytes": 4917,
+      "hash": "019afe62e306beaa95f1",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/mo-shaobai/sprite-data.js?v=2.1.0",
+      "bytes": 2393,
+      "hash": "4d0fb865001a3d46dac7",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/office-floor-1f-lobby-v1.webp",
+      "bytes": 237676,
+      "hash": "75628e6702cb10adfa5a",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/office-floor-2f-restaurant-v1.webp",
+      "bytes": 243766,
+      "hash": "1d1a904965bd12fe5ffa",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/office-floor-v6-passage-clean.webp",
+      "bytes": 214728,
+      "hash": "0e5a10eb58b68bffa37c",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/pan-yichen/atlas-v2.webp",
+      "bytes": 269068,
+      "hash": "28a234bde66f6b03a8f4",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/pan-yichen/atlas.json",
+      "bytes": 4918,
+      "hash": "c9c98b7d35d86b54d53a",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/pan-yichen/sprite-data.js?v=2.1.0",
+      "bytes": 2394,
+      "hash": "bbdc72ac658e3d3095be",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/pei-nianci/atlas-v2.webp",
+      "bytes": 292238,
+      "hash": "7a230a42d86ad715ee83",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/pei-nianci/atlas.json",
+      "bytes": 4917,
+      "hash": "5a9a132cad9ea0d72561",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/pei-nianci/sprite-data.js?v=2.1.0",
+      "bytes": 2393,
+      "hash": "36bda09da3bb2130a86c",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/pei-zhiyan/atlas-v2.webp",
+      "bytes": 279554,
+      "hash": "0b861a85bdd9a5e2bf80",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/pei-zhiyan/atlas.json",
+      "bytes": 4917,
+      "hash": "f333a621c058a30bb999",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/pei-zhiyan/sprite-data.js?v=2.1.0",
+      "bytes": 2393,
+      "hash": "71bca65c8f400bdd054f",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/peng-bowen/atlas-v2.webp",
+      "bytes": 257124,
+      "hash": "cce5e3f782cb5a5f5a9b",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/peng-bowen/atlas.json",
+      "bytes": 4918,
+      "hash": "d9381d09bd850be460dc",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/peng-bowen/sprite-data.js?v=2.1.0",
+      "bytes": 2394,
+      "hash": "017b9152b42b0838ab00",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/peng-junxi/atlas-v2.webp",
+      "bytes": 279350,
+      "hash": "1198e6fc4cf56ef6b934",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/peng-junxi/atlas.json",
+      "bytes": 4918,
+      "hash": "c361265e6424cbf00f49",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/peng-junxi/sprite-data.js?v=2.1.0",
+      "bytes": 2394,
+      "hash": "1fe1d2ac613eab2d61af",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/player-male-atlas-v1.webp",
+      "bytes": 237548,
+      "hash": "0db49e14a9abe0551bb2",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/qi-jingshen/atlas-v2.webp",
+      "bytes": 235462,
+      "hash": "11160de0e4613bfbe01b",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/qi-jingshen/atlas.json",
+      "bytes": 4917,
+      "hash": "574623a5db26f884e73b",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/qi-jingshen/sprite-data.js?v=2.1.0",
+      "bytes": 2394,
+      "hash": "8f68db112b9ae3a87086",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/qian-siyu/atlas-v2.webp",
+      "bytes": 272222,
+      "hash": "b703fa499d02aa5f5861",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/qian-siyu/atlas.json",
+      "bytes": 4916,
+      "hash": "5daa1d7aa4b6d48ea628",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/qian-siyu/sprite-data.js?v=2.1.0",
+      "bytes": 2391,
+      "hash": "43fe5c7bac6dcda444e6",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/qiao-wanqing/atlas-v2.webp",
+      "bytes": 262044,
+      "hash": "96b96e9640aec3cb773e",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/qiao-wanqing/atlas.json",
+      "bytes": 4920,
+      "hash": "2077118003e8cc4b75ec",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/qiao-wanqing/sprite-data.js?v=2.1.0",
+      "bytes": 2398,
+      "hash": "f52a0e13dacc61e9f481",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/qin-feng/atlas-v2.webp",
+      "bytes": 263342,
+      "hash": "a829ea47e152a816edb9",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/qin-feng/atlas.json",
+      "bytes": 4918,
+      "hash": "561a869523142c1820c4",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/qin-feng/sprite-data.js?v=2.1.0",
+      "bytes": 2392,
+      "hash": "8e168bcccd3075f3a28d",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/qin-yige/atlas-v2.webp",
+      "bytes": 290562,
+      "hash": "0956a5339644efbfb692",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/qin-yige/atlas.json",
+      "bytes": 4917,
+      "hash": "c803b7f67d356d40a85f",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/qin-yige/sprite-data.js?v=2.1.0",
+      "bytes": 2391,
+      "hash": "5963cd217d631a38d17c",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/qin-zirui/atlas-v2.webp",
+      "bytes": 316230,
+      "hash": "d51864683c6c6b9a8b8d",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/qin-zirui/atlas.json",
+      "bytes": 4917,
+      "hash": "60b9b32ab2ae7038590e",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/qin-zirui/sprite-data.js?v=2.1.0",
+      "bytes": 2392,
+      "hash": "045a78983e8c6dd2a7af",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/qiu-hanzhang/atlas-v2.webp",
+      "bytes": 278360,
+      "hash": "b1e7d82e47113a499fd3",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/qiu-hanzhang/atlas.json",
+      "bytes": 4919,
+      "hash": "566e34f482331f999e1a",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/qiu-hanzhang/sprite-data.js?v=2.1.0",
+      "bytes": 2397,
+      "hash": "b322634ec496da1933ba",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/qiu-zimo/atlas-v2.webp",
+      "bytes": 256204,
+      "hash": "d8b4cf5a74dd1001a5a7",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/qiu-zimo/atlas.json",
+      "bytes": 4920,
+      "hash": "6bcf1e21831a27c25080",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/qiu-zimo/sprite-data.js?v=2.1.0",
+      "bytes": 2394,
+      "hash": "316b9ddfd2d6854b9a18",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/ren-jing/atlas-v2.webp",
+      "bytes": 241350,
+      "hash": "022a761d723a7d4bd155",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/ren-jing/atlas.json",
+      "bytes": 4913,
+      "hash": "61a5a225ea9a108f4878",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/ren-jing/sprite-data.js?v=2.1.0",
+      "bytes": 2387,
+      "hash": "b3ffa7cd9694a5753a73",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/ren-shaofeng/atlas-v2.webp",
+      "bytes": 292898,
+      "hash": "aa1e58758f1d71484483",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/ren-shaofeng/atlas.json",
+      "bytes": 4919,
+      "hash": "ddbde57e857601b49fcb",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/ren-shaofeng/sprite-data.js?v=2.1.0",
+      "bytes": 2397,
+      "hash": "99836c2237ffe8985f7c",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/ren-tianheng/atlas-v2.webp",
+      "bytes": 264784,
+      "hash": "eecb3d68e720d9cbcf38",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/ren-tianheng/atlas.json",
+      "bytes": 4919,
+      "hash": "3788f42c95b8ff5c5a7a",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/ren-tianheng/sprite-data.js?v=2.1.0",
+      "bytes": 2397,
+      "hash": "0517dd7c1a1da4f3cc11",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/ren-xinran/atlas-v2.webp",
+      "bytes": 268164,
+      "hash": "dc40dc2bb10c623c7cb7",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/ren-xinran/atlas.json",
+      "bytes": 4915,
+      "hash": "edd4d7ab634091b3ea27",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/ren-xinran/sprite-data.js?v=2.1.0",
+      "bytes": 2391,
+      "hash": "acb7764e304827819421",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/ruan-jingrou/atlas-v2.webp",
+      "bytes": 284312,
+      "hash": "6c8a6438d75c1667effa",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/ruan-jingrou/atlas.json",
+      "bytes": 4916,
+      "hash": "4b8738491411b890ffd6",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/ruan-jingrou/sprite-data.js?v=2.1.0",
+      "bytes": 2394,
+      "hash": "13df8ecbb29e56bb56f5",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/shao-anan/atlas-v2.webp",
+      "bytes": 309014,
+      "hash": "542ce9aaff55bacd5fe6",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/shao-anan/atlas.json",
+      "bytes": 4919,
+      "hash": "2748ab103a211965141b",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/shao-anan/sprite-data.js?v=2.1.0",
+      "bytes": 2394,
+      "hash": "b9ad1bbe0569fd981893",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/shao-jingchuan/atlas-v2.webp",
+      "bytes": 279130,
+      "hash": "eb8cdc23ae0e854b0737",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/shao-jingchuan/atlas.json",
+      "bytes": 4918,
+      "hash": "a87e8c0470758bb81cda",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/shao-jingchuan/sprite-data.js?v=2.1.0",
+      "bytes": 2398,
+      "hash": "e9a9b409fd9618d61534",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/shao-yuan/atlas-v2.webp",
+      "bytes": 293026,
+      "hash": "621b0d8902f2edb1c7e7",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/shao-yuan/atlas.json",
+      "bytes": 4915,
+      "hash": "88bfed950c9762eb0c50",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/shao-yuan/sprite-data.js?v=2.1.0",
+      "bytes": 2390,
+      "hash": "3ef7e548fa178ec2f3b3",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/shao-yuchen/atlas-v2.webp",
+      "bytes": 276364,
+      "hash": "7e8ad548bf35dd4ca9a0",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/shao-yuchen/atlas.json",
+      "bytes": 4919,
+      "hash": "3eddb8813dc9bb5317f6",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/shao-yuchen/sprite-data.js?v=2.1.0",
+      "bytes": 2396,
+      "hash": "f94f77eeadfa37b1963a",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/shen-jingnian/atlas-v2.webp",
+      "bytes": 272212,
+      "hash": "0465041a44035f5ae8b4",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/shen-jingnian/atlas.json",
+      "bytes": 4919,
+      "hash": "edb628829c5cb570156d",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/shen-jingnian/sprite-data.js?v=2.1.0",
+      "bytes": 2398,
+      "hash": "31ebc1c8183ce84982dc",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/shen-manning/atlas-v2.webp",
+      "bytes": 297144,
+      "hash": "51e371c0d1aee9f4ee48",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/shen-manning/atlas.json",
+      "bytes": 4917,
+      "hash": "a6d37560cd210d638845",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/shen-manning/sprite-data.js?v=2.1.0",
+      "bytes": 2395,
+      "hash": "bdafe982e38322a1b9e8",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/shen-siqi/atlas-v2.webp",
+      "bytes": 266596,
+      "hash": "6c2bab4e535175dcc163",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/shen-siqi/atlas.json",
+      "bytes": 4918,
+      "hash": "dc0bb498abce2ce181c7",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/shen-siqi/sprite-data.js?v=2.1.0",
+      "bytes": 2393,
+      "hash": "4a4beef73e4883a1332e",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/shen-yue/atlas-v2.webp",
+      "bytes": 301060,
+      "hash": "57b9eea28d3c8e3e62ff",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/shen-yue/atlas.json",
+      "bytes": 4916,
+      "hash": "257d3df0857c8f06d48d",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/shen-yue/sprite-data.js?v=2.1.0",
+      "bytes": 2390,
+      "hash": "09354f9c0653a79c9c13",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/sheng-yiheng/atlas-v2.webp",
+      "bytes": 276184,
+      "hash": "1e69c32032ecff6b9e23",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/sheng-yiheng/atlas.json",
+      "bytes": 4923,
+      "hash": "950171e532c5ba02329f",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/sheng-yiheng/sprite-data.js?v=2.1.0",
+      "bytes": 2401,
+      "hash": "caabb859d7ebd12be6e6",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/shi-haoran/atlas-v2.webp",
+      "bytes": 284496,
+      "hash": "0c3f86ed9303be24ff7d",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/shi-haoran/atlas.json",
+      "bytes": 4919,
+      "hash": "232c163ab7c715a4577f",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/shi-haoran/sprite-data.js?v=2.1.0",
+      "bytes": 2395,
+      "hash": "cbc145df36bc6597f825",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/song-wanqing/atlas-v2.webp",
+      "bytes": 281624,
+      "hash": "e2d504f818739c1314fc",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/song-wanqing/atlas.json",
+      "bytes": 4915,
+      "hash": "b926fee2ad8370e49d90",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/song-wanqing/sprite-data.js?v=2.1.0",
+      "bytes": 2393,
+      "hash": "7ec159a0055e2a0c0f7f",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/song-yu/atlas-v2.webp",
+      "bytes": 274946,
+      "hash": "04310a0c5c348d4ed759",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/song-yu/atlas.json",
+      "bytes": 4912,
+      "hash": "31d9cb5e3ea15ad59478",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/song-yu/sprite-data.js?v=2.1.0",
+      "bytes": 2385,
+      "hash": "9dc535ce979bd7b194be",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/song-zhiqiu/atlas-v2.webp",
+      "bytes": 292018,
+      "hash": "4737618480608ba198ef",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/song-zhiqiu/atlas.json",
+      "bytes": 4918,
+      "hash": "773c9869bbe50d393f41",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/song-zhiqiu/sprite-data.js?v=2.1.0",
+      "bytes": 2395,
+      "hash": "f5321a29d1b16dfbd247",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/su-chengyou/atlas-v2.webp",
+      "bytes": 280934,
+      "hash": "56183f7549e87d8fa242",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/su-chengyou/atlas.json",
+      "bytes": 4917,
+      "hash": "7be61bda6b9dafd65b44",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/su-chengyou/sprite-data.js?v=2.1.0",
+      "bytes": 2394,
+      "hash": "bc54888d8401dbe9d605",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/su-mucheng/atlas-v2.webp",
+      "bytes": 302856,
+      "hash": "44c9ffa68928e7755526",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/su-mucheng/atlas.json",
+      "bytes": 4917,
+      "hash": "b50bbbd76e598fa6a53d",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/su-mucheng/sprite-data.js?v=2.1.0",
+      "bytes": 2393,
+      "hash": "1b622af9cf9030451d11",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/su-qinghe/atlas-v2.webp",
+      "bytes": 273822,
+      "hash": "6edad02b19d3ba471d31",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/su-qinghe/atlas.json",
+      "bytes": 4920,
+      "hash": "5e3250a6dec278fc362f",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/su-qinghe/sprite-data.js?v=2.1.0",
+      "bytes": 2395,
+      "hash": "f0ef861098519bb96112",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/su-wen/atlas-v2.webp",
+      "bytes": 337772,
+      "hash": "ecb7f675552fb7f6033b",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/su-wen/atlas.json",
+      "bytes": 4915,
+      "hash": "fd4cbd87fe6fca75a4d7",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/su-wen/sprite-data.js?v=2.1.0",
+      "bytes": 2387,
+      "hash": "56ed4e36eb54705eac95",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/sun-bowen/atlas-v2.webp",
+      "bytes": 266662,
+      "hash": "692ec7bdc93e5a4ecca1",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/sun-bowen/atlas.json",
+      "bytes": 4919,
+      "hash": "4a81711aa10fd96be621",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/sun-bowen/sprite-data.js?v=2.1.0",
+      "bytes": 2394,
+      "hash": "25f54d99a0279055c086",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/tan-siyuan/atlas-v2.webp",
+      "bytes": 270620,
+      "hash": "0da02282cc75465ff6fa",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/tan-siyuan/atlas.json",
+      "bytes": 4920,
+      "hash": "8376330108965ebd8335",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/tan-siyuan/sprite-data.js?v=2.1.0",
+      "bytes": 2396,
+      "hash": "7c1ecb268367a2937caf",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/tan-wenbo/atlas-v2.webp",
+      "bytes": 300748,
+      "hash": "9b97581dc2b24427ccd4",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/tan-wenbo/atlas.json",
+      "bytes": 4920,
+      "hash": "7e03289bf6a5206d6586",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/tan-wenbo/sprite-data.js?v=2.1.0",
+      "bytes": 2395,
+      "hash": "433215c1d77578c80f22",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/tang-shiyun/atlas-v2.webp",
+      "bytes": 320498,
+      "hash": "e28192ec3e0e6637a96c",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/tang-shiyun/atlas.json",
+      "bytes": 4919,
+      "hash": "fcbaa713603f2ba55ea7",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/tang-shiyun/sprite-data.js?v=2.1.0",
+      "bytes": 2396,
+      "hash": "cc84ccd4e83d09d71cfd",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/tang-yiheng/atlas-v2.webp",
+      "bytes": 304508,
+      "hash": "163c99aa4ae8880649ea",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/tang-yiheng/atlas.json",
+      "bytes": 4915,
+      "hash": "b5090cf8f9fb89305870",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/tang-yiheng/sprite-data.js?v=2.1.0",
+      "bytes": 2392,
+      "hash": "14dcac33274fcd0ee7e1",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/tang-yuan/atlas-v2.webp",
+      "bytes": 274344,
+      "hash": "41bc03eeb2cca43cd7f5",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/tang-yuan/atlas.json",
+      "bytes": 4917,
+      "hash": "ab91cbba397c43cf1be1",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/tang-yuan/sprite-data.js?v=2.1.0",
+      "bytes": 2392,
+      "hash": "47deabb4407e87625ca4",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/tang-zhiruo/atlas-v2.webp",
+      "bytes": 306040,
+      "hash": "cab6dd1405a5445083d9",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/tang-zhiruo/atlas.json",
+      "bytes": 4916,
+      "hash": "aa43d25a896b8145ca76",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/tang-zhiruo/sprite-data.js?v=2.1.0",
+      "bytes": 2393,
+      "hash": "4828df9ab1e2e47302b8",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/tao-yifei/atlas-v2.webp",
+      "bytes": 286722,
+      "hash": "36a8ed2b68e9b03e1305",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/tao-yifei/atlas.json",
+      "bytes": 4919,
+      "hash": "74c15a1f4f1b80eb452a",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/tao-yifei/sprite-data.js?v=2.1.0",
+      "bytes": 2394,
+      "hash": "e8bdbad2e77820e4d675",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/wang-haoran/atlas-v2.webp",
+      "bytes": 276354,
+      "hash": "30fc5f51c342c483d1d2",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/wang-haoran/atlas.json",
+      "bytes": 4918,
+      "hash": "b3b216d2a7a6817fcf20",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/wang-haoran/sprite-data.js?v=2.1.0",
+      "bytes": 2395,
+      "hash": "ff65d5a50942e54a99d5",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/wang-qingping/atlas-v2.webp",
+      "bytes": 265932,
+      "hash": "abf031ef95f9e22df955",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/wang-qingping/atlas.json",
+      "bytes": 4920,
+      "hash": "fa90dfe9e857baeddf4c",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/wang-qingping/sprite-data.js?v=2.1.0",
+      "bytes": 2399,
+      "hash": "7011ce331178344d8ffd",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/wei-xinglan/atlas-v2.webp",
+      "bytes": 321104,
+      "hash": "f2acc499c779e59108e7",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/wei-xinglan/atlas.json",
+      "bytes": 4917,
+      "hash": "14a5dc4a5444293bda8f",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/wei-xinglan/sprite-data.js?v=2.1.0",
+      "bytes": 2394,
+      "hash": "d3f542a8f0e5c3509553",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/wen-jing/atlas-v2.webp",
+      "bytes": 259420,
+      "hash": "46135435190ec22b13ce",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/wen-jing/atlas.json",
+      "bytes": 4915,
+      "hash": "149795f3eeba7dce2555",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/wen-jing/sprite-data.js?v=2.1.0",
+      "bytes": 2389,
+      "hash": "634ac061c838962900df",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/wen-qing/atlas-v2.webp",
+      "bytes": 315906,
+      "hash": "3629e4c4cd63ab455fd9",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/wen-qing/atlas.json",
+      "bytes": 4917,
+      "hash": "c43023c95ad7db1f3061",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/wen-qing/sprite-data.js?v=2.1.0",
+      "bytes": 2391,
+      "hash": "145fb97f14f908a4c20e",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/wen-shaobai/atlas-v2.webp",
+      "bytes": 280712,
+      "hash": "a170a1ed7847b080d813",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/wen-shaobai/atlas.json",
+      "bytes": 4919,
+      "hash": "51e8ee5fcb0d235e07dd",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/wen-shaobai/sprite-data.js?v=2.1.0",
+      "bytes": 2396,
+      "hash": "310ddc03fc8a938873bf",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/wen-xunxia/atlas-v2.webp",
+      "bytes": 304566,
+      "hash": "9d15a0eb20d10b089131",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/wen-xunxia/atlas.json",
+      "bytes": 4920,
+      "hash": "18c5e804333325c16779",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/wen-xunxia/sprite-data.js?v=2.1.0",
+      "bytes": 2396,
+      "hash": "0b3dd6e3dbe8665e4bb1",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/wen-ziheng/atlas-v2.webp",
+      "bytes": 300864,
+      "hash": "2884bf830b9b639ef936",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/wen-ziheng/atlas.json",
+      "bytes": 4919,
+      "hash": "67ff107e9cfc0e73a756",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/wen-ziheng/sprite-data.js?v=2.1.0",
+      "bytes": 2395,
+      "hash": "43aa158d086521f11b77",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/wu-qiming/atlas-v2.webp",
+      "bytes": 286984,
+      "hash": "5482d5e208ff7832fee9",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/wu-qiming/atlas.json",
+      "bytes": 4918,
+      "hash": "5ac908f5e3861a2d8a03",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/wu-qiming/sprite-data.js?v=2.1.0",
+      "bytes": 2393,
+      "hash": "077445656ba1e0a98249",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/wu-sicheng/atlas-v2.webp",
+      "bytes": 293012,
+      "hash": "ecab07ecf90cbd182f05",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/wu-sicheng/atlas.json",
+      "bytes": 4919,
+      "hash": "d3bf2f2c932efe30d090",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/wu-sicheng/sprite-data.js?v=2.1.0",
+      "bytes": 2395,
+      "hash": "31f39dd7e056ceb172f3",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/xia-zhiqing/atlas-v2.webp",
+      "bytes": 312812,
+      "hash": "84451609e10dc335f57d",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/xia-zhiqing/atlas.json",
+      "bytes": 4916,
+      "hash": "cf6d65413f02d967c67f",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/xia-zhiqing/sprite-data.js?v=2.1.0",
+      "bytes": 2393,
+      "hash": "20061843abb194446f61",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/xiao-wanru/atlas-v2.webp",
+      "bytes": 282862,
+      "hash": "fac5ca3c3b3555bfeb9a",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/xiao-wanru/atlas.json",
+      "bytes": 4917,
+      "hash": "f65a8cee72d9c6b19539",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/xiao-wanru/sprite-data.js?v=2.1.0",
+      "bytes": 2393,
+      "hash": "d6ded3b3a94f1d4c677b",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/xiao-yicheng/atlas-v2.webp",
+      "bytes": 290214,
+      "hash": "1bc8c6fb804536ddb7ea",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/xiao-yicheng/atlas.json",
+      "bytes": 4919,
+      "hash": "0754774e7120723e3ec5",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/xiao-yicheng/sprite-data.js?v=2.1.0",
+      "bytes": 2397,
+      "hash": "fe55815ce86d6a8222bf",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/xiao-zimo/atlas-v2.webp",
+      "bytes": 326922,
+      "hash": "c7204ceaf7c28d8a99fc",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/xiao-zimo/atlas.json",
+      "bytes": 4918,
+      "hash": "fcea94d14700b52bff6e",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/xiao-zimo/sprite-data.js?v=2.1.0",
+      "bytes": 2393,
+      "hash": "05f4ff698abe3b24ed3b",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/xie-chengyu/atlas-v2.webp",
+      "bytes": 278886,
+      "hash": "ce7bbaa8f529dfa836a3",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/xie-chengyu/atlas.json",
+      "bytes": 4918,
+      "hash": "d24e975ff4b379a5686f",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/xie-chengyu/sprite-data.js?v=2.1.0",
+      "bytes": 2395,
+      "hash": "a91b6ee87f68049f3647",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/xu-qingqing/atlas-v2.webp",
+      "bytes": 290076,
+      "hash": "367af78353f4e2f0dea9",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/xu-qingqing/atlas.json",
+      "bytes": 4916,
+      "hash": "2e352eccea285e0df5da",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/xu-qingqing/sprite-data.js?v=2.1.0",
+      "bytes": 2393,
+      "hash": "f9f1e9a1e61fd6c1954f",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/xu-yao/atlas-v2.webp",
+      "bytes": 261934,
+      "hash": "1a14aedab383d2df8d9d",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/xu-yao/atlas.json",
+      "bytes": 4916,
+      "hash": "eb3c27001e078f599985",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/xu-yao/sprite-data.js?v=2.1.0",
+      "bytes": 2388,
+      "hash": "dd2cf632c4e4f954ff6f",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/xu-yinuo/atlas-v2.webp",
+      "bytes": 281548,
+      "hash": "5095f651417a29bf693d",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/xu-yinuo/atlas.json",
+      "bytes": 4918,
+      "hash": "213a389a5814a7d5acbc",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/xu-yinuo/sprite-data.js?v=2.1.0",
+      "bytes": 2392,
+      "hash": "f2aeb0b416a172a88b82",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/xu-yunfeng/atlas-v2.webp",
+      "bytes": 274108,
+      "hash": "e706bc5e583f7343810f",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/xu-yunfeng/atlas.json",
+      "bytes": 4918,
+      "hash": "72783f40bf763385bbe0",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/xu-yunfeng/sprite-data.js?v=2.1.0",
+      "bytes": 2394,
+      "hash": "9fc6dbadfb1ca7324d35",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/xu-zhixing/atlas-v2.webp",
+      "bytes": 316322,
+      "hash": "b1092c55bb44c3fa221e",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/xu-zhixing/atlas.json",
+      "bytes": 4921,
+      "hash": "71bd7ce488953d37474e",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/xu-zhixing/sprite-data.js?v=2.1.0",
+      "bytes": 2397,
+      "hash": "6fd078e2da7c1725c0da",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/xu-zhiyuan/atlas-v2.webp",
+      "bytes": 273768,
+      "hash": "9ffd2f0b455924152889",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/xu-zhiyuan/atlas.json",
+      "bytes": 4917,
+      "hash": "cdc8dd2a77a2179d12fb",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/xu-zhiyuan/sprite-data.js?v=2.1.0",
+      "bytes": 2393,
+      "hash": "f1781fbcef14bd9fa0b8",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/xue-mingyang/atlas-v2.webp",
+      "bytes": 283024,
+      "hash": "1a010ccfb2b95bbc78bd",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/xue-mingyang/atlas.json",
+      "bytes": 4916,
+      "hash": "16c5402d66b5539ae9b8",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/xue-mingyang/sprite-data.js?v=2.1.0",
+      "bytes": 2394,
+      "hash": "0909a63795c5e418956d",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/yan-zhixu/atlas-v2.webp",
+      "bytes": 293294,
+      "hash": "5c434c6e62ff136ccbe2",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/yan-zhixu/atlas.json",
+      "bytes": 4920,
+      "hash": "956fd58817daa92216df",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/yan-zhixu/sprite-data.js?v=2.1.0",
+      "bytes": 2395,
+      "hash": "9b8be8f2d708cd008baf",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/yang-jingcheng/atlas-v2.webp",
+      "bytes": 279460,
+      "hash": "9cca226c4fdbd7c1b618",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/yang-jingcheng/atlas.json",
+      "bytes": 4916,
+      "hash": "57b643da18303cfed34d",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/yang-jingcheng/sprite-data.js?v=2.1.0",
+      "bytes": 2396,
+      "hash": "9f62ef76fefff71ad0e0",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/ye-huaian/atlas-v2.webp",
+      "bytes": 274058,
+      "hash": "872781b86b3f9bac2f0a",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/ye-huaian/atlas.json",
+      "bytes": 4917,
+      "hash": "62b3217ce7d57b7012cd",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/ye-huaian/sprite-data.js?v=2.1.0",
+      "bytes": 2392,
+      "hash": "312142de332454ae03cb",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/ye-lingzhou/atlas-v2.webp",
+      "bytes": 292328,
+      "hash": "89e1ef4e2b3742934679",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/ye-lingzhou/atlas.json",
+      "bytes": 4918,
+      "hash": "d75d738b79969b50eb44",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/ye-lingzhou/sprite-data.js?v=2.1.0",
+      "bytes": 2395,
+      "hash": "dcd6b7dbf2ec0aaa4a0d",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/ye-qinghuan/atlas-v2.webp",
+      "bytes": 332896,
+      "hash": "53a3b043ec1ebeb6c78b",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/ye-qinghuan/atlas.json",
+      "bytes": 4917,
+      "hash": "6986d1bba6b11ec6c6e3",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/ye-qinghuan/sprite-data.js?v=2.1.0",
+      "bytes": 2394,
+      "hash": "98007ff85f9ea8c2314c",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/ye-qinglan/atlas-v2.webp",
+      "bytes": 284272,
+      "hash": "4dbbf4555e04499f753a",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/ye-qinglan/atlas.json",
+      "bytes": 4920,
+      "hash": "d370de8d01fcdb5e390b",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/ye-qinglan/sprite-data.js?v=2.1.0",
+      "bytes": 2396,
+      "hash": "8c32e611fe907f3ce4f9",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/yin-hengzhi/atlas-v2.webp",
+      "bytes": 273450,
+      "hash": "40f5565ebc6e983c8a20",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/yin-hengzhi/atlas.json",
+      "bytes": 4919,
+      "hash": "c810bd44a827cf3f3002",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/yin-hengzhi/sprite-data.js?v=2.1.0",
+      "bytes": 2396,
+      "hash": "61f137ae284b3ec5a9d9",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/yin-ruolan/atlas-v2.webp",
+      "bytes": 294274,
+      "hash": "e8b18ffb4bd97274c056",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/yin-ruolan/atlas.json",
+      "bytes": 4920,
+      "hash": "d248d577b893b6ee26b8",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/yin-ruolan/sprite-data.js?v=2.1.0",
+      "bytes": 2396,
+      "hash": "a28179e52234e7e0dff8",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/yu-sihan/atlas-v2.webp",
+      "bytes": 276834,
+      "hash": "b0e79e8204992d84c208",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/yu-sihan/atlas.json",
+      "bytes": 4917,
+      "hash": "3bd39d92d3c2b37705ae",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/yu-sihan/sprite-data.js?v=2.1.0",
+      "bytes": 2391,
+      "hash": "60e1ab72a796c4602e7d",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/yuan-shaohua/atlas-v2.webp",
+      "bytes": 298282,
+      "hash": "4f109695c3afc845b6b9",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/yuan-shaohua/atlas.json",
+      "bytes": 4919,
+      "hash": "3e1c8d66e2244b18e87b",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/yuan-shaohua/sprite-data.js?v=2.1.0",
+      "bytes": 2397,
+      "hash": "9559a50be84467437704",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/zhang-yumo/atlas-v2.webp",
+      "bytes": 291296,
+      "hash": "25cc33454bc9b95d60d1",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/zhang-yumo/atlas.json",
+      "bytes": 4911,
+      "hash": "8050531010cee8942aad",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/zhang-yumo/sprite-data.js?v=2.1.0",
+      "bytes": 2387,
+      "hash": "b44af16ec38b68b9af35",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/zhao-qihang/atlas-v2.webp",
+      "bytes": 269318,
+      "hash": "c45f0db547ac7a2972b9",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/zhao-qihang/atlas.json",
+      "bytes": 4918,
+      "hash": "d88d48f05523587ca887",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/zhao-qihang/sprite-data.js?v=2.1.0",
+      "bytes": 2395,
+      "hash": "994ec07607eb37c5b13c",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/zhao-yiming/atlas-v2.webp",
+      "bytes": 285086,
+      "hash": "bd39958d1e4eb6f154cf",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/zhao-yiming/atlas.json",
+      "bytes": 4916,
+      "hash": "6ea4a56c32c986e81418",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/zhao-yiming/sprite-data.js?v=2.1.0",
+      "bytes": 2393,
+      "hash": "3687652c74ed2dc2a038",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/zheng-yuning/atlas-v2.webp",
+      "bytes": 278248,
+      "hash": "45f3919847fa32052963",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/zheng-yuning/atlas.json",
+      "bytes": 4917,
+      "hash": "efb597c09df3dd9b75e3",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/zheng-yuning/sprite-data.js?v=2.1.0",
+      "bytes": 2395,
+      "hash": "30da33f4eeb12066fbde",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/zhong-liche/atlas-v2.webp",
+      "bytes": 289912,
+      "hash": "84972864030ee40129d9",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/zhong-liche/atlas.json",
+      "bytes": 4917,
+      "hash": "9f8148e7d3407f4a77d6",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/zhong-liche/sprite-data.js?v=2.1.0",
+      "bytes": 2394,
+      "hash": "219bf34677a09acc9fab",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/zhong-linger/atlas-v2.webp",
+      "bytes": 299746,
+      "hash": "cdc8c764ede7e7b91b2c",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/zhong-linger/atlas.json",
+      "bytes": 4919,
+      "hash": "21c674e2140416512647",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/zhong-linger/sprite-data.js?v=2.1.0",
+      "bytes": 2397,
+      "hash": "38ab1b33ab1b9a9565d2",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/zhong-ziang/atlas-v2.webp",
+      "bytes": 275316,
+      "hash": "6277aad05f17bf95bdff",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/zhong-ziang/atlas.json",
+      "bytes": 4918,
+      "hash": "afa12cdbf145c4347ae4",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/zhong-ziang/sprite-data.js?v=2.1.0",
+      "bytes": 2395,
+      "hash": "ab7d9cc43ec97cb4bfd2",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/zhou-muen/atlas-v2.webp",
+      "bytes": 270526,
+      "hash": "2b029d4b2b306587ac0c",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/zhou-muen/atlas.json",
+      "bytes": 4916,
+      "hash": "79be68ace5041b9d9cf8",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/zhou-muen/sprite-data.js?v=2.1.0",
+      "bytes": 2391,
+      "hash": "d7d6c87b852937c7d219",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/zhou-wenxuan/atlas-v2.webp",
+      "bytes": 326334,
+      "hash": "e18c1eb9b831a65d48a6",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/zhou-wenxuan/atlas.json",
+      "bytes": 4918,
+      "hash": "1bd74532fdc0de94295d",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/zhou-wenxuan/sprite-data.js?v=2.1.0",
+      "bytes": 2396,
+      "hash": "58893d2936083ebecec2",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/zhou-yan/atlas-v2.webp",
+      "bytes": 254650,
+      "hash": "f2d29f7165a1c7367e77",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/zhou-yan/atlas.json",
+      "bytes": 4915,
+      "hash": "cc6bd9ad1d63c137d20f",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/zhou-yan/sprite-data.js?v=2.1.0",
+      "bytes": 2389,
+      "hash": "888cdce0b2a1315ad06a",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/zhou-yudie/atlas-v2.webp",
+      "bytes": 276608,
+      "hash": "88e2bdc4c8a5cc466e36",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/zhou-yudie/atlas.json",
+      "bytes": 4917,
+      "hash": "8c69a345fe93ed00067f",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/zhou-yudie/sprite-data.js?v=2.1.0",
+      "bytes": 2393,
+      "hash": "8383a189af27068ecbe3",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/zhou-zimo/atlas-v2.webp",
+      "bytes": 291576,
+      "hash": "120cce9005289425349b",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/zhou-zimo/atlas.json",
+      "bytes": 4917,
+      "hash": "3ba6e6f9f87bdf610047",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/zhou-zimo/sprite-data.js?v=2.1.0",
+      "bytes": 2392,
+      "hash": "3a2190dee963dc69a6e9",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/zhu-mingda/atlas-v2.webp",
+      "bytes": 287656,
+      "hash": "07c780ee56ecc12187f9",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/zhu-mingda/atlas.json",
+      "bytes": 4920,
+      "hash": "d180e44efc640cd85252",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/zhu-mingda/sprite-data.js?v=2.1.0",
+      "bytes": 2396,
+      "hash": "a144cb29475818c71096",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/zou-mingzhe/atlas-v2.webp",
+      "bytes": 292546,
+      "hash": "a9b0456e7fc7aa15618f",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/zou-mingzhe/atlas.json",
+      "bytes": 4917,
+      "hash": "b4e01c2fec5f3ae5fd6c",
+      "kind": "code"
+    },
+    {
+      "url": "assets/office/zou-mingzhe/sprite-data.js?v=2.1.0",
+      "bytes": 2394,
+      "hash": "d23669266faf30b88935",
+      "kind": "code"
+    },
+    {
+      "url": "assets/player-looks-female-v1.webp",
+      "bytes": 327262,
+      "hash": "de9c941b3813e205d517",
+      "kind": "image"
+    },
+    {
+      "url": "assets/player-looks-male-v1.webp",
+      "bytes": 306268,
+      "hash": "d27d1c5d85aae58276f2",
+      "kind": "image"
+    },
+    {
+      "url": "assets/portraits.webp",
+      "bytes": 274140,
+      "hash": "cc3ff69ed9ab6faabc7f",
+      "kind": "image"
+    },
+    {
+      "url": "assets/portraits.webp?v=0.8.6",
+      "bytes": 274140,
+      "hash": "cc3ff69ed9ab6faabc7f",
+      "kind": "image"
+    },
+    {
+      "url": "assets/portraits_10.webp?v=0.8.6",
+      "bytes": 283996,
+      "hash": "87105dee384b69e25a9a",
+      "kind": "image"
+    },
+    {
+      "url": "assets/portraits_11.webp?v=0.8.6",
+      "bytes": 232562,
+      "hash": "4cd7e4da4ca2e00ebe55",
+      "kind": "image"
+    },
+    {
+      "url": "assets/portraits_12.webp?v=0.8.6",
+      "bytes": 232882,
+      "hash": "6af0575053900746aebb",
+      "kind": "image"
+    },
+    {
+      "url": "assets/portraits_13.webp?v=0.8.6",
+      "bytes": 271996,
+      "hash": "946450d4d5bf51817f75",
+      "kind": "image"
+    },
+    {
+      "url": "assets/portraits_14.webp?v=0.8.6",
+      "bytes": 303574,
+      "hash": "cd2abd9f21307ecd5051",
+      "kind": "image"
+    },
+    {
+      "url": "assets/portraits_15.webp?v=0.8.6",
+      "bytes": 277586,
+      "hash": "1c68e1c78031f85b23d7",
+      "kind": "image"
+    },
+    {
+      "url": "assets/portraits_16.webp?v=0.8.6",
+      "bytes": 281764,
+      "hash": "9f9dc1f9d3370afb26f9",
+      "kind": "image"
+    },
+    {
+      "url": "assets/portraits_17.webp?v=0.8.6",
+      "bytes": 250878,
+      "hash": "dd774f46fd1542b6136b",
+      "kind": "image"
+    },
+    {
+      "url": "assets/portraits_18.webp?v=0.8.6",
+      "bytes": 280248,
+      "hash": "a2ef49deec37fba56e13",
+      "kind": "image"
+    },
+    {
+      "url": "assets/portraits_19.webp?v=0.8.6",
+      "bytes": 243896,
+      "hash": "b9f6b483e4987adf6695",
+      "kind": "image"
+    },
+    {
+      "url": "assets/portraits_2.webp?v=0.8.6",
+      "bytes": 171700,
+      "hash": "ea4c2c71e8ed4d995c48",
+      "kind": "image"
+    },
+    {
+      "url": "assets/portraits_20.webp?v=0.8.6",
+      "bytes": 231624,
+      "hash": "303924c2fc2648f6ef23",
+      "kind": "image"
+    },
+    {
+      "url": "assets/portraits_21.webp?v=0.8.6",
+      "bytes": 230146,
+      "hash": "3fd5245bb1b296f8fad8",
+      "kind": "image"
+    },
+    {
+      "url": "assets/portraits_22.webp?v=0.8.6",
+      "bytes": 287970,
+      "hash": "d51e1ca332875e38db37",
+      "kind": "image"
+    },
+    {
+      "url": "assets/portraits_23.webp?v=0.8.6",
+      "bytes": 276536,
+      "hash": "bf71aa1fcb31f61080c0",
+      "kind": "image"
+    },
+    {
+      "url": "assets/portraits_24.webp?v=0.8.6",
+      "bytes": 282172,
+      "hash": "0db62ad17a275326a7f6",
+      "kind": "image"
+    },
+    {
+      "url": "assets/portraits_25.webp?v=0.8.6",
+      "bytes": 238626,
+      "hash": "0d7b1127c39ed3fdeef5",
+      "kind": "image"
+    },
+    {
+      "url": "assets/portraits_26.webp?v=0.8.6",
+      "bytes": 259086,
+      "hash": "54f9e45555344540a411",
+      "kind": "image"
+    },
+    {
+      "url": "assets/portraits_27.webp?v=0.8.6",
+      "bytes": 258582,
+      "hash": "dafc882f4716d578713f",
+      "kind": "image"
+    },
+    {
+      "url": "assets/portraits_28.webp?v=0.8.6",
+      "bytes": 250252,
+      "hash": "9da1615ba46d0cb35ad9",
+      "kind": "image"
+    },
+    {
+      "url": "assets/portraits_29.webp?v=0.8.6",
+      "bytes": 251752,
+      "hash": "57d6a4095947c790afde",
+      "kind": "image"
+    },
+    {
+      "url": "assets/portraits_3.webp?v=0.8.6",
+      "bytes": 189280,
+      "hash": "9b404685f33e9f5f005e",
+      "kind": "image"
+    },
+    {
+      "url": "assets/portraits_30.webp?v=0.8.6",
+      "bytes": 240068,
+      "hash": "40f45c9c363b238d3976",
+      "kind": "image"
+    },
+    {
+      "url": "assets/portraits_31.webp?v=0.8.6",
+      "bytes": 242740,
+      "hash": "a99c4656a32420ba1f3a",
+      "kind": "image"
+    },
+    {
+      "url": "assets/portraits_4.webp?v=0.8.6",
+      "bytes": 184902,
+      "hash": "b6e132193a94561e3493",
+      "kind": "image"
+    },
+    {
+      "url": "assets/portraits_5.webp?v=0.8.6",
+      "bytes": 169866,
+      "hash": "4716b257df42b1262201",
+      "kind": "image"
+    },
+    {
+      "url": "assets/portraits_6.webp?v=0.8.6",
+      "bytes": 167320,
+      "hash": "1cdf4593e0c6c40af68b",
+      "kind": "image"
+    },
+    {
+      "url": "assets/portraits_7.webp?v=0.8.6",
+      "bytes": 259182,
+      "hash": "41a029dcf8016fcdcab9",
+      "kind": "image"
+    },
+    {
+      "url": "assets/portraits_8.webp?v=0.8.6",
+      "bytes": 264370,
+      "hash": "61e332cdf040d4ff781a",
+      "kind": "image"
+    },
+    {
+      "url": "assets/portraits_9.webp?v=0.8.6",
+      "bytes": 253136,
+      "hash": "47c21d42c3a7e1c45a01",
+      "kind": "image"
+    },
+    {
+      "url": "assets/quest-journal-v1.webp",
+      "bytes": 64878,
+      "hash": "28c36f916160aba2b898",
+      "kind": "image"
+    },
+    {
+      "url": "assets/recruitment-channels-v1.png",
+      "bytes": 2202970,
+      "hash": "660450ef9c44f0fe246b",
+      "kind": "image"
+    },
+    {
+      "url": "assets/recruitment-desk-v1.png",
+      "bytes": 1688155,
+      "hash": "ec6b0c235e3dbbc7b417",
+      "kind": "image"
+    },
+    {
+      "url": "assets/reward-hero-v1.webp",
+      "bytes": 61744,
+      "hash": "fa3bcc9752fdea3ca138",
+      "kind": "image"
+    },
+    {
+      "url": "assets/setup-bigtech-v1.webp",
+      "bytes": 365216,
+      "hash": "c67980f962a7a6eba615",
+      "kind": "image"
+    },
+    {
+      "url": "assets/setup-startup-v1.webp",
+      "bytes": 346212,
+      "hash": "f3c52458c68b2e725d7d",
+      "kind": "image"
+    },
+    {
+      "url": "assets/setup-unicorn-v1.webp",
+      "bytes": 380348,
+      "hash": "99b2db48c18101cb141f",
+      "kind": "image"
+    },
+    {
+      "url": "assets/sfx/transition-riser-01.mp3",
+      "bytes": 33061,
+      "hash": "ea48ab768e7a06c05af0",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/title-logo-v1.webp",
+      "bytes": 528610,
+      "hash": "e9c936810524043bb6e4",
+      "kind": "image"
+    },
+    {
+      "url": "assets/title-real-cast-v1.webp",
+      "bytes": 285842,
+      "hash": "afb2e7f93bd7748dbb00",
+      "kind": "image"
+    },
+    {
+      "url": "assets/title-real-cast-v2.webp",
+      "bytes": 356462,
+      "hash": "5fb28cfa8ee3c1a3ea3b",
+      "kind": "image"
+    },
+    {
+      "url": "assets/title-real-cast-v3.webp",
+      "bytes": 529060,
+      "hash": "9d737bc8bf126cc3a9d8",
+      "kind": "image"
+    },
+    {
+      "url": "assets/title-real-cast-v4.webp",
+      "bytes": 293078,
+      "hash": "2d0fe5791e10c194290c",
+      "kind": "image"
+    },
+    {
+      "url": "assets/title-video-2.mp4",
+      "bytes": 13327432,
+      "hash": "b6063784a3474dc09059",
+      "kind": "video"
+    },
+    {
+      "url": "assets/title-video-3.mp4",
+      "bytes": 9567808,
+      "hash": "f61b7cf479d3c250f049",
+      "kind": "video"
+    },
+    {
+      "url": "assets/title-video-4.mp4",
+      "bytes": 6020779,
+      "hash": "36d525193f6d7fb9c52f",
+      "kind": "video"
+    },
+    {
+      "url": "assets/title-video.mp4",
+      "bytes": 20734825,
+      "hash": "f90d8abd659bc89e12e9",
+      "kind": "video"
+    },
+    {
+      "url": "assets/title_cover.webp",
+      "bytes": 265022,
+      "hash": "0bcdcc3df4b2594c73e0",
+      "kind": "image"
+    },
+    {
+      "url": "assignment.css?v=0.7.7",
+      "bytes": 7531,
+      "hash": "11b31007623dd39adbf8",
+      "kind": "style"
+    },
+    {
+      "url": "audio.js?v=1.0.0",
+      "bytes": 10792,
+      "hash": "6df20bd80b6a0726b882",
+      "kind": "code"
+    },
+    {
+      "url": "battle.css?v=0.9.0",
+      "bytes": 4391,
+      "hash": "8d0c2ad4d5f972d4a2dc",
+      "kind": "style"
+    },
+    {
+      "url": "battle.js?v=0.9.0",
+      "bytes": 6924,
+      "hash": "f255d11b1089976e5ae0",
+      "kind": "code"
+    },
+    {
+      "url": "benefit-feedback-ui.js",
+      "bytes": 9040,
+      "hash": "3a41a4091b8237b6d254",
+      "kind": "code"
+    },
+    {
+      "url": "benefit-feedback.js",
+      "bytes": 7117,
+      "hash": "62d6edde1ff5982e248f",
+      "kind": "code"
+    },
+    {
+      "url": "calendar.js?v=1.1.2",
+      "bytes": 15411,
+      "hash": "99f436337fa8114c680c",
+      "kind": "code"
+    },
+    {
+      "url": "call-audio.js?v=1.0.0",
+      "bytes": 3362,
+      "hash": "e051c9595dc8cfdd6d4a",
+      "kind": "code"
+    },
+    {
+      "url": "career-combat.js?v=1.0.0",
+      "bytes": 19066,
+      "hash": "baecaf38e6d9d2f59a15",
+      "kind": "code"
+    },
+    {
+      "url": "career-dossier.css?v=1.0.0",
+      "bytes": 23575,
+      "hash": "78538125aa4a582e5e6c",
+      "kind": "style"
+    },
+    {
+      "url": "career-setup.css?v=1.0.0",
+      "bytes": 21453,
+      "hash": "56ce1ca06173a2376894",
+      "kind": "style"
+    },
+    {
+      "url": "career-setup.js?v=1.0.0",
+      "bytes": 17946,
+      "hash": "ec31ea3360b999aba84b",
+      "kind": "code"
+    },
+    {
+      "url": "career-ui.js?v=0.9.10",
+      "bytes": 122116,
+      "hash": "3ea0218710dff9276cde",
+      "kind": "code"
+    },
+    {
+      "url": "career.css?v=web-ready-1",
+      "bytes": 102077,
+      "hash": "1809c25f9f9e28801670",
+      "kind": "style"
+    },
+    {
+      "url": "career.js?v=0.7.4",
+      "bytes": 21939,
+      "hash": "a2a6a9730f078019e132",
+      "kind": "code"
+    },
+    {
+      "url": "combat-catalog.js?v=1.0.0",
+      "bytes": 121258,
+      "hash": "df06ddded3cf0ed221af",
+      "kind": "code"
+    },
+    {
+      "url": "combat-engine.js?v=1.0.0",
+      "bytes": 20154,
+      "hash": "5cb9c951cdcb62c283ff",
+      "kind": "code"
+    },
+    {
+      "url": "combat-health.js?v=1.0.0",
+      "bytes": 3075,
+      "hash": "ddd92a07f3ded30670ee",
+      "kind": "code"
+    },
+    {
+      "url": "combat-lab-roster.js",
+      "bytes": 5302,
+      "hash": "9cd9bf15ce6777023eda",
+      "kind": "code"
+    },
+    {
+      "url": "combat-mana.js?v=1.0.0",
+      "bytes": 1479,
+      "hash": "6f53b7c9d4472643b2d7",
+      "kind": "code"
+    },
+    {
+      "url": "combat-mvp-engine.js",
+      "bytes": 6837,
+      "hash": "b1a29e1c4127b4f58f68",
+      "kind": "code"
+    },
+    {
+      "url": "combat-mvp-reference.css",
+      "bytes": 21649,
+      "hash": "b9bc968e6be394a3f462",
+      "kind": "style"
+    },
+    {
+      "url": "combat-mvp-theme.css",
+      "bytes": 11869,
+      "hash": "db0f1b3a9cef4f9cca0e",
+      "kind": "style"
+    },
+    {
+      "url": "combat-mvp-ui.js",
+      "bytes": 16668,
+      "hash": "89eff14135c8f83b30b9",
+      "kind": "code"
+    },
+    {
+      "url": "combat-mvp.css",
+      "bytes": 11706,
+      "hash": "4a1b4a71e3aa0bf36588",
+      "kind": "style"
+    },
+    {
+      "url": "combat-mvp.html",
+      "bytes": 2130,
+      "hash": "168276b83bc63ecb4c4b",
+      "kind": "code"
+    },
+    {
+      "url": "combat-schools.js?v=1.0.0",
+      "bytes": 7887,
+      "hash": "8d6fc3df35e3bc11db22",
+      "kind": "code"
+    },
+    {
+      "url": "combat-tutorial.js",
+      "bytes": 12356,
+      "hash": "4d960707a65beb4d647a",
+      "kind": "code"
+    },
+    {
+      "url": "combat-ui.js?v=1.0.0",
+      "bytes": 64640,
+      "hash": "35ad4392f3f0cfc4aafb",
+      "kind": "code"
+    },
+    {
+      "url": "combat-view-style.js?v=1.0.0",
+      "bytes": 149902,
+      "hash": "e75d8b1d83396b2a75be",
+      "kind": "code"
+    },
+    {
+      "url": "combat.css?v=1.0.0",
+      "bytes": 1316,
+      "hash": "fb0c7b3dff582fc30bfd",
+      "kind": "style"
+    },
+    {
+      "url": "contest.js?v=0.7.0",
+      "bytes": 33990,
+      "hash": "0874009b5b0db1114721",
+      "kind": "code"
+    },
+    {
+      "url": "equipment-catalog.js",
+      "bytes": 9263,
+      "hash": "b70e62a73bc0c69aa144",
+      "kind": "code"
+    },
+    {
+      "url": "equipment-system.js",
+      "bytes": 19393,
+      "hash": "f8073dec5df1d64ad3b5",
+      "kind": "code"
+    },
+    {
+      "url": "equipment-ui.css",
+      "bytes": 22168,
+      "hash": "ff71b8e5e7fa00d37f81",
+      "kind": "style"
+    },
+    {
+      "url": "equipment-ui.js",
+      "bytes": 23868,
+      "hash": "95c7b8e0bfee6287faaa",
+      "kind": "code"
+    },
+    {
+      "url": "event-theme.css?v=1.0.1",
+      "bytes": 51204,
+      "hash": "0b0df24679ed358a2e30",
+      "kind": "style"
+    },
+    {
+      "url": "game-chrome.js",
+      "bytes": 3266,
+      "hash": "8ec98e679a195ac56aec",
+      "kind": "code"
+    },
+    {
+      "url": "game-feel.css?v=1.0.0",
+      "bytes": 9731,
+      "hash": "7149d90ad30b64603a55",
+      "kind": "style"
+    },
+    {
+      "url": "game-feel.js?v=1.0.0",
+      "bytes": 5281,
+      "hash": "40a09d28b57e2d57a750",
+      "kind": "code"
+    },
+    {
+      "url": "game-purchase.css?v=1.0.0",
+      "bytes": 40528,
+      "hash": "c309823ac273e186a1af",
+      "kind": "style"
+    },
+    {
+      "url": "game-purchase.js?v=1.0.0",
+      "bytes": 17374,
+      "hash": "41a3a20abb213323695d",
+      "kind": "code"
+    },
+    {
+      "url": "guidance-feedback.css",
+      "bytes": 6014,
+      "hash": "10972a8cc39e1b7c6a3d",
+      "kind": "style"
+    },
+    {
+      "url": "guidance-feedback.js",
+      "bytes": 13015,
+      "hash": "391f643c4d8e56ab859a",
+      "kind": "code"
+    },
+    {
+      "url": "hackathon-hub.js?v=1.4.0",
+      "bytes": 13425,
+      "hash": "57e93e083d516d40d66d",
+      "kind": "code"
+    },
+    {
+      "url": "hackathon-ui.js?v=1.7.0",
+      "bytes": 26015,
+      "hash": "57ed387eb2237b81efd0",
+      "kind": "code"
+    },
+    {
+      "url": "hackathon.css?v=1.8.1",
+      "bytes": 85019,
+      "hash": "60bff40fa09d2424a701",
+      "kind": "style"
+    },
+    {
+      "url": "hackathon.js?v=0.8.1",
+      "bytes": 31331,
+      "hash": "d2cd699a60f2530a2933",
+      "kind": "code"
+    },
+    {
+      "url": "hud-theme.css?v=1.0.0",
+      "bytes": 18939,
+      "hash": "f9aeaf25f690ed6feeaa",
+      "kind": "style"
+    },
+    {
+      "url": "intern-shifts.js?v=1.0.0",
+      "bytes": 7047,
+      "hash": "bf7702346fc7c626019c",
+      "kind": "code"
+    },
+    {
+      "url": "internPool.js?v=0.8.5",
+      "bytes": 103929,
+      "hash": "14a4fd4c778f5f06f6f1",
+      "kind": "code"
+    },
+    {
+      "url": "leadership-calls-ui.js?v=1.0.0",
+      "bytes": 16346,
+      "hash": "bd61922f61cc982136f4",
+      "kind": "code"
+    },
+    {
+      "url": "leadership-calls.css?v=1.0.0",
+      "bytes": 34356,
+      "hash": "77655ad6dd7df893cdaa",
+      "kind": "style"
+    },
+    {
+      "url": "leadership-calls.js?v=1.0.0",
+      "bytes": 13944,
+      "hash": "c6774056ddf5ee4da00a",
+      "kind": "code"
+    },
+    {
+      "url": "league-kickoff-lab.css",
+      "bytes": 8987,
+      "hash": "8afb04f9f888df4c5812",
+      "kind": "style"
+    },
+    {
+      "url": "league-kickoff-lab.html",
+      "bytes": 2559,
+      "hash": "d70b862c22ae0c6b3bf7",
+      "kind": "code"
+    },
+    {
+      "url": "league-kickoff-lab.js",
+      "bytes": 20645,
+      "hash": "0a6c9a1b069037fae3eb",
+      "kind": "code"
+    },
+    {
+      "url": "league-matchday-ui.js?v=1.0.0",
+      "bytes": 6938,
+      "hash": "aed952aaeba0e8f9875d",
+      "kind": "code"
+    },
+    {
+      "url": "league-matchday.css?v=1.0.0",
+      "bytes": 2718,
+      "hash": "9ec0ce725decf025a87e",
+      "kind": "style"
+    },
+    {
+      "url": "league-matchday.js?v=1.0.0",
+      "bytes": 6026,
+      "hash": "2d8713bdc217e5f772ee",
+      "kind": "code"
+    },
+    {
+      "url": "league-opponents.js",
+      "bytes": 8300,
+      "hash": "3c1a45d45dfd6957e3fa",
+      "kind": "code"
+    },
+    {
+      "url": "league-ui.js?v=web-ready-1",
+      "bytes": 42467,
+      "hash": "da5bbf1c7fa665d321f6",
+      "kind": "code"
+    },
+    {
+      "url": "league.js?v=1.3.0",
+      "bytes": 33763,
+      "hash": "d76179188b8f4e3bd00b",
+      "kind": "code"
+    },
+    {
+      "url": "meeting-ui.js?v=1.2.1",
+      "bytes": 34294,
+      "hash": "6edab3a5f780402b9bc5",
+      "kind": "code"
+    },
+    {
+      "url": "member-welcome-ui.js?v=1.2.1",
+      "bytes": 7794,
+      "hash": "7c0b51866a5537998ab0",
+      "kind": "code"
+    },
+    {
+      "url": "member-welcome.css?v=1.1.1",
+      "bytes": 10387,
+      "hash": "4128b13f9ffbbece2500",
+      "kind": "style"
+    },
+    {
+      "url": "member-welcome.js?v=1.0.1",
+      "bytes": 5707,
+      "hash": "241cd2dd829c8fbb2bff",
+      "kind": "code"
+    },
+    {
+      "url": "mindset.js?v=0.7.3",
+      "bytes": 20026,
+      "hash": "b20e63a4173f9834caf8",
+      "kind": "code"
+    },
+    {
+      "url": "office-actor.js?v=web-ready-1",
+      "bytes": 86620,
+      "hash": "e073a8a5f02c3b30b6bf",
+      "kind": "code"
+    },
+    {
+      "url": "office-characters.js?v=1.18.0",
+      "bytes": 8617,
+      "hash": "70f1331ba8718815e4a8",
+      "kind": "code"
+    },
+    {
+      "url": "office-decor.css?v=1.4.0",
+      "bytes": 7157,
+      "hash": "f49f3dc6a7ead5285c5f",
+      "kind": "style"
+    },
+    {
+      "url": "office-decor.js?v=web-ready-1",
+      "bytes": 20033,
+      "hash": "1b20aea0694867e8a212",
+      "kind": "code"
+    },
+    {
+      "url": "office-interaction.js?v=1.2.0",
+      "bytes": 4182,
+      "hash": "904244e9957d2aae1ba1",
+      "kind": "code"
+    },
+    {
+      "url": "office-messages.css?v=1.1.2",
+      "bytes": 47746,
+      "hash": "34fe5fa3c2057a77a05f",
+      "kind": "style"
+    },
+    {
+      "url": "office-messages.js?v=1.3.0",
+      "bytes": 10248,
+      "hash": "2d6227464cbdf80d44a9",
+      "kind": "code"
+    },
+    {
+      "url": "office-social.js?v=1.2.0",
+      "bytes": 29517,
+      "hash": "e346ce1489b7ca332592",
+      "kind": "code"
+    },
+    {
+      "url": "office-sprite-data.js?v=1.0.0",
+      "bytes": 2377,
+      "hash": "46cd9279dc35ba6bcdeb",
+      "kind": "code"
+    },
+    {
+      "url": "office-ui.js?v=2.11.0",
+      "bytes": 20553,
+      "hash": "e1178606ba46fbfe5955",
+      "kind": "code"
+    },
+    {
+      "url": "office-walk.js?v=1.10.0",
+      "bytes": 37792,
+      "hash": "f50117957142c80ed310",
+      "kind": "code"
+    },
+    {
+      "url": "office.css?v=2.3.9",
+      "bytes": 34423,
+      "hash": "37880ec0fad1ac959d9b",
+      "kind": "style"
+    },
+    {
+      "url": "office.js?v=web-ready-1",
+      "bytes": 7610,
+      "hash": "ba9c53829938965bb406",
+      "kind": "code"
+    },
+    {
+      "url": "onboarding-dossier.css?v=1.0.0",
+      "bytes": 10824,
+      "hash": "0441901dc32ddce8f694",
+      "kind": "style"
+    },
+    {
+      "url": "onboarding-meeting.css?v=1.2.1",
+      "bytes": 7890,
+      "hash": "d789794b32b106057188",
+      "kind": "style"
+    },
+    {
+      "url": "onboarding-meeting.js?v=1.5.5",
+      "bytes": 34805,
+      "hash": "a9e0745313085fb347e4",
+      "kind": "code"
+    },
+    {
+      "url": "orgchart-ui.js?v=1.3.0",
+      "bytes": 18225,
+      "hash": "99d4192fd3f1551fce82",
+      "kind": "code"
+    },
+    {
+      "url": "orgchart.css?v=1.0.3",
+      "bytes": 17276,
+      "hash": "92086c77b0d9a9562c64",
+      "kind": "style"
+    },
+    {
+      "url": "orgchart.js?v=1.3.0",
+      "bytes": 22728,
+      "hash": "48bc279140356d15712c",
+      "kind": "code"
+    },
+    {
+      "url": "outcomes-ui.js?v=1.0.0",
+      "bytes": 16017,
+      "hash": "0cae2d80f8a83d0b9fd9",
+      "kind": "code"
+    },
+    {
+      "url": "outcomes.css?v=1.0.0",
+      "bytes": 17667,
+      "hash": "82419338461dbbec2671",
+      "kind": "style"
+    },
+    {
+      "url": "player-looks.js?v=1.0.0",
+      "bytes": 1369,
+      "hash": "75be25d7e6b797aae920",
+      "kind": "code"
+    },
+    {
+      "url": "prestige.js?v=0.7.0",
+      "bytes": 12489,
+      "hash": "1c2208e2ea93656ab973",
+      "kind": "code"
+    },
+    {
+      "url": "product-launch.css",
+      "bytes": 22630,
+      "hash": "68a03e62677ccdda3cf4",
+      "kind": "style"
+    },
+    {
+      "url": "product-revenue.js?v=1.0.0",
+      "bytes": 3367,
+      "hash": "62d2498d8232bcd0d703",
+      "kind": "code"
+    },
+    {
+      "url": "project-dashboard.css",
+      "bytes": 25807,
+      "hash": "0a936dd7a8f76b1cb6ae",
+      "kind": "style"
+    },
+    {
+      "url": "project-ui.js?v=1.3.7",
+      "bytes": 71978,
+      "hash": "7370399c3168758fcc7e",
+      "kind": "code"
+    },
+    {
+      "url": "project.css?v=1.3.2",
+      "bytes": 66006,
+      "hash": "116e030c6390aa2247db",
+      "kind": "style"
+    },
+    {
+      "url": "project.js?v=1.2.6",
+      "bytes": 68534,
+      "hash": "58590373311459bcee35",
+      "kind": "code"
+    },
+    {
+      "url": "readability.css",
+      "bytes": 4809,
+      "hash": "403ad53bcd55853f9f99",
+      "kind": "style"
+    },
+    {
+      "url": "recruit-card.css?v=1.1.1",
+      "bytes": 19592,
+      "hash": "eaaca962675a7111f629",
+      "kind": "style"
+    },
+    {
+      "url": "revenue-ui.js?v=1.0.0",
+      "bytes": 4146,
+      "hash": "da95cd6b94852466bc85",
+      "kind": "code"
+    },
+    {
+      "url": "revenue.css?v=1.0.0",
+      "bytes": 3050,
+      "hash": "0988bf14c88e0ce768d0",
+      "kind": "style"
+    },
+    {
+      "url": "rewards-ui.js?v=1.0.0",
+      "bytes": 14658,
+      "hash": "de3feb189ca7f0abde3c",
+      "kind": "code"
+    },
+    {
+      "url": "rewards.css?v=1.0.0",
+      "bytes": 12979,
+      "hash": "67001d2ed003358d98fd",
+      "kind": "style"
+    },
+    {
+      "url": "sidebar-layout.css?v=1.0.0",
+      "bytes": 6636,
+      "hash": "a982ec796af14826c5a1",
+      "kind": "style"
+    },
+    {
+      "url": "sidebar-ui.js?v=1.0.0",
+      "bytes": 1264,
+      "hash": "620cc0b5cc1e53d4cbc3",
+      "kind": "code"
+    },
+    {
+      "url": "spine.js?v=1.3.8",
+      "bytes": 43661,
+      "hash": "b91aa7e8572fb9d8edc7",
+      "kind": "code"
+    },
+    {
+      "url": "stage-review.css?v=1.0.1",
+      "bytes": 6082,
+      "hash": "a2222cfb4d466f4d1d8a",
+      "kind": "style"
+    },
+    {
+      "url": "styles.css",
+      "bytes": 16481,
+      "hash": "c659a6ad3063723994e8",
+      "kind": "style"
+    },
+    {
+      "url": "tactics.js?v=0.1.0",
+      "bytes": 1100,
+      "hash": "e32bfeb7ad269b32898c",
+      "kind": "code"
+    },
+    {
+      "url": "tasks-ui.js?v=1.1.0",
+      "bytes": 20548,
+      "hash": "c5484bef060e1db76913",
+      "kind": "code"
+    },
+    {
+      "url": "tasks.css?v=1.0.3",
+      "bytes": 15247,
+      "hash": "b1225247ab66c3a2eb3f",
+      "kind": "style"
+    },
+    {
+      "url": "tasks.js?v=1.0.1",
+      "bytes": 24233,
+      "hash": "a55f68032e297eba2ff1",
+      "kind": "code"
+    },
+    {
+      "url": "title-lobby.css?v=1.1.0",
+      "bytes": 20821,
+      "hash": "b177580b81a5c1329721",
+      "kind": "style"
+    },
+    {
+      "url": "title-screen.css?v=web-ready-1",
+      "bytes": 6721,
+      "hash": "04decec78ced66030dfb",
+      "kind": "style"
+    },
+    {
+      "url": "title-ui.js?v=1.1.0",
+      "bytes": 18604,
+      "hash": "3dfad1bafe0345e70ecd",
+      "kind": "code"
+    },
+    {
+      "url": "vendor/pinyin-pro/pinyin-pro-3.29.5.js",
+      "bytes": 326819,
+      "hash": "52663066fbfe109753ff",
+      "kind": "code"
+    },
+    {
+      "url": "viewport-shell.css",
+      "bytes": 10042,
+      "hash": "efff6c2e87d64283d5b2",
+      "kind": "style"
+    },
+    {
+      "url": "visual-v2.css?v=web-ready-1",
+      "bytes": 18204,
+      "hash": "e9a9c9b2a219760bf6d4",
+      "kind": "style"
+    },
+    {
+      "url": "work-activities.css",
+      "bytes": 4037,
+      "hash": "497348265d5decbecb40",
+      "kind": "style"
+    },
+    {
+      "url": "work-activities.js",
+      "bytes": 22846,
+      "hash": "f670c9232a82813bafdf",
+      "kind": "code"
+    },
+    {
+      "url": "workplace-events.js?v=1.0.0",
+      "bytes": 19171,
+      "hash": "c3bab12663f84b420c01",
+      "kind": "code"
+    }
+  ],
+  "totalBytes": 145363749
+}

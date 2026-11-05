@@ -1,0 +1,306 @@
+{
+  "name": "唐以恒",
+  "portraitId": 43,
+  "version": 1,
+  "image": "atlas-v1.png",
+  "width": 1024,
+  "height": 1536,
+  "frames": [
+    {
+      "row": 0,
+      "col": 0,
+      "sx": 80,
+      "sy": 17,
+      "sw": 130,
+      "sh": 238,
+      "anchorX": 69.1,
+      "height": 80
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "sx": 342,
+      "sy": 18,
+      "sw": 126,
+      "sh": 237,
+      "anchorX": 64.5,
+      "height": 80
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "sx": 598,
+      "sy": 17,
+      "sw": 135,
+      "sh": 238,
+      "anchorX": 70.15,
+      "height": 80
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "sx": 860,
+      "sy": 17,
+      "sw": 124,
+      "sh": 239,
+      "anchorX": 61.65,
+      "height": 80
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "sx": 73,
+      "sy": 270,
+      "sw": 133,
+      "sh": 238,
+      "anchorX": 69.99,
+      "height": 80
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "sx": 339,
+      "sy": 270,
+      "sw": 133,
+      "sh": 238,
+      "anchorX": 68.24,
+      "height": 80
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "sx": 600,
+      "sy": 269,
+      "sw": 132,
+      "sh": 240,
+      "anchorX": 66.82,
+      "height": 80
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "sx": 853,
+      "sy": 271,
+      "sw": 131,
+      "sh": 238,
+      "anchorX": 70.06,
+      "height": 80
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "sx": 69,
+      "sy": 514,
+      "sw": 143,
+      "sh": 251,
+      "anchorX": 68.88,
+      "height": 80
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "sx": 333,
+      "sy": 514,
+      "sw": 145,
+      "sh": 251,
+      "anchorX": 68.08,
+      "height": 80
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "sx": 588,
+      "sy": 514,
+      "sw": 144,
+      "sh": 250,
+      "anchorX": 66.47,
+      "height": 80
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "sx": 851,
+      "sy": 515,
+      "sw": 137,
+      "sh": 251,
+      "anchorX": 62.95,
+      "height": 80
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "sx": 81,
+      "sy": 772,
+      "sw": 136,
+      "sh": 243,
+      "anchorX": 73.57,
+      "height": 80
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "sx": 340,
+      "sy": 772,
+      "sw": 144,
+      "sh": 243,
+      "anchorX": 73.14,
+      "height": 80
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "sx": 587,
+      "sy": 772,
+      "sw": 137,
+      "sh": 243,
+      "anchorX": 76.45,
+      "height": 80
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "sx": 851,
+      "sy": 773,
+      "sw": 140,
+      "sh": 243,
+      "anchorX": 75.53,
+      "height": 80
+    },
+    {
+      "row": 4,
+      "col": 0,
+      "sx": 75,
+      "sy": 1025,
+      "sw": 139,
+      "sh": 255,
+      "anchorX": 60.83,
+      "height": 66
+    },
+    {
+      "row": 4,
+      "col": 1,
+      "sx": 338,
+      "sy": 1025,
+      "sw": 140,
+      "sh": 255,
+      "anchorX": 58.63,
+      "height": 66
+    },
+    {
+      "row": 4,
+      "col": 2,
+      "sx": 578,
+      "sy": 1027,
+      "sw": 135,
+      "sh": 253,
+      "anchorX": 77.29,
+      "height": 66
+    },
+    {
+      "row": 4,
+      "col": 3,
+      "sx": 860,
+      "sy": 1027,
+      "sw": 137,
+      "sh": 253,
+      "anchorX": 54.78,
+      "height": 66
+    },
+    {
+      "row": 5,
+      "col": 0,
+      "sx": 69,
+      "sy": 1280,
+      "sw": 133,
+      "sh": 241,
+      "anchorX": 65.53,
+      "height": 80
+    },
+    {
+      "row": 5,
+      "col": 1,
+      "sx": 335,
+      "sy": 1280,
+      "sw": 130,
+      "sh": 240,
+      "anchorX": 65.08,
+      "height": 80
+    },
+    {
+      "row": 5,
+      "col": 2,
+      "sx": 595,
+      "sy": 1280,
+      "sw": 131,
+      "sh": 241,
+      "anchorX": 63.42,
+      "height": 80
+    },
+    {
+      "row": 5,
+      "col": 3,
+      "sx": 861,
+      "sy": 1280,
+      "sw": 132,
+      "sh": 240,
+      "anchorX": 63.86,
+      "height": 80
+    }
+  ],
+  "animations": {
+    "walk": {
+      "southwest": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "southeast": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "northwest": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "northeast": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "frameMs": 155
+    },
+    "seated": {
+      "southeast": [
+        16,
+        17
+      ],
+      "northwest": [
+        18
+      ],
+      "northeast": [
+        19
+      ],
+      "frameMs": 550
+    },
+    "drink": {
+      "southwest": [
+        20
+      ],
+      "southeast": [
+        21
+      ],
+      "northwest": [
+        22
+      ],
+      "northeast": [
+        23
+      ]
+    }
+  }
+}

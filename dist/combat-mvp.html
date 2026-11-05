@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>赛事对战 · 产品经理模拟器</title><link rel="preload" as="image" href="assets/combat-arena-v1.webp"><style>body{margin:0;background:#081925;color:#d5eaf3;font-family:'Microsoft YaHei',sans-serif}.boot-note{padding:24px}</style></head>
+<body><div id="combat-app"><p class="boot-note">正在准备赛场与角色…</p></div><script>
+// Navigation is network-first. Sync this page's manifest before asking the game
+// worker for scripts/styles, so a refresh never mixes old and new preview files.
+(async()=>{
+  let manifest;
+  try{
+    const response=await fetch('game-assets.json',{cache:'no-store'});
+    if(response.ok)manifest=await response.json();
+    const controller=navigator.serviceWorker?.controller;
+    if(controller&&manifest)await new Promise(resolve=>{
+      const channel=new MessageChannel(),timer=setTimeout(()=>{channel.port1.close();resolve();},2500);
+      channel.port1.onmessage=()=>{clearTimeout(timer);channel.port1.close();resolve();};
+      controller.postMessage({type:'PM_MANIFEST',manifest},[channel.port2]);
+    });
+  }catch{}
+  const url=name=>{const hash=manifest?.resources.find(r=>r.url.split('?')[0]===name)?.hash;return name+(hash?'?v='+hash:'');};
+  for(const name of ['combat-mvp.css','combat-mvp-theme.css','combat-mvp-reference.css'])await new Promise((resolve,reject)=>{const link=document.createElement('link');link.rel='stylesheet';link.href=url(name);link.onload=resolve;link.onerror=()=>reject(Error('样式加载失败，请重试'));document.head.append(link);});
+  for(const name of ['game-chrome.js','project.js','combat-mvp-engine.js','combat-mvp-ui.js'])await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=url(name);script.onload=resolve;script.onerror=()=>reject(Error('脚本加载失败，请重试'));document.body.append(script);});
+})().catch(error=>{document.querySelector('.boot-note').textContent=error.message;});
+</script></body></html>

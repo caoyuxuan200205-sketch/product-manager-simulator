@@ -1,0 +1,76 @@
+.meeting-text-reveal{position:relative}
+.meeting-text-layout{opacity:0;pointer-events:none;user-select:none}
+.meeting-text-ink{position:absolute;inset:0;white-space:pre-line;pointer-events:none}
+#onboarding-meeting{position:fixed;inset:0;z-index:1900;pointer-events:none;color:#eaf0f8;font-family:inherit}
+.om-shade{position:absolute;inset:0;width:100%;height:100%;fill:rgba(5,13,25,.74);pointer-events:none}
+.om-shade path{pointer-events:fill}
+.om-focus{position:fixed;border:2px solid #e2bd61;border-radius:12px;box-shadow:0 0 0 4px #dfb64b1c,0 0 24px #e0b95535;pointer-events:none;box-sizing:border-box}
+.om-card{position:fixed;width:min(432px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;pointer-events:auto;background:linear-gradient(145deg,#14243a,#0b1526 80%);border:1px solid #aa8c46;border-radius:20px;padding:24px;box-shadow:0 24px 80px #0008;box-sizing:border-box;outline:none}
+.om-card.om-welcome{width:min(600px,calc(100vw - 24px));padding:30px}
+.om-card header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid #ffffff13;font-size:11px;letter-spacing:.06em;color:#dbb965}
+.om-card header i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#dcc374;margin-right:5px}
+.om-card button{font-family:inherit;cursor:pointer;line-height:1.4}
+.om-card header button{color:#9caec6;font-size:11px;background:none;border:0;padding:5px;white-space:nowrap}
+.om-speaker{display:flex;align-items:center;gap:12px;margin:20px 0}
+.om-avatar.avatar{width:44px;height:44px;flex:0 0 44px;border:1px solid #bca36877;box-shadow:none}
+.om-speaker b{font-size:15px;color:#f2f5fb}
+.om-speaker small,.om-attendees small{display:block;margin-top:4px;font-size:11px;color:#92a5bf}
+.om-speaker>span:last-child{margin-left:auto;color:#d9bb72;font-size:11px}
+.om-step-label{color:#d8b969;font-size:11px;font-weight:700;letter-spacing:.12em;margin-bottom:9px}
+.om-card h2{font-size:21px;line-height:1.55;letter-spacing:0;margin:0 0 14px;color:#f1f4fb;font-weight:700}
+.om-copy p{font-size:14px;line-height:1.9;color:#b6c5da;margin:0 0 16px}
+.om-hint,.om-copy .om-note{padding:12px 14px;background:#ffffff05;border:1px solid #ffffff0d;border-radius:10px;color:#9faec4;font-size:12px;line-height:1.8}
+.om-card footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:22px;margin-top:6px}
+.om-card footer>div:last-child{display:flex;gap:10px;align-items:center}
+.om-progress{display:flex;gap:4px;flex-wrap:wrap;max-width:110px}
+.om-progress i{width:5px;height:5px;border-radius:4px;background:#455169}
+.om-progress i.current{width:16px;background:#dec16e}
+.om-progress i.done{background:#b79750}
+.om-next{background:#e0bd63;color:#182133;border:1px solid #e0bd63;border-radius:10px;padding:11px 16px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:12px;white-space:nowrap}
+.om-next:hover:not(:disabled){background:#efd084}
+.om-next:disabled{background:#2b3445;border-color:#435068;color:#95a3b8;cursor:default}
+.om-prev{border:0;background:none;color:#a8b7cd;font-size:12px;padding:8px 0;white-space:nowrap}
+.om-card button:focus-visible,.om-replay:focus-visible{outline:2px solid #f1d888;outline-offset:4px}
+.om-attendees{display:flex;gap:12px;margin:22px 0;padding:18px 0;border-top:1px solid #ffffff0c;border-bottom:1px solid #ffffff0c}
+.om-attendees>div{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.om-attendees b{font-size:13px;overflow-wrap:anywhere}
+.om-attendees .om-avatar.avatar{width:36px;height:36px;flex-basis:36px}
+.om-agenda{list-style:none;margin:0 0 22px;padding:0}
+.om-agenda li{font-size:13px;color:#c0cede;margin:13px 0;display:flex;align-items:center;gap:14px}
+.om-agenda li span{font-size:11px;color:#d2b565;background:#d2b56510;border-radius:6px;padding:5px 8px}
+.om-choices{display:grid;gap:9px;margin:18px 0}
+.om-choices button{display:flex;align-items:center;gap:12px;text-align:left;padding:14px;border-radius:10px;border:1px solid #526076;background:#ffffff04;color:#dce5f2;font-size:13px}
+.om-choices button span{color:#e0bd63;border:1px solid #a68a42;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;flex-shrink:0}
+.om-choices button:hover,.om-choices button.chosen{border-color:#e0bd63;background:#e0bd6310}
+.om-feedback{color:#d2deef;background:#76bb8c12;border:1px solid #76bb8c33;padding:13px;border-radius:10px;font-size:13px;line-height:1.8;margin-bottom:16px}
+.om-feedback small{display:block;color:#9cb9a9;margin-top:7px;font-size:11px}
+.om-checklist{display:grid;gap:12px;background:#ffffff04;border:1px solid #ffffff0d;border-radius:12px;padding:17px;font-size:13px;color:#b6c5da;margin-bottom:18px}
+.om-checklist b{color:#d8b969}
+.om-seat-pods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.om-seat-pods fieldset{min-width:0;margin:0;padding:12px;border:1px solid #658c8b66;border-radius:12px;background:#6ec5ba08}
+.om-seat-pods legend{padding:0 5px;font-size:11px;color:#b7d8cf}
+.om-seat-pods fieldset>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.om-seat-pods button{min-height:52px;padding:8px 4px;border:1px solid #639a9566;border-radius:8px;color:#c8e2df;background:#7ecfbd0b;font-size:13px}
+.om-seat-pods button small{display:block;color:#99b9b2;font-size:10px;margin-top:3px}
+.om-seat-pods button:hover:not(:disabled),.om-seat-pods button.chosen{border-color:#dfc075;background:#dfc07519;color:#f5d790}
+.om-seat-pods button.chosen small{color:#e1c47e}
+.om-seat-pods button:disabled{opacity:.4;cursor:default}
+.om-recruit-action{width:100%;padding:12px 14px;border:1px solid #d6b76c66;border-radius:10px;background:#d6b76c12;color:#f1d394;font-weight:600;margin:3px 0 17px;text-align:left}
+.om-recruit-action:hover{background:#d6b76c24}
+.om-candidates{display:grid;gap:8px;margin:16px 0}
+.om-candidates button{display:grid;grid-template-columns:1fr auto;gap:5px 8px;text-align:left;border:1px solid #526076;border-radius:10px;background:#ffffff04;color:#dce5f2;padding:12px;font-size:12px}
+.om-candidates button small{grid-column:1/-1;color:#98abc4;font-size:11px;line-height:1.6}
+.om-candidates button>span{font-size:11px;color:#d3bd87}
+.om-candidates button.chosen{border-color:#d6b76c;background:#d6b76c10}
+.om-answer{background:#ffffff04;border:1px solid #526076;border-radius:12px;padding:14px;margin:16px 0;color:#dec27d;font-size:13px}
+.om-answer p{margin:8px 0 0;font-size:13px;line-height:1.8;color:#d1dded}
+.om-answer small{display:block;margin-top:12px;padding-top:10px;border-top:1px solid #ffffff12;line-height:1.7;color:#c0d8bb;font-size:11px}
+.om-ratings{display:grid;gap:10px;margin:16px 0}
+.om-ratings>div{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:#c2cede}
+.om-ratings button{font-size:22px;min-width:28px;min-height:38px;border:0;background:none;color:#526076;padding:2px}
+.om-ratings button[aria-pressed="true"]{color:#dfbe6e}
+@media(max-width:640px){.om-card{padding:18px;max-height:58dvh;border-radius:16px}.om-card.om-welcome{padding:22px;max-height:calc(100dvh - 24px)}.om-card h2{font-size:18px}.om-copy p{font-size:13px}.om-speaker{margin:14px 0}.om-attendees{gap:12px;flex-wrap:wrap}.om-attendees>div{flex:1 1 42%}.om-card footer{padding-top:16px}.om-next{padding:10px 12px;font-size:12px}.om-progress{max-width:65px}.om-card header{padding-bottom:12px}}
+@media(max-width:640px){.om-card{display:flex;flex-direction:column;overflow:hidden;max-height:72dvh}.om-card>*:not(.om-copy){flex-shrink:0}.om-copy{overflow:auto;min-height:0;scrollbar-width:thin}.om-card footer{border-top:1px solid #ffffff13}.om-card.om-welcome{max-height:calc(100dvh - 24px)}}
+
+/* 结束页内容较长，加宽卡片以减少纵向高度。 */
+.om-card.om-wide{width:min(660px,calc(100vw - 24px));padding:28px}

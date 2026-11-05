@@ -166,18 +166,70 @@
     }
     return rounds;
   }
-  function schedule(ids){const first=firstLeg(ids),second=first.map((matches,r)=>matches.map((m,i)=>({id:`s1_r${r+16}_m${i+1}`,round:r+16,home:m.away,away:m.home,status:'scheduled',homeScore:null,awayScore:null})));return [...first,...second];}
-  function blankTable(ids){return Object.fromEntries(ids.map(id=>[id,{id,played:0,won:0,drawn:0,lost:0,for:0,against:0,diff:0,points:0,form:[]} ]));}
+  function schedule(ids,season=1){const first=firstLeg(ids),second=first.map((matches,r)=>matches.map((m,i)=>({id:`s1_r${r+16}_m${i+1}`,round:r+16,home:m.away,away:m.home,status:'scheduled',homeScore:null,awayScore:null})));return [...first,...second].map(round=>round.map(f=>({...f,id:f.id.replace('s1_',`s${season}_`)})));}
+  function blankTable(ids){return Object.fromEntries(ids.map(id=>[id,{id,played:0,won:0,drawn:0,lost:0,for:0,against:0,diff:0,points:0,form:[],knockouts:0,knockedOut:0,knockoutDiff:0,knockoutPlayed:0,damageDealt:0,damageTaken:0,damageDiff:0,damagePlayed:0} ]));}
   function ensure(c){
     c=c||root.state?.career||{};
     const ids=['player',...CLUBS.map(x=>x.id)];
     if(!c.league||c.league.version!==1||!Array.isArray(c.league.clubIds)||c.league.clubIds.length!==16)c.league={version:1,name:'产品创新超级联赛',season:1,status:'preseason',currentRound:0,clubIds:ids,rounds:schedule(ids),table:blankTable(ids),createdDay:c.day||1,history:[]};
     c.league.table??=blankTable(ids);c.league.history??=[];
+    if(c.league.currentRound<30)c.league.rankingVersion??=2;
     if(!Array.isArray(c.league.players)||c.league.players.length!==CLUBS.length*8)c.league.players=buildPlayers();
+    // Historical 2:0/1:1 scores were synthetic. Never reinterpret them as KOs,
+    // change their points, or replay an already settled fixture during migration.
+    for(const id of ids){const row=c.league.table[id];if(row&&row.knockoutPlayed==null){row.knockouts=0;row.knockedOut=0;row.knockoutPlayed=0;for(const f of c.league.rounds.flat())if(f.status==='played'&&f.scoringVersion>=2&&(f.home===id||f.away===id)){row.knockouts+=f.home===id?(f.homeKnockouts??f.homeScore):(f.awayKnockouts??f.awayScore);row.knockedOut+=f.home===id?(f.awayKnockouts??f.awayScore):(f.homeKnockouts??f.homeScore);row.knockoutPlayed++;}row.knockoutDiff=row.knockouts-row.knockedOut;}}
+    for(const id of ids){const row=c.league.table[id];if(row&&row.damagePlayed==null){row.damageDealt=0;row.damageTaken=0;row.damagePlayed=0;for(const f of c.league.rounds.flat())if(f.status==='played'&&f.scoringVersion===3&&(f.home===id||f.away===id)){row.damageDealt=Math.round((row.damageDealt+(f.home===id?f.homeDamage:f.awayDamage))*10)/10;row.damageTaken=Math.round((row.damageTaken+(f.home===id?f.awayDamage:f.homeDamage))*10)/10;row.damagePlayed++;}row.damageDiff=Math.round((row.damageDealt-row.damageTaken)*10)/10;}}
     return c.league;
   }
-  function standings(c){c=c||root.state?.career||{};const l=ensure(c);return Object.values(l.table).map(row=>({...row,club:club(c,row.id)})).sort((a,b)=>b.points-a.points||b.diff-a.diff||b.for-a.for||l.clubIds.indexOf(a.id)-l.clubIds.indexOf(b.id));}
+  function fixtureWinner(f){return f.scoringVersion>=2?(f.winner===f.home||f.winner===f.away?f.winner:null):f.homeScore>f.awayScore?f.home:f.awayScore>f.homeScore?f.away:null;}
+  function standings(c){
+    c=c||root.state?.career||{};
+    const l=ensure(c),byResults=l.rankingVersion===2;
+    const rows=Object.values(l.table).map(row=>({...row,headToHead:0,beatenPoints:0,club:club(c,row.id)}));
+    const byClub=new Map(rows.map(row=>[row.id,row]));
+    for(const fixture of l.rounds.flat()){
+      if(fixture.status!=='played')continue;
+      const home=byClub.get(fixture.home),away=byClub.get(fixture.away);
+      const winner=fixtureWinner(fixture);
+      if(winner===fixture.home)home.beatenPoints+=away.points;
+      if(winner===fixture.away)away.beatenPoints+=home.points;
+      // Compute a mini-table for the entire tied group.
+      if(home.points!==away.points||(!byResults&&home.damageDiff!==away.damageDiff))continue;
+      if(winner)byClub.get(winner).headToHead+=3;
+      else{home.headToHead++;away.headToHead++;}
+    }
+    return rows.sort((a,b)=>b.points-a.points||
+      (byResults?b.headToHead-a.headToHead||b.beatenPoints-a.beatenPoints:b.damageDiff-a.damageDiff||b.headToHead-a.headToHead)||
+      l.clubIds.indexOf(a.id)-l.clubIds.indexOf(b.id));
+  }
   function fixtures(c,round){c=c||root.state?.career||{};const l=ensure(c),r=Math.max(1,Math.min(30,Number(round)||Math.max(1,l.currentRound+1)));return l.rounds[r-1]||[];}
+  function prize(rank){return rank===1?3000:rank===2?2000:rank===3?1500:rank<=8?1000:600;}
+  function seasonSummary(c,season=ensure(c).season){
+    const l=ensure(c);let entry=l.history.find(h=>h.season===Number(season));
+    if(entry?.summaryVersion===1)return entry;
+    if(Number(season)!==l.season||l.currentRound!==30)return entry||null;
+    if(l.rounds.flat().length!==240||l.rounds.flat().some(f=>f.status!=='played')||Object.values(l.table).some(r=>r.played!==30))throw Error('本赛季尚有未完成的比赛。');
+    const rows=clone(standings(c)),rank=rows.findIndex(r=>r.id==='player')+1,mine=rows[rank-1];
+    const completed=l.rounds.flat().filter(f=>(f.home==='player'||f.away==='player')&&f.decision!=='forfeit').length,base=prize(rank);
+    const summary={summaryVersion:1,season:l.season,champion:rows[0].id,championName:rows[0].club.name,rank,day:entry?.day??c.day,companyName:mine.club.name,points:mine.points,won:mine.won,lost:mine.lost,damageDiff:mine.damageDiff,standings:rows,table:clone(l.table),rounds:clone(l.rounds),reward:{version:1,base,completed,amount:Math.round(base*completed/30),paid:false}};
+    if(entry)Object.assign(entry,summary);else{entry=summary;l.history.unshift(entry);}return entry;
+  }
+  function claimSeasonReward(c,season=ensure(c).season){
+    const entry=seasonSummary(c,Number(season));if(!entry?.reward)throw Error('该赛季没有可结算的奖励。');
+    if(entry.reward.paid)return 0;
+    if(!Number.isFinite(c.cash)||!Number.isFinite(entry.reward.amount)||entry.reward.amount<0)throw Error('赛季奖励数据无效。');
+    const amount=entry.reward.amount;c.cash+=amount;Object.assign(entry.reward,{paid:true,paidDay:c.day});return amount;
+  }
+  function completeSeason(c){const entry=seasonSummary(c);if(!entry)throw Error('本赛季尚未结束。');claimSeasonReward(c,entry.season);return entry;}
+  function startNextSeason(c,season=ensure(c).season){
+    const l=ensure(c);if(Number(season)!==l.season)throw Error('赛季已经切换，请查看最新赛程。');
+    if(c.combat?.active?.phase==='live'||root.Hackathon?.busy(c))throw Error('请先完成当前比赛。');
+    if(l.currentRound!==30)throw Error('请先完成本赛季全部三十轮比赛。');
+    const entry=seasonSummary(c),next=l.season+1;if(!entry?.summaryVersion)throw Error('赛季归档尚未完成。');
+    claimSeasonReward(c,l.season);
+    Object.assign(l,{season:next,status:'preseason',currentRound:0,rankingVersion:2,rounds:schedule(l.clubIds,next),table:blankTable(l.clubIds),createdDay:c.day,nextSeasonNotBefore:c.day+5});delete l.matchdays;
+    return next;
+  }
   function liveAbilities(p){
     const arch=p.archetype||root.InternPool?.ARCHETYPES?.[p.archetypeId],a=p.realAbilities||arch?.realAbilities||{product:55,ai:55,data:55,execution:55};
     return Object.fromEntries(Object.entries(a).map(([k,v])=>[k,clamp(v,20,99)]));
@@ -220,12 +272,12 @@
   }
   function playerManager(c){
     c=c||root.state?.career||{};
-    const p=c.player||{},seed=p.name||'player',abilities={product:76,ai:p.traitTitle==='技术共鸣'?84:74,data:75,execution:78},ratings=playerClub(c).ratings,overall=avg(abilities);
+    const p=c.player||{},seed=p.name||'player',abilities={...(p.archetype?.realAbilities||{product:76,ai:p.traitTitle==='技术共鸣'?84:74,data:75,execution:78})},ratings=playerClub(c).ratings,overall=avg(abilities);
     const potential=clamp(Math.max(overall+16,94),overall,99);
     const hierarchy='战队领袖 (队长)';
     const constitution='标准体质';
     const traits=[WORKPLACE_TRAITS.find(t=>t.id==='anchor_calm'),WORKPLACE_TRAITS.find(t=>t.id==='cross_boundary')].filter(Boolean);
-    return {id:'player_manager',clubId:'player',name:p.name||'陈默',portraitId:p.gender==='女'?30:32,gender:p.gender||'男',age:27,nationality:'中国',school:p.school||'—',major:p.major||'—',primaryRole:'product',roleLabel:p.rank||'产品经理',secondaryRoles:[p.traitTitle||'团队核心'],squadStatus:'队长',talentType:'core',talentTag:'战队核心',hierarchy,constitution,traits,abilities,attributes:attributesFrom(abilities,seed,ratings,27,'player'),overall,potential,value:Math.round(overall*60+potential*35),wage:0,contractEnd:'长期',morale:clamp(c.spine?.wellbeing||85),fitness:clamp((c.ap??6)/(c.maxAp||6)*40+58),form:7.35,discipline:84,stats:{appearances:0,starts:0,wins:0,goals:0,assists:0,projects:(c.products||[]).length,awards:0,avgRating:7.35},career:{clubs:1,appearances:0,wins:0,awards:0},isPlayer:true};
+    return {id:'player_manager',clubId:'player',name:p.name||'陈默',portraitId:p.gender==='女'?30:32,gender:p.gender||'男',age:27,nationality:'中国',school:p.school||'—',major:p.major||'—',primaryRole:'product',roleLabel:p.rank||'产品经理',secondaryRoles:[p.traitTitle||'团队核心'],squadStatus:'队长',talentType:'core',talentTag:'战队核心',hierarchy,constitution,traits,abilities,attributes:attributesFrom(abilities,seed,ratings,27,'player'),overall,potential,value:Math.round(overall*60+potential*35),wage:0,contractEnd:'长期',morale:clamp(c.spine?.wellbeing||85),fitness:clamp(100-(c.spine?.pressure||0)*.25),form:7.35,discipline:84,stats:{appearances:0,starts:0,wins:0,goals:0,assists:0,projects:(c.products||[]).length,awards:0,avgRating:7.35},career:{clubs:1,appearances:0,wins:0,awards:0},isPlayer:true};
   }
   function squad(c,clubId,people=[]){c=c||root.state?.career||{};const l=ensure(c);return clubId==='player'?[playerManager(c),...(people||[]).filter(p=>p.state==='已入职').map(p=>ownMember(c,p))]:l.players.filter(p=>p.clubId===clubId);}
   function person(c,id,people=[]){c=c||root.state?.career||{};if(id==='player_manager')return playerManager(c);if(String(id).startsWith('talent_')){const p=(people||[]).find(x=>String(x.id)===String(id).slice(7));return p&&p.state==='已入职'?ownMember(c,p):null;}return ensure(c).players.find(p=>p.id===id)||null;}
@@ -245,7 +297,7 @@
     }
     return null;
   }
-  const api={METRICS,ROLE_NAMES,CLUBS,ensure,all,club,schedule,standings,fixtures,squad,person,anyPerson,ownMember,temperOf};
+  const api={METRICS,ROLE_NAMES,CLUBS,ensure,all,club,schedule,standings,fixtures,fixtureWinner,squad,person,anyPerson,ownMember,temperOf,prize,seasonSummary,claimSeasonReward,completeSeason,startNextSeason};
   root.League=api;
   if(typeof module!=='undefined')module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

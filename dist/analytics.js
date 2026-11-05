@@ -194,6 +194,7 @@
     const satisfaction=clamp(launch.satisfaction+Math.round((seededRandom(c.day+3000)-0.5)*4),10,98);
 
     const record={day:c.day,daysSinceLaunch,newUsers,totalUsers,dau,retention7d,satisfaction,launchDay:launch.day,version:launch.version};
+    record.totalRevenue=c.product.monetization?.totalRevenue||0;
     stats.push(record);
     return record;
   }

@@ -72,6 +72,7 @@ function careerDate(){
 function persistCareer(){
   if(!activeSlot||!state.career||typeof localStorage==='undefined')return;
   try{
+    window.Office3DGame?.checkpoint();
     Career.save(localStorage,activeSlot,state,people);
     setStoredActiveSlot(activeSlot);
     saveProblem='';
@@ -93,6 +94,8 @@ function openSetupWizard(slot){
     major: '计算机科学与技术'
   };
   state.setup.slot = targetSlot;
+  state.setup.step = 1;
+  window.PlayerLooks?.ensure(state.setup);
   state.page = 'setup';
   document.getElementById('modal')?.close();
   render();
@@ -115,6 +118,7 @@ function createCareer(slot, setupOptions = null){
   const player = {
     name: setup.name || (setup.gender === '女' ? '林舒' : '陈默'),
     gender: setup.gender || '男',
+    appearanceId: window.PlayerLooks?.ensure(setup).id,
     school: setup.school || bg.school,
     major: setup.major || bg.major,
     schoolTier: bg.schoolTier,
@@ -127,6 +131,8 @@ function createCareer(slot, setupOptions = null){
   state = JSON.parse(JSON.stringify(initialState));
   state.playerName = name;
   state.career = Career.init(people, { company: compConfig, player });
+  state.career.onboarding = { version: 4, status: 'active', step: 0 };
+  window.Office?.initializeSeating(state.career, people);
   state.page = 'office';
   state.lastGamePage = 'office';
   state.person = 0;
@@ -148,28 +154,120 @@ function careerStart(){
 }
 function showCareerSaves(){
   persistCareer();
-  modal('本地存档 · 自动保存',`<p class="muted">保存在当前浏览器。刷新可载入；不同浏览器、地址或设备不共享。</p>${[1,2,3].map(slot=>{
-    const r=readSlot(slot);const d=r.data;
+  const slotsHtml = [1,2,3].map(slot => {
+    const r = readSlot(slot);
+    const d = r.data;
+    const isCurrent = (activeSlot === slot);
     const cName = d?.state?.career?.company?.name || '向光科技';
-    return `<section class="save-row"><div><strong>存档 ${slot}${activeSlot===slot?' · 当前':''}</strong><p>${r.error?esc(r.error):d?`${esc(d.state.playerName)} · ${esc(cName)} · 第 ${d.state.career.day} 个工作日 · ${d.people.filter(p=>p.state==='已入职').length} 位成员<br>${esc(new Date(d.savedAt).toLocaleString())}`:'空存档位'}</p></div><div>${d?`<button class="primary" data-action="career-load" data-slot="${slot}">载入</button>`:''}<button class="secondary" data-action="career-new" data-slot="${slot}">${d||r.error?'覆盖新建':'开启新档'}</button></div></section>`;
-  }).join('')}${saveProblem?'<p>自动保存失败，请检查浏览器存储设置。</p>':''}`);
+    const pName = d?.state?.playerName || '产品经理';
+    const day = d?.state?.career?.day || 1;
+    const teamCount = d?.people ? d.people.filter(p => p.state === '已入职').length : 0;
+    const dateStr = d ? new Date(d.savedAt).toLocaleString() : '';
+
+    return `<section class="save-row save-slot-card ${isCurrent ? 'is-current' : ''}">
+      <div class="save-slot-left">
+        <span class="save-slot-num">${String(slot).padStart(2, '0')}</span>
+        <div class="save-slot-slashes">///</div>
+        <span class="save-slot-label">SAVE<br>SLOT</span>
+      </div>
+      <div class="save-slot-main">
+        <div class="save-slot-title-row">
+          <strong class="save-slot-title${!d && !r.error ? ' save-title-empty' : r.error ? ' save-title-error' : ''}">${r.error ? '存档读取异常' : d ? `<span class="save-player-name">${esc(pName)}</span><span class="save-title-sep">·</span><span class="save-company-name">${esc(cName)}</span>` : '空存档位'}</strong>
+          ${isCurrent ? '<span class="save-current-badge">当前存档</span>' : ''}
+        </div>
+        <div class="save-slot-meta">
+          ${r.error ? `<div class="save-meta-item save-meta-error"><span class="save-meta-text">${esc(r.error)}</span></div>` : d ? `
+            <div class="save-meta-item">
+              <svg class="save-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span class="save-meta-text">第 ${day} 个工作日 · ${teamCount} 位成员</span>
+            </div>
+            <div class="save-meta-item">
+              <svg class="save-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span class="save-meta-text">${esc(dateStr)}</span>
+            </div>
+          ` : `
+            <div class="save-meta-item save-meta-empty">
+              <svg class="save-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+              <span class="save-meta-text">暂无历史进度，点击开启新档</span>
+            </div>
+          `}
+        </div>
+      </div>
+      <div class="save-slot-actions">
+        ${d ? `
+          <button class="primary save-btn-load" data-action="career-load" data-slot="${slot}">
+            <svg class="save-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            <span>载入</span>
+            <svg class="save-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        ` : ''}
+        <button class="secondary save-btn-new" data-action="career-new" data-slot="${slot}">
+          <svg class="save-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+          <span>${d || r.error ? '覆盖新建' : '开启新档'}</span>
+        </button>
+      </div>
+    </section>`;
+  }).join('');
+
+  const customContent = `
+    <div class="save-dialog-shell">
+      <div class="save-header-backdrop" aria-hidden="true"></div>
+      <div class="save-dialog-inner">
+        <div class="save-header-row">
+          <div class="save-header-title-wrap">
+            <span class="save-eyebrow"><span class="save-slash">//</span> WORKPLACE EVENT</span>
+            <h2>本地存档 · 自动保存</h2>
+          </div>
+          <button class="modal-close-icon-btn save-modal-close" data-action="close" aria-label="关闭" title="关闭窗口">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+        <div class="save-header-divider" aria-hidden="true">
+          <div class="save-divider-notch"></div>
+          <div class="save-divider-line"></div>
+        </div>
+        <div class="save-tip-row">
+          <span class="save-tip-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          </span>
+          <p>保存在当前浏览器。刷新可载入；不同浏览器、地址或设备不共享。</p>
+        </div>
+        <div class="save-slots-container">
+          ${slotsHtml}
+          ${saveProblem ? '<p class="save-problem-warn">自动保存失败，请检查浏览器存储设置。</p>' : ''}
+        </div>
+        <div class="save-footer-row">
+          <div class="save-footer-brand">
+            <span class="save-brand-slashes">/////</span>
+            <span class="save-brand-text">LOCAL SAVE DATA</span>
+          </div>
+          <button class="secondary save-footer-close" data-action="close">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            <span>关闭</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  modal('', '', '', { cls: 'save-load-dialog', customContent });
 }
-// 顶部栏右侧：必须回复的决策优先成为红色紧急入口；普通未读仍按顺序阅读。
+// 必须回复的事项保留快捷入口；普通消息由办公楼层时钟送达，不占用日结按钮。
 function topbarActions(){
   const c=state.career;if(!c)return '';
   Project.ensure(c,people);
   const committed=Career.committed(people);
   const isOver=committed>c.dailyCap;
   const team=people.filter(Career.reserved).length;
-  const unread=window.Spine?Spine.unread(c):0;
   const urgent=window.Spine?Spine.pendingDecisions(c).length:0;
   const inMatch=window.Hackathon?.busy(c);
   const ops=Career.opsCost?Career.opsCost(c):0;   // P4：今日待结算运营成本（昨日 DAU 驱动）
-  const action=urgent?'career-next-urgent':inMatch?'hack-open':unread?'career-next-message':'career-end';
-  const label=urgent?'处理紧急事项':inMatch?'返回比赛':unread?'下一条':'结束当天';
-  const title=urgent?`有 ${urgent} 项必须回复，点击立即处理`:inMatch?'邀请赛尚未结束，返回现场继续指挥':unread?`阅读下一封未读消息（剩余 ${unread} 封）`:'结算今日薪资与运营支出并进入下个工作日';
+  const action=urgent?'career-next-urgent':inMatch?'hack-open':'career-end';
+  const label=urgent?'处理紧急事项':inMatch?'返回比赛':'结束当天';
+  const title=urgent?`有 ${urgent} 项必须回复，点击立即处理`:inMatch?'邀请赛尚未结束，返回现场继续指挥':'结算今日薪资与运营支出并进入下个工作日';
   return `<div class="topbar-actions">
     <div class="tb-cash" title="现金余额 · 已承诺日薪 / 团队日薪基准预算${ops?` · 产品运营成本按昨日 DAU 结算`:''}">
+      <svg class="tb-cash-icon revenue-coin-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9" class="coin-outer"/><circle cx="10" cy="10" r="7" class="coin-inner"/><path d="M7 6.2 L10 10.2 L13 6.2 M10 10.2 V14.5 M7.8 11.2 H12.2 M8 12.8 H12" class="coin-mark"/><circle cx="7" cy="6.2" r="1.2" class="coin-glint"/></svg>
       <strong>¥${c.cash.toLocaleString()}</strong>
       <span class="${isOver?'budget-warning':''}">已承诺日薪 <b class="${isOver?'salary-over':''}">¥${committed}</b> / ¥${c.dailyCap}${isOver?' <i class="budget-tag">超预算</i>':''} · 团队 ${team} 人${ops?` · 运营 ¥${ops.toLocaleString()}/日`:''}</span>
     </div>
@@ -188,17 +286,8 @@ function openPrestigeModal(){
       ?Math.max(0,Math.min(100,Math.round((Math.log10(Math.max(1,data.score))-Math.log10(Math.max(1,data.rank.min)))/(Math.log10(next.min)-Math.log10(Math.max(1,data.rank.min)))*100)))
       :Math.max(0,Math.min(100,Math.round((data.score-data.rank.min)/(next.min-data.rank.min)*100))))
     :100;
-  const sourceNames={project:'产品上线',analytics:'增长里程碑',contest:'行业评选',hackathon:'创新赛',origin:'出身',system:'系统事件'};
-  const sourceFilters=['all','origin','project','analytics','contest','hackathon','system'];
-  /* 履历：origin 永远置顶（prestige.js 已把 origin 放数组末尾，其余按时间倒序放开头） */
-  const originItems=data.history.filter(h=>h.source==='origin');
-  const otherItems=data.history.filter(h=>h.source!=='origin');
-  const renderHistoryItem=item=>{
-    const multTag=item.mult&&item.mult!==1?`<em class="mult-tag">×${item.mult}${data.company?.label?` · ${esc(data.company.label)}`:''}</em>`:'';
-    const rawTag=item.mult&&item.mult!==1&&item.rawAmount?`<small class="raw-tag">原始 ${item.rawAmount}</small>`:'';
-    return `<li data-source="${esc(item.source)}"><span class="prestige-history-mark ${esc(item.source)}">${item.amount>=0?'+':''}${item.amount}</span><div><strong>${esc(item.reason)}${multTag}</strong><small>第 ${item.day} 个工作日 · ${esc(sourceNames[item.source]||'行业事件')} · ${item.before.toLocaleString()} → ${item.after.toLocaleString()} ${rawTag}</small></div></li>`;
-  };
-  const history=[...originItems.map(renderHistoryItem),...otherItems.slice(0,20).map(renderHistoryItem)].join('');
+  const renderHistoryItem=item=>`<li class="prestige-history-item"><div class="prestige-amount-badge prestige-history-mark">${item.amount>=0?'+':''}${item.amount}</div><div class="prestige-item-info"><strong class="prestige-item-title">${esc(item.reason)}</strong><small class="prestige-item-meta">第 ${item.day} 个工作日${item.mult&&item.mult!==1?` · 原始 ${item.rawAmount} × ${item.mult}`:''}</small></div></li>`;
+  const history=data.history.map(renderHistoryItem).join('');
   /* 下一档解锁的玩法 */
   const UNLOCK_HINTS={
     newcomer:'解锁向光奖报名资格',
@@ -212,9 +301,60 @@ function openPrestigeModal(){
     immortal:'名人堂榜单留名（跨存档成就）'
   };
   const nextUnlock=next?UNLOCK_HINTS[next.id]||'':'';
-  const companyLine=data.company?.name?`<p class="prestige-origin-line">${esc(data.company.name)} · ${esc(data.company.tierName||'')} · <b>${esc(data.company.label||'')}</b> · 加分 ×${data.company.mult}</p>`:'';
-  const legacyNote=data.legacyNote?`<p class="prestige-legacy-note">📜 ${esc(data.legacyNote)}</p>`:'';
-  modal('','', '',{cls:'prestige-dialog',customContent:`<div class="prestige-sheet"><header><div><span>INDUSTRY REPUTATION</span><h2>行业声望</h2><p>由真实产品成绩、增长里程碑和行业评选累积，无上限，只涨不掉。</p>${companyLine}${legacyNote}</div><button class="prestige-close" data-action="close" aria-label="关闭">×</button></header><section class="prestige-overview prestige-${data.rank.id}"><div class="prestige-emblem">✦</div><div><span>当前称号</span><h3>${esc(data.rank.name)}</h3><p>声望 <b>${data.score.toLocaleString()}</b> · 历史最高 ${data.peak.toLocaleString()}</p></div><strong>${data.recentDelta>=0?'+':''}${data.recentDelta.toLocaleString()}<small>近20个工作日</small></strong></section><section class="prestige-next"><div><span>${next?`距离「${esc(next.name)}」还差 ${(next.min-data.score).toLocaleString()} 分${useLog?'（对数刻度）':''}`:'你已进入最高声望档位'}</span><b>${data.score.toLocaleString()} / ${next?next.min.toLocaleString():'∞'}</b></div><i><em style="width:${progress}%"></em></i>${nextUnlock?`<p class="prestige-unlock-hint">🔓 下一档解锁：${esc(nextUnlock)}</p>`:''}</section><section class="prestige-ledger"><div class="prestige-ledger-head"><h3>声望履历</h3><div class="prestige-filter">${sourceFilters.map(f=>`<button data-action="prestige-filter" data-filter="${f}" class="${f==='all'?'active':''}">${f==='all'?'全部':esc(sourceNames[f]||f)}</button>`).join('')}</div></div><p>每笔变化都有唯一记录，读档或重复结算不会重复领取。乘数透明：非 1.0× 会显示原始分与公司标签。</p><ul class="prestige-history-list">${history||'<li class="prestige-empty">完成首次产品上线后，这里会留下你的第一笔行业履历。</li>'}</ul></section><footer><span>累计获得 ${data.lifetime.toLocaleString()} 分声望</span><button class="primary" data-action="close">返回工作台</button></footer></div>`});
+  modal('','','',{cls:'prestige-dialog',customContent:`<div class="prestige-sheet">
+    <header class="prestige-header">
+      <h2>行业声望</h2>
+      <button class="prestige-close" data-action="close" aria-label="关闭">×</button>
+    </header>
+    <section class="prestige-hero-card prestige-hero">
+      <div class="prestige-emblem-wrap prestige-emblem">
+        <svg class="prestige-star-emblem" viewBox="0 0 84 84" width="84" height="84" aria-hidden="true">
+          <defs>
+            <radialGradient id="prestigeMedalBg" cx="36%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="42%" stop-color="#f0f6ff"/>
+              <stop offset="78%" stop-color="#cfe3f7"/>
+              <stop offset="100%" stop-color="#b8d7f2"/>
+            </radialGradient>
+            <linearGradient id="prestigeMedalRim" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+              <stop offset="50%" stop-color="#93c5fd" stop-opacity="0.6"/>
+              <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.35"/>
+            </linearGradient>
+            <filter id="prestigeStarGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#1d4ed8" flood-opacity="0.4"/>
+            </filter>
+          </defs>
+          <circle cx="42" cy="42" r="39.5" fill="url(#prestigeMedalBg)" stroke="url(#prestigeMedalRim)" stroke-width="2.5"/>
+          <path d="M 42 20 Q 42 42 20 42 Q 42 42 42 64 Q 42 42 64 42 Q 42 42 42 20 Z" fill="#3b82f6" filter="url(#prestigeStarGlow)"/>
+        </svg>
+      </div>
+      <div class="prestige-hero-content">
+        <span class="prestige-hero-label">当前称号</span>
+        <strong class="prestige-score-num">${data.score.toLocaleString()}</strong>
+        <h3 class="prestige-rank-name">${esc(data.rank.name)}</h3>
+      </div>
+    </section>
+    <section class="prestige-next-card prestige-next">
+      <div class="prestige-next-head">
+        <span class="prestige-next-target">下一称号: <b class="prestige-next-name">${next?esc(next.name):'已达最高称号'}</b></span>
+        <span class="prestige-next-diff">${next?`还差 <b class="prestige-diff-val">${(next.min-data.score).toLocaleString()}</b> 分`:'已达最高称号'}</span>
+      </div>
+      <div class="prestige-rail-track" role="progressbar" aria-label="下一称号进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}" aria-valuetext="${data.score} 分${next?`，下一称号需要 ${next.min} 分`:''}">
+        <i class="prestige-rail-fill" style="width:${progress}%"></i>
+      </div>
+      ${nextUnlock?`<p class="prestige-unlock-desc prestige-unlock-hint">${esc(nextUnlock)}</p>`:''}
+    </section>
+    <section class="prestige-ledger-section prestige-ledger">
+      <div class="prestige-ledger-head">
+        <h3>获得记录</h3>
+        <span class="prestige-records-count">共 ${data.history.length} 条记录</span>
+      </div>
+      <ul class="prestige-history-list">
+        ${history||'<li class="prestige-empty">完成产品上线，获得你的第一笔声望。</li>'}
+      </ul>
+    </section>
+  </div>`});
 }
 
 // 时间推进不应是一次无感跳转：先结算真实数据，再把该次结算逐条回放。
@@ -229,20 +369,24 @@ function advanceLineKind(line){
   return ['system','系统'];
 }
 function dayAdvanceMarkup(flow){
+  if(window.OutcomeUI)return OutcomeUI.dailyMarkup(flow);
   const total=flow.lines.length||1,shown=Math.min(flow.cursor,total),complete=flow.cursor>=total;
   const visible=flow.lines.slice(0,shown);
   return `<div class="advance-sim" role="status" aria-live="polite">
     <header class="advance-head"><div><span>WORKDAY SIMULATION</span><h2>第 ${flow.fromDay} 天 <i>→</i> 第 ${flow.toDay} 天</h2></div><div class="advance-state ${complete?'done':''}">${complete?'新一天已就绪':'正在结算'}</div></header>
     <div class="advance-track"><i style="width:${Math.round(shown/total*100)}%"></i></div>
-    <p class="advance-caption">${complete?'今日变化已同步到项目、团队与收件箱。':'正在同步项目推进、人员状态与经营结果…'}</p>
+    <p class="advance-caption">${complete?(flow.midnight?'00:00 · 昨日变化已同步。返回办公室，继续观看夜色到清晨的变化。':'今日变化已同步。返回办公楼层，来信将随工作时间送达。'):'正在同步项目推进、人员状态与经营结果…'}</p>
     <section class="advance-feed">${visible.map((line,index)=>{const [kind,label]=advanceLineKind(line);return `<article class="advance-row ${kind}" style="--step:${index}"><b>${kind==='cash'?'¥':kind==='project'?'◆':kind==='people'?'●':kind==='calendar'?'◷':kind==='risk'?'!':'·'}</b><div><small>${label}</small><p>${esc(line)}</p></div><em>✓</em></article>`;}).join('')}${!complete?'<div class="advance-pending"><i></i><span>模拟进行中…</span></div>':''}</section>
     ${flow.ended?`<div class="advance-outcome ${flow.ended==='达成'?'win':'lose'}"><strong>${flow.ended==='达成'?'阶段目标达成':'阶段目标失败'}</strong><span>${esc(flow.endedDetail||'请查看阶段结果。')}</span></div>`:''}
-    <footer class="advance-actions">${complete?'<button class="primary" data-action="career-advance-continue">进入第 '+flow.toDay+' 天 →</button>':'<button class="secondary" data-action="career-advance-skip">跳过动画</button>'}</footer>
+    <footer class="advance-actions">${complete?'<button class="primary" data-action="career-advance-continue">'+(flow.midnight?'返回办公室 · 继续夜间 →':'进入第 '+flow.toDay+' 天 →')+'</button>':'<button class="secondary" data-action="career-advance-skip">跳过动画</button>'}</footer>
   </div>`;
 }
 function renderDayAdvance(){
   const flow=state.dayAdvance;if(!flow)return;
   modal('','', '',{cls:'advance-dialog',customContent:dayAdvanceMarkup(flow)});
+  window.OutcomeUI?.fit(document.getElementById('modal'));
+  window.OutcomeUI?.animateDaily(document.getElementById('modal'),flow);
+  document.getElementById('modal').oncancel=e=>{e.preventDefault();handleCareerAction(flow.cursor>=flow.lines.length?'career-advance-continue':'career-advance-skip',{});};
 }
 function scheduleDayAdvance(){
   clearTimeout(dayAdvanceTimer);
@@ -254,17 +398,30 @@ function scheduleDayAdvance(){
     scheduleDayAdvance();
   },480);
 }
-function startDayAdvance(fromDay,lines,ended,endedDetail){
+window.advanceOfficeMorning=function(){
+  const c=state.career;if(!c||state.dayAdvance)return;const t=Career.clock(c);
+  if(t.minute<1440||t.settled)return;
+  handleCareerAction('career-next',{midnight:true},null);
+};
+function startDayAdvance(fromDay,lines,ended,endedDetail,digest){
   clearTimeout(dayAdvanceTimer);
-  state.dayAdvance={fromDay,toDay:fromDay+1,lines:lines.length?lines:['今日工作已结算。'],cursor:0,ended,endedDetail};
+  state.dayAdvance={fromDay,toDay:fromDay+1,lines:lines.length?lines:['今日工作已结算。'],cursor:window.OutcomeUI?Math.max(1,lines.length):0,ended,endedDetail,digest};
   renderDayAdvance();
   scheduleDayAdvance();
 }
+function talentRarityAttrs(person){
+  const rarity=window.InternPool?.rarityOf(person);
+  return rarity?`data-rarity="${rarity.id}"`:'';
+}
+function talentRarityBadge(person){
+  const rarity=window.InternPool?.rarityOf(person);
+  return rarity?`<span class="talent-rarity-badge" data-rarity="${rarity.id}" aria-label="稀有度：${rarity.label}" title="${rarity.label} · 初始品质，培养后保留卡色">${rarity.label}</span>`:'';
+}
 function recruitmentCardFace(person,position){
-  return `${avatar(person,'recruit-full-portrait')}<div class="recruit-card-edition"><span>TALENT / ${String(position+1).padStart(2,'0')}</span><span>✦</span></div><div class="recruit-card-identity"><span class="recruit-card-specialty">${esc(person.tag)}</span><h3>${esc(person.name)}</h3><p>${esc(person.role)}</p><div class="recruit-card-rule"></div><small>${esc(person.school)}</small><span class="recruit-card-major">${esc(person.major)}</span></div>`;
+  return `${avatar(person,'recruit-full-portrait')}<div class="recruit-card-edition"><span>TALENT / ${String(position+1).padStart(2,'0')}</span>${talentRarityBadge(person)}</div><div class="recruit-card-identity"><span class="recruit-card-specialty">${esc(person.tag)}</span><h3>${esc(person.name)}</h3><p>${esc(person.role)}</p><div class="recruit-card-rule"></div><small>${esc(person.school)}</small><span class="recruit-card-major">${esc(person.major)}</span></div>`;
 }
 function recruitmentSummary(candidates){
-  const cards=candidates.map((person,position)=>`<article class="recruit-summary-card" aria-label="${esc(person.name)}，${esc(person.role)}"><div class="recruit-flip-front">${recruitmentCardFace(person,position)}</div></article>`).join('');
+  const cards=candidates.map((person,position)=>`<article class="recruit-summary-card" ${talentRarityAttrs(person)} aria-label="${esc(person.name)}，${esc(person.role)}，${window.InternPool?.rarityOf(person)?.label||''}"><div class="recruit-flip-front">${recruitmentCardFace(person,position)}</div></article>`).join('');
   const controls=candidates.length>4?`<div class="recruit-summary-controls"><button class="secondary" data-action="career-gallery-scroll" data-direction="-1" aria-label="向左查看候选人">←</button><span>左右滑动查看更多候选人</span><button class="secondary" data-action="career-gallery-scroll" data-direction="1" aria-label="向右查看候选人">→</button></div>`:'';
   return `<section class="recruit-summary"><div class="recruit-summary-rail" tabindex="0" aria-label="本轮候选人卡册">${cards}</div>${controls}</section>`;
 }
@@ -278,11 +435,11 @@ function openRecruitmentReveal(){
   const entering=!!reveal.intro&&!done&&!flipped;
   const deck=entering?`<div class="recruit-entrance-deck" aria-hidden="true">${[-1,1,-.55].slice(0,Math.min(3,candidates.length-1)).map((side,i)=>`<div class="recruit-shuffle-card" style="--side:${side};--tilt:${side*12}deg;--layer:${i}"><span>XIANGUANG TECHNOLOGY</span><b>✦</b><small>TALENT ARCHIVE</small></div>`).join('')}</div>`:'';
   const channel=Career.CHANNELS[reveal.channel]?.name||'招聘渠道';
-  const card=current?`<section class="recruit-flip-stage"><div class="recruit-card-glow"></div>${deck}${flipped?`<article class="recruit-flip-card single is-open" data-action="career-reveal-next" role="button" tabindex="0" aria-label="${index===candidates.length-1?'完成本轮揭晓':'查看下一张候选人卡牌'}"><div class="recruit-flip-face recruit-flip-back"><span>向光科技</span><b>候选人档案</b></div><div class="recruit-flip-face recruit-flip-front">${avatar(current,'recruit-full-portrait')}<div class="recruit-card-edition"><span>TALENT / ${String(index+1).padStart(2,'0')}</span><span>✦</span></div><div class="recruit-card-identity"><span class="recruit-card-specialty">${esc(current.tag)}</span><h3>${esc(current.name)}</h3><p>${esc(current.role)}</p><div class="recruit-card-rule"></div><small>${esc(current.school)}</small><span class="recruit-card-major">${esc(current.major)}</span></div></div></article>`:`<div class="recruit-flip-card single is-current" data-action="career-reveal-next" role="button" tabindex="${entering?-1:0}" aria-disabled="${entering}" aria-label="翻开第 ${index+1} 张候选人简历"><div class="recruit-flip-face recruit-flip-back"><i class="recruit-card-corner tl"></i><i class="recruit-card-corner br"></i><span>XIANGUANG TECHNOLOGY</span><b>候选人档案</b><strong>人才招募 · 封存件</strong><em>✦</em><small>${entering?'档案正在归位…':`第 ${index+1} 张 · 点击卡牌翻开`}</small></div><div class="recruit-flip-face recruit-flip-front"></div></div>`}</section>`:recruitmentSummary(candidates);
+  const card=current?`<section class="recruit-flip-stage" ${flipped?talentRarityAttrs(current):''}><div class="recruit-card-glow"></div>${deck}${flipped?`<article class="recruit-flip-card single is-open" data-action="career-reveal-next" role="button" tabindex="0" ${talentRarityAttrs(current)} aria-label="${index===candidates.length-1?'完成本轮揭晓':'查看下一张候选人卡牌'}"><div class="recruit-flip-face recruit-flip-back"><span>向光科技</span><b>候选人档案</b></div><div class="recruit-flip-face recruit-flip-front">${recruitmentCardFace(current,index)}</div></article>`:`<div class="recruit-flip-card single is-current" data-action="career-reveal-next" role="button" tabindex="${entering?-1:0}" aria-disabled="${entering}" aria-label="翻开第 ${index+1} 张候选人简历"><div class="recruit-flip-face recruit-flip-back"><i class="recruit-card-corner tl"></i><i class="recruit-card-corner br"></i><span>XIANGUANG TECHNOLOGY</span><b>候选人档案</b><strong>人才招募 · 封存件</strong><em>✦</em><small>${entering?'档案正在归位…':`第 ${index+1} 张 · 点击卡牌翻开`}</small></div><div class="recruit-flip-face recruit-flip-front"></div></div>`}</section>`:recruitmentSummary(candidates);
   const action=done?'进入候选人档案 →':index===candidates.length-1?'完成揭晓 →':'继续下一张 →';
-  const footer=done?`<span>候选人只在本轮有效。</span>`:flipped?`<span>候选人只在本轮有效 · 下一张仍然未知。</span>`:`<span>候选人只在本轮有效 · 翻开后才会显示身份。</span>`;
+  const footer=done?`<span>候选人只在本轮有效。</span>`:flipped?`<span>候选人只在本轮有效 · 下一张仍然未知。</span>`:`<span>候选人只在本轮有效 · 翻开后揭晓身份与稀有度。</span>`;
   const control=entering?'<span class="recruit-card-hint" role="status">档案交错中 · 即将为你呈现</span>':flipped||done?`<button class="primary" data-action="career-reveal-next">${action}</button>`:'<span class="recruit-card-hint">点击中间卡牌翻开简历</span>';
-  modal('','', '',{cls:`recruit-reveal-dialog${done?' recruit-summary-dialog':''}`,customContent:`<div class="recruit-reveal${entering?' is-entering':''}"><header><span>RECRUITMENT DROP · 第 ${c.recruitRound} 轮</span><h2>${done?'本轮候选人已全部揭晓':flipped?'候选人已揭晓':'一份封存的候选人档案'}</h2><p>${done?'接下来请尽快完成面试与 Offer 判断；开始下一轮后，未推进的人选会离场。':flipped?`点击卡牌或下方按钮，${index===candidates.length-1?'完成本轮揭晓。':'收起这份简历，迎接下一张。'}`:`${channel} 为你送来 ${candidates.length} 份候选人档案。每次只能翻开一张。`}</p></header><div class="recruit-flip-progress"><span>${done?`已翻开 ${candidates.length} / ${candidates.length}`:`第 ${index+1} 张 / 共 ${candidates.length} 张`}</span><b>${entering?'档案整理中':done?'本轮已完成':flipped?'档案已解锁':'档案封存中'}</b></div>${card}<footer>${footer}${control}</footer></div>`});
+  modal('','', '',{cls:`recruit-reveal-dialog${done?' recruit-summary-dialog':''}`,customContent:`<div class="recruit-reveal${entering?' is-entering':''}" data-round="${String(c.recruitRound||1).padStart(2,'0')}"><header><span>RECRUITMENT DROP · 第 ${c.recruitRound} 轮</span><h2>${done?'本轮候选人已全部揭晓':flipped?'候选人已揭晓':'一份封存的候选人档案'}</h2><p>${done?'接下来请尽快完成面试与 Offer 判断；开始下一轮后，未推进的人选会离场。':flipped?`点击卡牌或下方按钮，${index===candidates.length-1?'完成本轮揭晓。':'收起这份简历，迎接下一张。'}`:`${channel} 为你送来 ${candidates.length} 份候选人档案。每次只能翻开一张。`}</p></header><div class="recruit-flip-progress"><span>${done?`已翻开 ${candidates.length} / ${candidates.length}`:`第 ${index+1} 张 / 共 ${candidates.length} 张`}</span><b>${entering?'档案整理中':done?'本轮已完成':flipped?'档案已解锁':'档案封存中'}</b></div>${card}<footer>${footer}${control}</footer></div>`});
   if(entering) scheduleRecruitmentEntrance(reveal);
 }
 function transitionRecruitmentCard(reveal,count){
@@ -372,25 +529,45 @@ document.addEventListener('keydown',e=>{
     handleCareerAction('career-reveal-next',{});
   }
 });
-function startRecruitmentReveal(channel,ids){
+function startRecruitmentReveal(channel,ids,returnPage='interns'){
   const c=state.career;
   state.recruitReveal={channel,ids:ids.slice(),index:0,flipped:false,intro:!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches,round:c.recruitRound};
-  state.page='interns';state.channel=channel;state.filter='全部';state.query='';
+  state.page=returnPage;state.channel=channel;state.filter='全部';state.query='';
+  if(returnPage==='office')render();
   openRecruitmentReveal();
 }
 function recruitmentChannels(){
   const c=state.career;
   const active=Career.activeCandidates(c,people),hasRecruitment=active.length>0||c.campaigns.length>0;
-  const expanded=state.showRecruitChannels??!hasRecruitment;
+  const expanded=state.showRecruitChannels??!active.length;
   const waiting=c.campaigns.length?`<section class="recruit-waiting" role="status"><span class="wait-icon">${I('clock')}</span><div><strong>等待简历反馈中</strong>${c.campaigns.map(x=>`<p>${Career.CHANNELS[x.channel].name} · ${x.ids.length} 份简历处理中 · 第 ${x.due} 个工作日反馈（还需 ${Math.max(0,x.due-c.day)} 天）</p>`).join('')}<small>点击「结束当天」推进时间，简历到达后会自动出现在候选人列表。</small></div></section>`:'';
   if(!expanded)return `<div class="recruit-toolbar"><span>${c.campaigns.length?'本轮招募已发起，正在等待渠道反馈':`本轮 ${active.length} 位候选人仅今天有效；进入下一天后，未发 Offer 的人选将离场。`}</span>${button(active.length?'发起新一轮招聘':'选择招聘渠道','career-show-channels','primary recruit-cta','plus')}</div>`+waiting;
-  const descriptions={hr:['最快拿到简历，消耗精力少','候选人期望薪资上浮约 20%'],social:['单批人选多，期望薪资下调约 15%','发布、私信和初筛更费精力，需等待 2 天'],peer:['薪资正常，额外获得一条推荐人背景反馈','单批仅 2 人，再次招募需间隔 3 天；反馈需验证']};
-  return `<section class="recruit-launch"><div class="row between"><div><h2>选择下一轮招募渠道</h2><p>${active.length?`发起后，当前 ${active.length} 位尚未进入 Offer 流程的候选人会立即离场；即使不发起，进入下一天也会自动离场。`:c.campaigns.length?'本轮简历正在送达，暂时不能开启下一轮。':'每批候选人仅在送达当天有效，请在结束当天前完成面试和 Offer 判断。'}</p></div>${hasRecruitment?button('收起渠道','career-hide-channels','secondary'):''}</div><div class="launch-grid">${Object.entries(Career.CHANNELS).map(([id,r])=>{
+  const descriptions={
+    hr:{summary:'获知度高，简历质量稳定',quality:'中等偏高',salary:'期望上浮约 20%',icon:'building'},
+    social:{summary:'流量大，人选风格多样',quality:'创意型人才较多',salary:'期望下调约 15%',icon:'chat'},
+    peer:{summary:'内部信任度高，附推荐人反馈',quality:'普遍较高',salary:'正常，附背景反馈',icon:'people'}
+  };
+  return `<section class="recruit-launch"><div class="recruit-launch-head"><div><h2>选择下一轮招募渠道</h2><p>${active.length?`发起新一轮后，当前 ${active.length} 位未进入 Offer 流程的候选人会离场。`:c.campaigns.length?'本轮简历正在送达，暂时不能开启下一轮。':'比较各渠道的人数、反馈速度与薪资倾向，再决定从哪里开始。'}</p></div>${hasRecruitment?button('收起渠道','career-hide-channels','secondary'):''}</div><div class="launch-grid">${Object.entries(Career.CHANNELS).map(([id,r])=>{
     const remaining=Career.available(c,people,id).length,ready=c.channelReady[id]||0;
-    const unavailable=c.campaigns.length||ready>c.day||remaining===0||c.ap<r.ap;
-    const reason=c.campaigns.length?'等待本轮结果':remaining===0?'暂无可招募人选':ready>c.day?`第 ${ready} 天可再招募`:c.ap<r.ap?'今日行动力不足':`开始本轮 · ${r.ap} 点`;
-    return `<article class="launch-card"><h3>${esc(r.name)}</h3><strong>${r.delay===0?'立即反馈':r.delay+' 天后反馈'} · 每批最多 ${r.count} 人</strong><p class="launch-plus">${descriptions[id][0]}</p><p>${descriptions[id][1]}</p><small>冷却 ${r.cooldown} 天 · 本局剩余 ${remaining} 人</small><button class="${unavailable?'secondary':'primary'}" data-action="career-recruit" data-channel-id="${id}" ${unavailable?'disabled':''}>${reason}</button></article>`;
-  }).join('')}</div>${c.campaigns.length?`<div class="recruit-pending">${c.campaigns.map(x=>`<p>${Career.CHANNELS[x.channel].name} · ${x.ids.length} 份简历处理中 · 第 ${x.due} 天反馈</p>`).join('')}</div>`:''}<p class="muted">各渠道均可能遇到不同能力和性格的人。薪资差异作用于新招募人选，不改变已有 Offer。</p></section>`;
+    const locked=window.Tasks&&!Tasks.can(c,id);
+    const unavailable=locked||c.campaigns.length||ready>c.day||remaining===0;
+    const reason=c.campaigns.length?'等待本轮结果':remaining===0?'暂无可招募人选':ready>c.day?`第 ${ready} 天可再招募`:'开始本轮';
+    const task=c.taskProgress,details=id==='peer'?`新人谈话 ${Object.keys(task?.facts?.welcomes||{}).length?1:0}/1 · 验收 ${Math.min(1,Object.keys(task?.facts?.reviews||{}).length)}/1`:`有效面试 ${Math.min(2,Object.keys(task?.facts?.interviews||{}).length)}/2 · 验收 ${Math.min(3,Object.keys(task?.facts?.reviews||{}).length)}/3`;
+    const info=descriptions[id];
+    const status=locked?'待解锁':c.campaigns.length?'本轮进行中':r.delay===0?'立即反馈':`${r.delay} 天后反馈`;
+    return `<article class="launch-card channel-${id} ${locked?'channel-locked':''}">
+      <div class="launch-card-head"><span class="launch-card-icon">${I(info.icon)}</span><span class="launch-card-title"><h3>${esc(r.name)}</h3><small>${info.summary}</small></span><b class="launch-card-status">${status}</b></div>
+      <dl class="launch-facts">
+        <div><dt>招募规模</dt><dd class="scale-dd" aria-label="约 ${r.count} 人" title="约 ${r.count} 人"><span class="scale-icons" aria-hidden="true">${Array.from({length:r.count},(_,i)=>`<svg class="scale-person" viewBox="0 0 24 24" style="--i:${i}"><circle cx="12" cy="7.2" r="4.1"/><path d="M3.8 21.2c.5-5 3.6-8 8.2-8s7.7 3 8.2 8z"/></svg>`).join('')}</span><b class="scale-num">${r.count}</b></dd></div>
+        <div><dt>简历质量</dt><dd>${info.quality}</dd></div>
+        <div><dt>薪资倾向</dt><dd>${info.salary}</dd></div>
+        <div><dt>反馈时间</dt><dd>${r.delay===0?'立即':`${r.delay} 天后`}</dd></div>
+        <div><dt>冷却时间</dt><dd>${r.cooldown} 天 · 本局剩余 ${remaining} 人</dd></div>
+      </dl>
+      ${locked?`<p class="task-condition">解锁进度 · ${details}</p>`:''}
+      ${locked?`<button class="secondary" data-task-action="open" data-task-id="${id==='peer'?'M09':'M12'}">查看解锁条件</button>`:`<button class="${unavailable?'secondary':'primary'}" data-action="career-recruit" data-channel-id="${id}" ${unavailable?'disabled':''}>${reason}</button>`}
+    </article>`;
+  }).join('')}</div></section>`;
 }
 function careerStatus(p){
   if(!p.offer)return '';
@@ -401,7 +578,7 @@ function careerStatus(p){
     const below=pay<mk*0.95;
     return `<small class="market-note ${below?'below':''}" title="市场行情随能力成长与月份自然上涨">${below?'⚠':'行情'} ¥${mk}/天${below?' · 薪资低于行情':''}</small>`;
   })():'';
-  return `<div class="career-status"><strong>${esc(p.state)} · 日薪 ¥${p.offer.salary}</strong><p>${p.state==='已发Offer'?`第 ${p.offer.replyDay} 天回复`:p.state==='待入职'?`第 ${p.offer.joinDay} 天入职`:p.state==='议价中'?`希望调整至 ¥${p.offer.counter}，第 ${p.offer.expires} 天到期`:p.state==='已入职'?`第 ${p.joinedDay} 天入职`:''}${marketNote}</p>${p.state==='议价中'?`<button class="primary" data-action="career-counter" data-id="${p.id}">同意议价 · 1 点</button>`:''}${['已发Offer','议价中','待入职'].includes(p.state)?` <button class="secondary" data-action="career-cancel" data-id="${p.id}">撤回 Offer</button>`:''}</div>`;
+  return `<div class="career-status"><strong>${esc(p.state)} · 日薪 ¥${p.offer.salary}</strong><p>${p.state==='已发Offer'?`第 ${p.offer.replyDay} 天回复`:p.state==='待入职'?`第 ${p.offer.joinDay} 天入职`:p.state==='议价中'?`希望调整至 ¥${p.offer.counter}，第 ${p.offer.expires} 天到期`:p.state==='已入职'?`第 ${p.joinedDay} 天入职`:''}${marketNote}</p>${p.state==='议价中'?`<button class="primary" data-action="career-counter" data-id="${p.id}">同意议价</button>`:''}${['已发Offer','议价中','待入职'].includes(p.state)?` <button class="secondary" data-action="career-cancel" data-id="${p.id}">撤回 Offer</button>`:''}${window.MemberWelcomeUI?.button(p)||''}</div>`;
 }
 function mindsetPanel(p){
   if(p.state!=='已入职'||!p.mindset)return '';
@@ -421,8 +598,8 @@ function mindsetPanel(p){
     <div class="mindset-gauge"><span>忠诚</span><div class="mindset-bar"><i style="width:${Math.round(m.loyalty)}%;background:#3075fa"></i></div><strong>${Math.round(m.loyalty)}</strong></div>
     ${tags.length?`<div class="mindset-tags">${tags.map(([t,k])=>`<span class="mindset-tag ${k}">${t}</span>`).join('')}</div>`:''}
     <div class="mindset-actions">
-      <button class="secondary" data-action="mindset-raise" data-id="${p.id}" ${c.ap<1?'disabled':''}>加薪</button>
-      <button class="soft" data-action="mindset-talk" data-id="${p.id}" ${c.ap<1||talkedToday?'disabled':''}>${talkedToday?'今日已谈心':'谈心 · 1点'}</button>
+      <button class="secondary" data-action="mindset-raise" data-id="${p.id}" ${''}>加薪</button>
+      <button class="soft" data-action="mindset-talk" data-id="${p.id}" ${talkedToday?'disabled':''}>${talkedToday?'今日已谈心':'谈心'}</button>
     </div>
   </div>`;
 }
@@ -433,7 +610,7 @@ function messagesPage(readerId){
   const sp=Spine.summary(c);
   const deltaChip=(n,v,cls)=>v?`<span class="spine-delta ${v>0?'up':'down'} ${cls}">${n} ${v>0?'+':''}${v}</span>`:'';
   const senders=Spine.SENDERS||{};
-  const senderOf=m=>senders[m.from]||senders.boss||{name:'周砚',title:'产品总监',short:'周'};
+  const senderOf=m=>m.callPerson||senders[m.from]||senders.boss||{name:'周砚',title:'产品总监',short:'周'};
   const av=(m,big)=>{const snd=senderOf(m),draw=typeof window!=='undefined'&&typeof window.avatar==='function'?window.avatar:null;return `<span class="ibx-av ${m.from||'boss'}${big?' lg':''}">${draw&&Number.isInteger(snd.portraitId)?draw({name:snd.name,npcId:snd.key,portraitId:snd.portraitId},'ibx-portrait'):esc(snd.short)}</span>`;};
   // 兼容旧存档：早期待验收消息没有 projectTarget，按项目名/任务名回溯匹配。
   const projectTargetOf=m=>{
@@ -451,9 +628,11 @@ function messagesPage(readerId){
   };
 
   const isUrgent=m=>m.kind==='decision'&&m.resolved===null;
-  const urgentCount=Spine.pendingDecisions(c).length;
+  const records=readerId!=null?c.spine.messages:(window.OfficeMessages?.history(c)||c.spine.messages);
+  const urgentCount=records.filter(isUrgent).length;
   // 待回复事项始终置顶；同组内保持最新在上。
-  const all=(c.spine.messages||[]).slice().sort((a,b)=>Number(isUrgent(b))-Number(isUrgent(a))||b.id-a.id);
+  const all=(records||[]).slice().sort((a,b)=>Number(isUrgent(b))-Number(isUrgent(a))||b.id-a.id);
+  const arrivedUnread=all.filter(m=>!m.read).length;
   const filter=state.msgFilter||'all';
   const shown=all.filter(m=>filter==='all'?true:filter==='urgent'?isUrgent(m):filter==='unread'?!m.read:m.from===filter);
   const sel=all.find(m=>m.id===(readerId??state.msgId))||all.find(isUrgent)||all.find(m=>!m.read)||all[0];
@@ -493,17 +672,19 @@ function messagesPage(readerId){
       <h2 class="ibx-subject">${esc(sel.subject||'（无标题）')}</h2>
       ${sel.report?weeklyCover(sel):sel.monthlyReport?monthlyCover(sel):`<div class="ibx-body">${esc(sel.text).replace(/\n/g,'<br>')}</div>`}
       ${projectBar}
-      ${sel.hackathon?'<div class="ibx-contest-bar"><div><strong>部门创新邀请赛</strong><small>安排战术、指挥开发，带走你的参赛作品。</small></div><button class="primary" data-action="hack-open">进入赛事中心 →</button></div>':''}
+      ${window.LeagueMatchdayUI?.messageBar(c,sel)||''}
+      ${window.MemberWelcomeUI?.messageBar(sel)||''}
+      ${window.LeadershipCallsUI?.messageBar(sel)||''}
       ${contestBar}
-      ${sel.kind==='decision'?(decided?`<div class="spine-chosen">你回复：「${esc(sel.options[sel.resolved].label)}」<div class="spine-deltas">${deltaChip('信任',sel.result.trust,'t')}${deltaChip('压力',sel.result.pressure,'p')}${deltaChip('幸福感',sel.result.wellbeing,'w')}</div></div>`:`<div class="spine-opts">${sel.options.map((o,i)=>`<button class="spine-opt" data-action="spine-decision" data-msg-id="${sel.id}" data-opt="${i}">${esc(o.label)}</button>`).join('')}</div>`):''}
+      ${window.MeetingUI?.supports(sel)?window.MeetingUI.messageBar(sel):sel.kind==='decision'?(decided?`<div class="spine-chosen">你回复：「${esc(sel.options[sel.resolved].label)}」<div class="spine-deltas">${deltaChip('信任',sel.result.trust,'t')}${deltaChip('压力',sel.result.pressure,'p')}${deltaChip('幸福感',sel.result.wellbeing,'w')}</div></div>`:`<div class="spine-opts">${sel.options.map((o,i)=>`<button class="spine-opt" data-action="spine-decision" data-msg-id="${sel.id}" data-opt="${i}">${esc(o.label)}</button>`).join('')}</div>`):''}
     </section>`;
   })():'<section class="panel ibx-read"><div class="empty">选择左侧的一条消息阅读。</div></section>';
 
   if(readerId!=null)return readPane;
-  return heading('消息','收件箱：直属上级、HR 与研发的来信，最新在上。未读会亮起蓝点，逐封点开阅读。')+
+  return heading('消息记录','查看办公楼层已经送达的消息、回应与会议纪要。尚未完成的沟通可返回办公楼层继续。')+'<button class="secondary" data-page="office">返回办公楼层 →</button>'+
     `<div class="ibx-layout">
       <section class="panel ibx-list">
-        <div class="ibx-list-head"><strong>收件箱</strong><span class="muted${urgentCount?' urgent':''}">${urgentCount?`${urgentCount} 项必须回复`:sp.unread?`${sp.unread} 未读`:'全部已读'}</span></div>
+        <div class="ibx-list-head"><strong>历史记录</strong><span class="muted${urgentCount?' urgent':''}">${urgentCount?`${urgentCount} 项必须回复`:arrivedUnread?`${arrivedUnread} 未读`:'全部已读'}</span></div>
         <div class="ibx-filters">${filters.map(([k,n])=>`<button class="${filter===k?'active':''}" data-action="msg-filter" data-msgfilter="${k}">${n}</button>`).join('')}</div>
         <div class="ibx-rows">${rows}</div>
       </section>
@@ -513,9 +694,9 @@ function messagesPage(readerId){
 function teamPage(){
   const members=people.filter(p=>p.state==='已入职'),pending=people.filter(p=>['已发Offer','议价中','待入职'].includes(p.state));
   const departed=people.filter(p=>p.state==='已离职');
-  const card=p=>`<article class="team-card"><div class="team-portrait-wrap" data-action="open-intern-fullscreen" data-id="${p.id}" style="cursor:pointer" title="点击打开单独全屏人员档案">${avatar(p,'team-portrait')}<span class="team-status-badge ${p.state==='已入职'?'joined':''}">${esc(p.state)}${(p.recoveringUntil||0)>=state.career.day?' · 休整':''}</span></div><div class="team-card-body"><div class="team-identity"><div><h3 style="cursor:pointer" data-action="open-intern-fullscreen" data-id="${p.id}" title="点击打开单独全屏人员档案">${esc(p.name)}</h3><p>${esc(p.role)} · ${p.age} 岁</p><small>${esc(p.school)} · ${esc(p.major)}</small></div></div>${careerStatus(p)}${memberGrowth(p)}${mindsetPanel(p)}</div></article>`;
-  const departedCard=p=>`<article class="team-card departed"><div class="team-card-body"><div class="team-identity"><h3>${esc(p.name)}</h3><p>${esc(p.role)}</p><small>第 ${p.leftDay||'?'} 个工作日离开</small></div><div class="career-status"><strong>已离职</strong><p>${esc(p.leaveReason||'')}</p></div></div></article>`;
-  return heading('我的团队','从面试判断，到真正成为同事。识人的功力，入职后才见真章。')+`<h3>已入职 · ${members.length} 人</h3><div class="team-grid${members.length?'':' grid-empty'}">${members.length?members.map(card).join(''):'<div class="panel empty">还没有成员入职。完成面试并发出 Offer，结束当天后等待回复。</div>'}</div><h3>待回复与待入职 · ${pending.length} 人</h3><div class="team-grid${pending.length?'':' grid-empty'}">${pending.length?pending.map(card).join(''):'<div class="panel empty">暂无待处理 Offer。</div>'}</div>${departed.length?`<h3>已离职 · ${departed.length} 人</h3><div class="team-grid">${departed.map(departedCard).join('')}</div>`:''}`;
+  const card=p=>`<article class="team-card" ${talentRarityAttrs(p)}><div class="team-portrait-wrap" data-action="open-intern-fullscreen" data-id="${p.id}" style="cursor:pointer" title="点击打开单独全屏人员档案">${avatar(p,'team-portrait')}<span class="team-status-badge ${p.state==='已入职'?'joined':''}">${esc(p.state)}${(p.recoveringUntil||0)>=state.career.day?' · 休整':''}</span></div><div class="team-card-body"><div class="team-identity"><div><h3 style="cursor:pointer" data-action="open-intern-fullscreen" data-id="${p.id}" title="点击打开单独全屏人员档案">${esc(p.name)}</h3>${talentRarityBadge(p)}<p>${esc(p.role)} · ${p.age} 岁</p><small>${esc(p.school)} · ${esc(p.major)}</small></div></div>${careerStatus(p)}${memberGrowth(p)}${mindsetPanel(p)}</div></article>`;
+  const departedCard=p=>`<article class="team-card departed" ${talentRarityAttrs(p)}><div class="team-card-body"><div class="team-identity"><h3>${esc(p.name)}</h3>${talentRarityBadge(p)}<p>${esc(p.role)}</p><small>第 ${p.leftDay||'?'} 个工作日离开</small></div><div class="career-status"><strong>已离职</strong><p>${esc(p.leaveReason||'')}</p></div></div></article>`;
+  return `<div class="row between heading"><div><h1>我的团队</h1></div></div><div class="team-grid${members.length?'':' grid-empty'}">${members.length?members.map(card).join(''):'<div class="panel empty">还没有成员入职。完成面试并发出 Offer，结束当天后等待回复。</div>'}</div><h3>待回复与待入职 · ${pending.length} 人</h3><div class="team-grid${pending.length?'':' grid-empty'}">${pending.length?pending.map(card).join(''):'<div class="panel empty">暂无待处理 Offer。</div>'}</div>${departed.length?`<h3>已离职 · ${departed.length} 人</h3><div class="team-grid">${departed.map(departedCard).join('')}</div>`:''}`;
 }
 
 function openMentorModal(menteeId){
@@ -537,7 +718,7 @@ function openMentorModal(menteeId){
     const isFull = mentees.length >= 2 && !mentees.includes(mentee.id);
     const isLower = tCa < menteeCa;
     const isCurrent = currentMentor && currentMentor.id === t.id;
-    const disabled = isCurrent || isFull || isLower || c.ap < 1;
+    const disabled = isCurrent || isFull || isLower;
 
     const abilities = t.archetype?.realAbilities || {};
     let topSkill = 'product', topScore = -1;
@@ -562,7 +743,7 @@ function openMentorModal(menteeId){
         ${isCurrent ? '<span class="tmr-badge current">当前导师</span>' :
           isLower ? '<span class="tmr-badge warn" title="导师综合能力需不低于学员">能力未达标</span>' :
           isFull ? '<span class="tmr-badge muted">带教名额已满</span>' :
-          `<button class="primary btn-sm" data-action="career-mentor-confirm" data-mentee-id="${mentee.id}" data-mentor-id="${t.id}" ${disabled ? 'disabled' : ''}>${c.ap < 1 ? '精力不足' : '安排带教 · 1点'}</button>`}
+          `<button class="primary btn-sm" data-action="career-mentor-confirm" data-mentee-id="${mentee.id}" data-mentor-id="${t.id}" ${disabled ? 'disabled' : ''}>${'安排导师'}</button>`}
       </div>
     </article>`;
   }).join('');
@@ -571,7 +752,7 @@ function openMentorModal(menteeId){
     <header class="team-modal-header">
       <div>
         <span class="tm-eyebrow">MENTORSHIP · 师徒传帮带</span>
-        <h2>为 ${esc(mentee.name)} 安排带教导师</h2>
+        <h2>为 ${esc(mentee.name)} 安排导师导师</h2>
         <p>当前 CA <b>${menteeCa}</b> · 结对期间学员获得 <b>+50% 实践经验加速</b>与每日导师言传身教，导师获得忠诚度与责任感提升。</p>
       </div>
       <button class="tm-close" data-action="close" aria-label="关闭">×</button>
@@ -627,9 +808,9 @@ function openReassignModal(personId){
     if(isCurrent){
       actionBtn = '<span class="tmr-badge current">当前负责</span>';
     } else if(hasOpenSeat){
-      actionBtn = `<button class="primary btn-sm" data-action="career-reassign-confirm" data-id="${p.id}" data-task-id="${t.id}" ${c.ap < 1 ? 'disabled' : ''}>${c.ap < 1 ? '精力不足' : '调入此任务 · 1点'}</button>`;
+      actionBtn = `<button class="primary btn-sm" data-action="career-reassign-confirm" data-id="${p.id}" data-task-id="${t.id}" ${''}>${'调入此任务'}</button>`;
     } else if(hasLockedSeat){
-      actionBtn = `<button class="secondary btn-sm" data-action="career-reassign-unlock" data-id="${p.id}" data-task-id="${t.id}" ${c.ap < 2 ? 'disabled' : ''}>${c.ap < 2 ? '需2点精力' : '解锁并调入 · 2点'}</button>`;
+      actionBtn = `<button class="secondary btn-sm" data-action="career-reassign-unlock" data-id="${p.id}" data-task-id="${t.id}" ${''}>${'解锁并调入'}</button>`;
     } else {
       actionBtn = '<span class="tmr-badge muted">席位已满</span>';
     }
@@ -704,13 +885,17 @@ function analyticsPage(){
   const previousNew=snaps.reduce((n,s)=>n+(s.prev?.newUsers||0),0);
   const prevTotal=snaps.reduce((n,s)=>n+(s.prev?.totalUsers??s.total),0);
   const totalDiff=total-prevTotal;
-  const kpiCard=(label,value,sub,cls,icon)=>`<div class="analytics-kpi-card panel"><div class="analytics-kpi-top"><span class="kpi-label">${label}</span><i>${icon}</i></div><div class="kpi-value">${value}</div><div class="kpi-delta ${cls}">${sub}</div></div>`;
+  const metricIcon=(kind)=>{
+    const paths={user:'<circle cx="16" cy="10" r="5"/><path d="M6 28v-4a10 10 0 0 1 20 0v4Z"/>',bars:'<path d="M5 19h4v10H5zM14 12h4v17h-4zM23 4h4v25h-4z"/>',growth:'<circle cx="12" cy="10" r="5"/><path d="M3 28v-4a9 9 0 0 1 18 0v4ZM25 13v12m-6-6h12"/>',pie:'<path d="M17 2v13h13A13 13 0 0 0 17 2ZM12 6a12 12 0 1 0 14 14H12Z"/>'};
+    return `<svg viewBox="0 0 32 32" aria-hidden="true">${paths[kind]}</svg>`;
+  };
+  const kpiCard=(label,value,sub,cls,icon)=>`<div class="analytics-kpi-card panel metric-${icon}"><i class="metric-icon">${metricIcon(icon)}</i><div class="analytics-kpi-top"><span class="kpi-label">${label}</span></div><div class="kpi-value">${value}</div><div class="kpi-delta ${cls}">${sub}</div>${icon==='pie'?`<div class="retention-ring" style="--retention:${Math.max(0,Math.min(100,ret))}%" aria-hidden="true"></div>`:''}</div>`;
   const retColor=ret>=40?'up':ret>=25?'':'down';
   const kpis=`<div class="analytics-kpi">${
-    kpiCard('累计注册用户',total.toLocaleString(),totalDiff>0?`较昨日 +${totalDiff.toLocaleString()}`:totalDiff<0?`较昨日 -${Math.abs(totalDiff).toLocaleString()}`:'与昨日持平',totalDiff>0?'up':totalDiff<0?'down':'','◎')+
-    kpiCard('日活用户 DAU',dau.toLocaleString(),dauDiff>0?`较昨日 ↑${dauPct}%`:dauDiff<0?`较昨日 ↓${dauPct}%`:'较昨日持平',dauDiff>0?'up':dauDiff<0?'down':'','◉')+
-    kpiCard('今日新增',`+${newU}`,newU>previousNew?'增长加速':newU<previousNew?'较昨日放缓':'趋势稳定',newU>previousNew?'up':newU<previousNew?'down':'','↗')+
-    kpiCard('7 日留存',ret+'%',`满意度 ${sat} / 100`,retColor,'↻')
+    kpiCard('累计注册用户',total.toLocaleString(),totalDiff>0?`较昨日 +${totalDiff.toLocaleString()}`:totalDiff<0?`较昨日 -${Math.abs(totalDiff).toLocaleString()}`:'与昨日持平',totalDiff>0?'up':totalDiff<0?'down':'','user')+
+    kpiCard('日活用户 DAU',dau.toLocaleString(),dauDiff>0?`较昨日 ↑${dauPct}%`:dauDiff<0?`较昨日 ↓${dauPct}%`:'较昨日持平',dauDiff>0?'up':dauDiff<0?'down':'','bars')+
+    kpiCard('今日新增',`+${newU}`,newU>previousNew?'增长加速':newU<previousNew?'较昨日放缓':'趋势稳定',newU>previousNew?'up':newU<previousNew?'down':'','growth')+
+    kpiCard('7 日留存',ret+'%',`满意度 ${sat} / 100`,retColor,'pie')
   }</div>`;
   const days=[...new Set(scopeProducts.flatMap(p=>[p.latestLaunch.day,...(p.dailyStats||[]).map(x=>x.day)]))].sort((a,b)=>a-b).slice(-14);
   const chartDays=days.map(day=>{
@@ -726,25 +911,18 @@ function analyticsPage(){
   });
   let chartSvg='';
   if(chartDays.length>=2){
-    const W=680,H=210,PX=42,PY=24;
-    const maxTotal=Math.max(...chartDays.map(d=>d.totalUsers))||1;
-    const maxDau=Math.max(...chartDays.map(d=>d.dau))||1;
-    const xStep=(W-PX*2)/(chartDays.length-1);
-    const totalPts=chartDays.map((d,i)=>`${PX+i*xStep},${H-PY-(d.totalUsers/maxTotal)*(H-PY*2)}`).join(' ');
-    const dauPts=chartDays.map((d,i)=>`${PX+i*xStep},${H-PY-(d.dau/maxDau)*(H-PY*2)}`).join(' ');
-    const xLabels=chartDays.map((d,i)=>`<text x="${PX+i*xStep}" y="${H-2}" text-anchor="middle" fill="#94a3b8" font-size="9">D${d.day}</text>`).join('');
-    const totalDots=chartDays.map((d,i)=>`<circle cx="${PX+i*xStep}" cy="${H-PY-(d.totalUsers/maxTotal)*(H-PY*2)}" r="3" fill="#3b82f6" opacity="${i===chartDays.length-1?1:.18}"><title>第 ${d.day} 天·累计用户 ${d.totalUsers}</title></circle>`).join('');
-    const dauDots=chartDays.map((d,i)=>`<circle cx="${PX+i*xStep}" cy="${H-PY-(d.dau/maxDau)*(H-PY*2)}" r="2.7" fill="#22c55e" opacity="${i===chartDays.length-1?1:.22}"><title>第 ${d.day} 天·DAU ${d.dau}</title></circle>`).join('');
-    const lastTotalPt=chartDays[chartDays.length-1];
-    const lastDauPt=chartDays[chartDays.length-1];
-    chartSvg=`<section class="analytics-chart-wrap panel"><header><div><span>GROWTH TREND</span><h3>${isAll?'全产品增长趋势':esc(selected.name)+' · 增长趋势'}</h3></div><div class="chart-legend"><span class="legend-total">━ 累计用户</span><span class="legend-dau">┅ DAU</span></div></header><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="最近 ${chartDays.length} 个工作日的累计用户和日活趋势">
-      <polyline points="${totalPts}" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linejoin="round"><title>累计用户趋势</title></polyline>
-      <polyline points="${dauPts}" fill="none" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="5,3" stroke-linejoin="round"><title>DAU 趋势</title></polyline>
-      ${totalDots}${dauDots}
-      <text x="${W-PX+8}" y="${PY+4}" fill="#3b82f6" font-size="10" font-weight="600">${lastTotalPt.totalUsers}</text>
-      <text x="${W-PX+8}" y="${H-PY-4}" fill="#22c55e" font-size="10" font-weight="600">${lastDauPt.dau}</text>
-      ${xLabels}
-    </svg></section>`;
+    const W=800,H=220,L=48,R=78,T=22,B=34;
+    // Both series share one count axis; never independently normalize DAU.
+    const peak=Math.max(1,...chartDays.flatMap(d=>[d.totalUsers,d.dau]));
+    const magnitude=10**Math.floor(Math.log10(peak));
+    const step=Math.ceil(peak/4/magnitude*10)/10*magnitude;
+    const ceiling=step*4,plotW=W-L-R,base=H-B;
+    const x=i=>L+i*plotW/(chartDays.length-1),y=v=>base-v/ceiling*(base-T);
+    const points=key=>chartDays.map((d,i)=>`${x(i)},${y(d[key])}`).join(' ');
+    const grid=Array.from({length:5},(_,i)=>{const v=step*i;return `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#245375" stroke-dasharray="3 3"/><text x="${L-12}" y="${y(v)+4}" text-anchor="end" fill="#b0cbe7" font-size="11">${Math.round(v).toLocaleString()}</text>`}).join('');
+    const labels=chartDays.map((d,i)=>i%Math.ceil(chartDays.length/7)===0||i===chartDays.length-1?`<line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${base}" stroke="#204664" stroke-dasharray="3 3"/><text x="${x(i)}" y="${H-9}" text-anchor="middle" fill="#b0cbe7" font-size="11">第${d.day}天</text>`:'').join('');
+    const lines=[['totalUsers','#4987ff'],['dau','#64ed79']].map(([key,color])=>`<polyline points="${points(key)}" fill="none" stroke="${color}" stroke-width="2.5" ${key==='dau'?'stroke-dasharray="7 4"':''}/>${chartDays.map((d,i)=>`<circle cx="${x(i)}" cy="${y(d[key])}" r="${i===chartDays.length-1?4.5:3}" fill="${i===chartDays.length-1?'#e8f7ff':color}" stroke="${color}" stroke-width="2">${key==='dau'?`<title>第 ${d.day} 天·DAU ${d[key]}</title>`:`<title>第 ${d.day} 天·累计用户 ${d[key]}</title>`}</circle>`).join('')}<text x="${W-R+12}" y="${y(chartDays.at(-1)[key])+4}" fill="${color}" font-size="14" font-weight="700">${chartDays.at(-1)[key].toLocaleString()}</text>`).join('');
+    chartSvg=`<section class="analytics-chart-wrap panel"><header><div><span>GROWTH TREND</span><h3>${isAll?'全产品增长趋势':esc(selected.name)+' · 增长趋势'}</h3></div><div class="chart-legend"><span class="legend-total">● 累计用户</span><span class="legend-dau">━ ● DAU</span></div></header><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="最近 ${chartDays.length} 个工作日的累计用户和日活趋势，共用用户数刻度"><defs><linearGradient id="analytics-area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1879dd" stop-opacity=".35"/><stop offset="1" stop-color="#1879dd" stop-opacity=".02"/></linearGradient></defs><text x="8" y="12" fill="#b0cbe7" font-size="10">用户数</text>${grid}${labels}<polygon points="${L},${base} ${points('totalUsers')} ${W-R},${base}" fill="url(#analytics-area)"/><path d="M${L} ${T}V${base}H${W-R}" fill="none" stroke="#6390ac"/>${lines}</svg></section>`;
   }else{
     chartSvg='<section class="analytics-chart-wrap panel"><header><div><span>GROWTH TREND</span><h3>增长趋势</h3></div></header><div class="empty">数据不足两天，趋势图将在明天生成。</div></section>';
   }
@@ -767,9 +945,10 @@ function analyticsPage(){
   const toolbarMeta=isAll?`全部产品数据总览 · ${launched.length} 个已上线`:`${esc(selected.name)} · ${esc(selected.latestLaunch.version)} · 第 ${Math.max(0,c.day-selected.latestLaunch.day)} 个运营日`;
   return `<div class="analytics-page">
       <section class="analytics-toolbar panel"><div class="at-title"><h2>数据</h2><span>${toolbarMeta}</span></div>${scopeTabs}</section>
+      ${window.RevenueUI?.panel(c,scopeProducts)||''}
       ${kpis}
       <div class="analytics-primary-grid">${chartSvg}<section class="analytics-brief panel"><span>DAILY BRIEF</span><h3>今日经营简报</h3><p>${esc(brief)}</p></section></div>
-      <div class="analytics-secondary-grid"><section class="analytics-milestones panel"><h3>🏆 增长里程碑</h3><div class="analytics-milestone-grid">${mlList}</div></section><section class="analytics-voices panel"><h3>💬 用户的声音</h3><div class="analytics-voice-list">${voiceList}</div></section></div>
+      <details class="analytics-more"><summary>增长里程碑与用户声音 <span>展开查看</span></summary><div class="analytics-secondary-grid"><section class="analytics-milestones panel"><h3>🏆 增长里程碑</h3><div class="analytics-milestone-grid">${mlList}</div></section><section class="analytics-voices panel"><h3>💬 用户的声音</h3><div class="analytics-voice-list">${voiceList}</div></section></div></details>
     </div>`;
 }
 /* ==================== 向光奖（弹窗版） ==================== */
@@ -807,7 +986,7 @@ function weeklyCover(m){
 function weeklyReportCard(m){
   const r=m.report||{},p=r.product,d=r.delivery||{},t=r.team||{},b=r.boss||{};
   const num=n=>Number(n||0).toLocaleString('zh-CN');
-  const snd=(Spine.SENDERS||{})[m.from]||{name:'周砚',title:'产品总监'};
+  const snd=m.callPerson||(Spine.SENDERS||{})[m.from]||{name:'周砚',title:'产品总监'};
   const wowChip=pp=>{
     if(!pp.prevNew)return '<em class="wk-chip flat">上周无对比</em>';
     const dir=pp.newUsers>pp.prevNew?1:pp.newUsers<pp.prevNew?-1:0;
@@ -856,7 +1035,7 @@ function monthlyCover(m){
 function monthlyReportCard(m){
   const r=m.monthlyReport||{},p=r.product,d=r.delivery||{},b=r.trust||{},aw=r.awards||{};
   const num=n=>Number(n||0).toLocaleString('zh-CN');
-  const snd=(Spine.SENDERS||{})[m.from]||{name:'人事部',title:'组织与人才'};
+  const snd=m.callPerson||(Spine.SENDERS||{})[m.from]||{name:'人事部',title:'组织与人才'};
   const momChip=pp=>{
     if(!pp.prevNew)return '<em class="wk-chip flat">上月无对比</em>';
     const dir=pp.newUsers>pp.prevNew?1:pp.newUsers<pp.prevNew?-1:0;
@@ -1038,8 +1217,11 @@ function openContestCeremony(month,restart=false){
   modal('','','',{cls:'contest-ceremony-dialog',customContent:contestCeremonyMarkup(rec,state.contestCeremony)});
 }
 function handleCareerAction(a,d,p){
-  const names=['analytics-scope','prestige-open','career-show-channels','career-hide-channels','career-recruit','career-reveal-next','career-gallery-scroll','view-saves','load-save','new-save','reset-pool','quick-toggle-state','career-load','career-new','career-overwrite','career-next-urgent','career-next-message','career-end','career-next','career-advance-skip','career-advance-continue','offer','confirm-offer','career-counter','career-cancel','career-profile','plan','schedule','save-note','mindset-raise','confirm-raise','mindset-talk','career-mentor-open','career-mentor-confirm','career-mentor-remove','career-reassign-open','career-reassign-confirm','career-reassign-unlock','career-reassign-unassign','spine-decision','msg-open','msg-filter','message-open-project','weekly-open','contest-open','contest-confirm','contest-back','contest-ceremony','contest-ceremony-next','contest-ceremony-reveal','contest-ceremony-finish'];
+  const names=['analytics-scope','prestige-open','career-show-channels','career-hide-channels','career-recruit','career-reveal-next','career-gallery-scroll','view-saves','load-save','new-save','reset-pool','quick-toggle-state','career-load','career-new','career-overwrite','career-next-urgent','career-next-message','career-end','career-next','career-advance-history','career-advance-skip','career-advance-continue','offer','confirm-offer','career-counter','career-cancel','career-profile','plan','schedule','save-note','mindset-raise','confirm-raise','mindset-talk','career-mentor-open','career-mentor-confirm','career-mentor-remove','career-reassign-open','career-reassign-confirm','career-reassign-unlock','career-reassign-unassign','spine-decision','msg-open','msg-filter','message-open-project','weekly-open','contest-open','contest-confirm','contest-back','contest-ceremony','contest-ceremony-next','contest-ceremony-reveal','contest-ceremony-finish'];
   if(!names.includes(a))return false;
+  if(['career-load','career-new','career-overwrite'].includes(a)&&window.GamePurchase?.needsPurchase()){
+    window.GamePurchase.run(()=>handleCareerAction(a,d,p));return true;
+  }
   try{
     if(a==='view-saves'){showCareerSaves();return true;}
     if(a==='career-new'){
@@ -1085,7 +1267,11 @@ function handleCareerAction(a,d,p){
       const line=Career.recruit(c,people,d.channelId);state.channel=d.channelId;state.filter='全部';state.query='';
       state.showRecruitChannels=false;
       const delivered=Career.activeCandidates(c,people);
-      if(delivered.length){state.person=delivered[0].id;startRecruitmentReveal(d.channelId,delivered.map(p=>p.id));}
+      if(delivered.length&&window.OnboardingMeeting?.active()&&window.OnboardingMeeting.current()?.recruit==='channel'){
+        c.onboarding.recruitment.round=c.recruitRound;c.onboarding.recruitment.status='recruiting';
+        state.person=delivered[0].id;render();startRecruitmentReveal(d.channelId,delivered.map(p=>p.id));window.OnboardingMeeting.mount();
+      }
+      else if(delivered.length){state.person=delivered[0].id;startRecruitmentReveal(d.channelId,delivered.map(p=>p.id));}
       else render();
       toast(line);return true;
     }
@@ -1110,7 +1296,7 @@ function handleCareerAction(a,d,p){
       const urgent=Spine.pendingDecisions(c).sort((x,y)=>x.id-y.id)[0];
       const target=a==='career-next-urgent'?urgent:(urgent||(c.spine.messages||[]).filter(m=>!m.read).sort((x,y)=>x.id-y.id)[0]);
       if(!target){render();return true;}
-      if(state.page==='office'&&window.OfficeMessages){OfficeMessages.open(target.id);return true;}
+      if(window.OfficeMessages){OfficeMessages.open(target.id);return true;}
       state.page='messages';state.lastGamePage='messages';state.msgFilter='all';state.msgId=target.id;
       Spine.markRead(c,target.id);persistCareer();render();
       requestAnimationFrame(()=>{
@@ -1126,7 +1312,11 @@ function handleCareerAction(a,d,p){
     if(a==='career-end'){
       const urgent=Spine.pendingDecisions(c);
       if(urgent.length){handleCareerAction('career-next-urgent',{},null);toast(`还有 ${urgent.length} 项紧急事项必须回复。`);return true;}
-      modal('结束当天',`<p>剩余 ${c.ap} 点行动力不结转。进行中的面试会结束；推进成员的项目任务、结算今天的薪资，并处理下一工作日的回复与推荐。交付后记得到项目页验收。</p>`,button('确认进入下一天','career-next','primary'));return true;
+      modal('结束当天',`<p>确认提前结束今天？未使用的工作时间将跳过，不补算项目产出。未完成活动保存进度，次日继续；结算今天薪资并处理招聘回复。</p>`,button('确认进入下一天','career-next','primary'));return true;
+    }
+    if(a==='career-advance-history'){
+      if(state.dayAdvance&&(c.dailyOutcomes||[]).some(r=>r.fromDay===+d.reportDay)){state.dayAdvance.historyDay=+d.reportDay;renderDayAdvance();document.querySelector(`[data-action="career-advance-history"][data-report-day="${+d.reportDay}"]`)?.focus({preventScroll:true});}
+      return true;
     }
     if(a==='career-advance-skip'){
       if(!state.dayAdvance)return true;
@@ -1135,27 +1325,37 @@ function handleCareerAction(a,d,p){
     }
     if(a==='career-advance-continue'){
       if(!state.dayAdvance)return true;
-      clearTimeout(dayAdvanceTimer);state.dayAdvance=null;
+      const natural=state.dayAdvance.natural;clearTimeout(dayAdvanceTimer);state.dayAdvance=null;
+      if(natural)Career.clock(c).paused=false;
       document.getElementById('modal').close();
+      state.page='office';state.lastGamePage='office';
       const incoming=state.pendingRecruitReveal;state.pendingRecruitReveal=null;
-      if(incoming){startRecruitmentReveal(incoming.channel,incoming.ids);return true;}
+      if(incoming){startRecruitmentReveal(incoming.channel,incoming.ids,'office');return true;}
       render();return true;
     }
     if(a==='career-next'){
       const urgent=Spine.pendingDecisions(c);
       if(urgent.length){document.getElementById('modal')?.close();handleCareerAction('career-next-urgent',{},null);toast(`还有 ${urgent.length} 项紧急事项必须回复。`);return true;}
-      const fromDay=c.day;
+      const fromDay=c.day,midnight=!!d.midnight,speed=Career.clock(c).speed;
       const waitingIds=new Set(c.campaigns.flatMap(batch=>batch.ids));
+      const before=window.OutcomeUI?.snapshot(c,people);
+      const opening=c.dailyBaseline;
       const lines=Career.next(c,people);
+      const digest=window.OutcomeUI?.daily(c,people,before,lines,opening);
+      c.dailyBaseline=window.OutcomeUI?.dailyBaseline(c);
+      if(midnight)c.officeClock={minute:1440,speed,paused:true,settled:true};
       for(const person of people)if(state.started[person.id]){state.started[person.id]=false;state.finished[person.id]=true;if(person.state==='待面试'||person.state==='人才池')person.state='已面试';}
       const ended=c.spine&&c.spine.justEnded;
       const endedDetail=ended?c.spine.endedDetail:'';
+      window.OutcomeUI?.rememberDaily(c,{fromDay,toDay:c.day,digest,lines,ended,endedDetail});
       if(ended)c.spine.justEnded=null;
       const delivered=Career.activeCandidates(c,people).filter(person=>waitingIds.has(person.id)&&person.revealed);
       if(delivered.length)state.pendingRecruitReveal={channel:delivered[0].channel,ids:delivered.map(person=>person.id)};
       persistCareer();
       document.getElementById('modal').close();
-      startDayAdvance(fromDay,lines,ended,endedDetail);return true;
+      startDayAdvance(fromDay,lines,ended,endedDetail,digest);
+      if(midnight){state.dayAdvance.natural=true;state.dayAdvance.midnight=true;renderDayAdvance();}
+      return true;
     }
     if(a==='career-profile'){state.person=+d.id;state.page='interns';state.tab='面试记录';state.channel='all';state.filter='全部';state.query='';render();return true;}
     if(a==='career-counter'){Career.acceptCounter(c,people,people[+d.id]);render();toast('已同意议价，明天入职。');return true;}
@@ -1193,8 +1393,7 @@ function handleCareerAction(a,d,p){
       Spine.markRead(c,+d.id);
       persistCareer();render();
       const opened=(c.spine.messages||[]).find(m=>m.id===+d.id);
-      if(opened&&opened.report)openWeeklyModal(opened.id);   // 周报点开即弹出卡片
-      if(opened&&opened.monthlyReport)openMonthlyModal(opened.id);   // P5：月度战报同规格弹窗
+      // History selection only changes the record being read; event handling uses explicit entries.
       return true;
     }
     if(a==='weekly-open'){
@@ -1240,7 +1439,7 @@ function handleCareerAction(a,d,p){
     if(a==='mindset-raise'){
       const member=people[+d.id];if(!member||member.state!=='已入职')throw Error('只能给已入职成员加薪。');
       const cur=member.offer?.salary||0;
-      modal(`给 ${member.name} 加薪`,`<p>当前日薪 ¥${cur}。加薪可显著提升士气与忠诚、降低离职风险；一次性补发按（新日薪 − 当前日薪）× 2 计入现金，新日薪计入团队预算与每日结算。</p><label>新日薪（元 / 天）<input id="raise-salary" type="number" min="${cur+10}" max="600" step="1" value="${Math.min(600,cur+30)}"></label><p class="muted">余额 ¥${c.cash.toLocaleString()} · 消耗 1 点行动力。</p>`,button('确认加薪','confirm-raise','primary')+`<input type="hidden" id="raise-id" value="${member.id}">`);return true;
+      modal(`给 ${member.name} 加薪`,`<p>当前日薪 ¥${cur}。加薪可显著提升士气与忠诚、降低离职风险；一次性补发按（新日薪 − 当前日薪）× 2 计入现金，新日薪计入团队预算与每日结算。</p><label>新日薪（元 / 天）<input id="raise-salary" type="number" min="${cur+10}" max="600" step="1" value="${Math.min(600,cur+30)}"></label><p class="muted">余额 ¥${c.cash.toLocaleString()} · 不额外扣时间。</p>`,button('确认加薪','confirm-raise','primary')+`<input type="hidden" id="raise-id" value="${member.id}">`);return true;
     }
     if(a==='confirm-raise'){
       const id=Number(document.getElementById('raise-id')?.value);
@@ -1249,15 +1448,39 @@ function handleCareerAction(a,d,p){
     }
     if(a==='offer'){
       if(!state.finished[p.id]||!p.revealed||!['已面试','人才池'].includes(p.state))throw Error('请先完成面试；已有 Offer 请到团队页面处理。');
-      modal(`向 ${p.name} 发出 Offer`,`<p>期望日薪：${esc(p.salary)}。明天回复，接受后再隔一个工作日入职。</p><label>提供日薪（元 / 天）<input id="offer-salary" type="number" min="100" max="600" step="1" value="${Career.expected(p)}"></label><p>消耗 1 点行动力，招聘名额不限。团队日薪基准预算 ¥${c.dailyCap}（允许超出，超出后顶栏红字预警）。</p>`,button('确认发出','confirm-offer','primary'));return true;
+      const guided=Career.onboardingOffer(c,people,p);
+      modal(`向 ${p.name} 发出 Offer`,`<p>期望日薪：${esc(p.salary)}。${guided?'首次招聘由林悦协助，请按期望日薪或更高薪资发出 Offer，确认后当天入职；以后的 Offer 明天回复，接受后再隔一个工作日入职。':'明天回复，接受后再隔一个工作日入职。'}</p><label>提供日薪（元 / 天）<input id="offer-salary" type="number" min="${guided?Career.expected(p):100}" max="600" step="1" value="${Career.expected(p)}"></label><p>不额外扣时间，招聘名额不限。团队日薪基准预算 ¥${c.dailyCap}（允许超出，超出后顶栏红字预警）。入职当天先计入团队日薪，结束当天再结算工资。</p>`,button('确认发出','confirm-offer','primary'));return true;
     }
     if(a==='confirm-offer'){
       if(!state.finished[p.id])throw Error('请先完成面试。');
-      Career.send(c,people,p,Number(document.getElementById('offer-salary')?.value));state.started[p.id]=false;document.getElementById('modal').close();render();toast('Offer 已发出，明天查看回复。');return true;
+      Career.send(c,people,p,Number(document.getElementById('offer-salary')?.value));state.started[p.id]=false;document.getElementById('modal').close();render();toast(p.state==='已入职'?`${p.name} 已确认入职，并安排在你的附近。`:'Offer 已发出，明天查看回复。');return true;
     }
-    if(a==='save-note'){persistCareer();toast(saveProblem?'保存失败，请检查浏览器存储。':'评价已保存至本地存档。');return true;}
-    if(a==='schedule'){modal('面试安排',`<p>第 ${c.day} 个工作日 · 剩余行动力 ${c.ap}/${c.maxAp||6}</p><p>开始一次面试消耗 2 点，可在本轮自由追问；结束当天会结束当前面试。</p>`);return true;}
-    if(a==='plan'){modal('本轮招聘计划',`<p>AI 知识助手 · 招募准备</p><p>招聘名额不限，初始资金 ¥10,000，团队每日预算基准 ¥600（允许超支，超支后顶栏红字预警提醒）。</p><p>招募前先选渠道：官网 1 点立即收 4 份简历、薪资上浮约 20%；小红书 3 点等 2 天收 6 份、薪资下调约 15%；同事推荐 2 点等 1 天收 2 份、薪资正常并附背景反馈。各渠道有独立冷却，不再每日自动推荐。先完成面试，再发出 Offer。</p><p>入职后的工作日结算薪资；可到「项目」启动 10 工作日的内测项目，分工、指导和验收后获得收入与能力成长。</p>`);return true;}
+    if(a==='save-note'){
+      const targetPerson = people.find(x=>x.id===state.person) || people[state.person] || p;
+      if(!targetPerson)throw Error('请先选择候选人。');
+      state.notes=state.notes||{};state.ratings=state.ratings||{};
+      // 主动读取最新输入，避免中文输入法未触发完整 input、粘贴或自动填充导致内容未同步
+      const noteEl=document.getElementById('note');
+      if(noteEl)state.notes[targetPerson.id]=noteEl.value;
+      targetPerson.notes=state.notes[targetPerson.id];
+      targetPerson.ratings={...(state.ratings[targetPerson.id]||{})};
+      persistCareer();
+      // 按钮即时反馈：临时切换为成功态，2 秒后恢复默认文案
+      const btn=document.querySelector('[data-action="save-note"]');
+      if(btn){
+        btn.innerHTML='✓ 评价已保存';
+        btn.classList.add('saved');
+        clearTimeout(handleCareerAction._saveNoteTimer);
+        handleCareerAction._saveNoteTimer=setTimeout(()=>{
+          const b=document.querySelector('[data-action="save-note"]');
+          if(b){b.innerHTML='保存评价';b.classList.remove('saved');}
+        },2000);
+      }
+      toast(saveProblem?'保存失败，请检查浏览器存储。':'评价已保存至本地存档。');
+      return true;
+    }
+    if(a==='schedule'){modal('面试安排',`<p>第 ${c.day} 个工作日 · 时间制</p><p>每次面试需 30 分钟专注时间，并行工作会分摊速度；完成后自由追问，阅读和决策不额外扣时。</p>`);return true;}
+    if(a==='plan'){modal('本轮招聘计划',`<p>AI 知识助手 · 招募准备</p><p>招聘名额不限，当前资金 ¥${c.cash.toLocaleString()}，团队每日预算基准 ¥${c.dailyCap}（允许超支，超支后顶栏红字预警提醒）。</p><p>新生涯从公司官网招聘开始：1 点立即收 4 份简历，薪资上浮约 20%。完成新人谈话与首次验收后开放同事推荐；累计两次有效面试与三次正式验收后开放小红书招聘。有效面试需要结束谈话、提出至少三个不同问题，并填写四项评价；进度可在「任务」查看。</p><p>解锁后，同事推荐 2 点等 1 天收 2 份简历，薪资正常并附背景反馈；小红书 3 点等 2 天收 6 份，薪资下调约 15%。各渠道有独立冷却。先完成面试，再发出 Offer。</p><p>入职后的工作日结算薪资；在「项目」分工、指导和正式验收，积累交付与成员成长。旧存档保留原有渠道权限。</p>`);return true;}
   }catch(error){toast(error.message);}
   return true;
 }
@@ -1265,3 +1488,49 @@ document.addEventListener('click',()=>queueMicrotask(persistCareer));
 let saveTimer;
 document.addEventListener('input',()=>{clearTimeout(saveTimer);saveTimer=setTimeout(persistCareer,300);});
 window.addEventListener('pagehide',persistCareer);
+
+// Message history is a modal workspace over the current office floor.
+window.mountMessageWindow=function(){
+  if(!state.messageWindowOpen||!state.career)return;
+  const dialog=document.createElement('dialog');dialog.className='message-window';
+  dialog.setAttribute('aria-label','消息记录');
+  dialog.innerHTML='<svg class="message-frame" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true"><path d="M2 28L26 2H222L234 8H716L736 28H920L944 8H976L998 30V474L976 498H24L2 476Z"/><path class="message-trace" d="M8 48V28L30 8H80M920 8H974L992 28V60M992 440V472L972 492H930M70 492H28L8 472V446M280 8L294 18H378L392 8M720 78H842L878 40H942"/></svg><button type="button" class="message-window-close" aria-label="关闭消息记录">×</button>'+messagesPage();
+  document.body.append(dialog);
+  dialog.querySelector('[data-page="office"]')?.remove();
+  const close=()=>{state.messageWindowOpen=false;dialog.close();dialog.remove();document.querySelector('.sidebar [data-page="messages"]')?.classList.remove('active');document.querySelector('.sidebar [data-page="office"]')?.classList.add('active');document.querySelector('[data-page="messages"]')?.focus();window.resumeAfterReading?.();window.syncWindowInert?.();};
+  dialog.querySelector('.message-window-close').onclick=close;
+  dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
+  dialog.addEventListener('click',e=>{if(e.target.closest('[data-page="office"]')){e.preventDefault();e.stopPropagation();close();}});
+  dialog.show();window.syncWindowInert?.();
+};
+
+window.mountWorkspaceWindow=function(){
+  const names={calendar:'日程安排',projects:'项目管理',hackathon:'赛事中心',tactics:'战术安排',interns:'实习生招聘',catalog:'实习生图鉴',orgchart:'公司',tasks:'任务',analytics:'数据分析'};
+  if(!state.career||!names[state.page])return false;
+  const main=document.querySelector('#app .main');if(!main)return false;
+  const dialog=document.createElement('dialog');dialog.className='message-window workspace-window';dialog.dataset.workspace=state.page;dialog.setAttribute('aria-label',names[state.page]);
+  dialog.innerHTML='<svg class="message-frame" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true"><path d="M2 28L26 2H222L234 8H716L736 28H920L944 8H976L998 30V474L976 498H24L2 476Z"/><path class="message-trace" d="M8 48V28L30 8H80M920 8H974L992 28V60M992 440V472L972 492H930M70 492H28L8 472V446"/></svg><header class="workspace-window-head"><h1>'+names[state.page]+'</h1><button type="button" class="message-window-close" aria-label="关闭'+names[state.page]+'">×</button></header><div class="workspace-window-body"></div>';
+  const body=dialog.querySelector('.workspace-window-body');while(main.firstChild)body.append(main.firstChild);
+  main.innerHTML=window.OfficeUI.page();document.body.append(dialog);
+  const close=()=>{if(state.page==='orgchart'&&dialog.querySelector('.org-chart-panel.is-fullscreen'))window.OrgChartUI?.action('fullscreen',{value:false});state.page='office';state.lastGamePage='office';dialog.close();render();};
+  dialog.querySelector('.message-window-close').onclick=close;dialog.addEventListener('cancel',e=>{e.preventDefault();if(state.page==='orgchart'&&dialog.querySelector('.org-chart-panel.is-fullscreen')){window.OrgChartUI?.action('fullscreen',{value:false});return;}close();});
+  dialog.show();return true;
+};
+// A shade click is retargeted to body. Require the press to start there as well,
+// so dragging from a window into the shade cannot dismiss it accidentally.
+let workspaceShadePressed=false;
+document.addEventListener('pointerdown',e=>{workspaceShadePressed=e.button===0&&e.target===document.body;},true);
+document.addEventListener('pointercancel',()=>{workspaceShadePressed=false;},true);
+document.addEventListener('click',e=>{
+  const pressed=workspaceShadePressed;workspaceShadePressed=false;
+  if(!pressed||e.target!==document.body||document.getElementById('onboarding-meeting'))return;
+  const win=[...document.querySelectorAll('body>dialog.message-window[open]')].at(-1);
+  if(!win)return;
+  e.preventDefault();e.stopPropagation();
+  win.querySelector('.message-window-close')?.click();
+},true);
+window.addEventListener('keydown',e=>{
+  if(e.key!=='Escape'||e.defaultPrevented||window.OnboardingMeeting?.active()||document.querySelector('#modal[open],dialog.meeting-dialog[open],dialog.welcome-dialog[open]'))return;
+  const win=document.querySelector('dialog.workspace-window[open],dialog.message-window[open]');
+  if(win){e.preventDefault();win.dispatchEvent(new Event('cancel',{cancelable:true}));}
+});

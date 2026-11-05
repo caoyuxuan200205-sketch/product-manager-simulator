@@ -3,11 +3,11 @@
  */
 (function(root){
   'use strict';
-  const SLOPE=.55,GRID=10;
+  const SLOPE=.55,GRID=8,DESK_TOP_RISE=39,POD_VISUAL_RISE=15;
   const iso=([x,y])=>[(x+y/SLOPE)/2,(x-y/SLOPE)/2];
   const screen=([u,v])=>[u+v,(u-v)*SLOPE];
   const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
-  const ENTRY=[807,216],PANTRY=[1010,368.5];
+  const ENTRY=[807,216],PANTRY=[1110,423.5];
   // 1F: revolving entrance → reception aisle → access-gate lane → lifts.
   // This corridor belongs to the lobby art, not the office-floor furniture map.
   const LOBBY_ENTRANCE=[280,666];
@@ -41,6 +41,24 @@
     [[847,850],[882,831],[915,851],[891,878]], // reception coffee table
     [[855,891],[885,875],[914,894],[886,930]], // reception chair
     [[249,657],[282,639],[365,685],[331,723]] // printer cabinet
+  ];
+  // Visible furniture extends above its floor contact polygon in the backdrop.
+  // These rises keep feet off tabletops and counters without blocking the aisle.
+  const FIXTURE_TOP_RISES=[25,20,35,35,25,20,20,30,20,0,20,30];
+  // Raised furniture and pillars occupy visible space above their floor
+  // contacts. Keep each footprint tight so the surrounding aisles connect.
+  const SCENE_BLOCKERS=[
+    [[608,294],[632,278],[657,297],[654,347],[628,362],[607,344]], // meeting-room glass post
+    [[630,242],[654,221],[708,244],[712,300],[675,326],[631,304]], // meeting-room planter
+    [[78,445],[270,354],[307,373],[307,494],[114,585],[78,562]], // phone booths along the left wall
+    [[617,789],[744,739],[762,856],[705,910],[619,891]], // lower divider and its planters
+    [[691,857],[808,878],[824,924],[824,964],[711,974],[691,936]], // counter in front of the divider
+    [[1090,642],[1118,625],[1148,644],[1148,765],[1117,782],[1090,763]], // right-edge pillar
+    [[1130,689],[1255,619],[1291,639],[1291,710],[1148,783],[1130,758]], // planter bookshelf
+    [[1063,715],[1101,681],[1137,717],[1141,778],[1081,809],[1063,789]], // plant by that shelf
+    [[220,623],[241,587],[280,593],[297,650],[268,686],[220,667]], // plant beside printer cabinet
+    [[455,732],[476,713],[505,731],[505,803],[477,823],[455,810]], // lower-edge pillar
+    [[477,775],[499,752],[538,775],[538,819],[497,840],[477,823]] // plant beside that pillar
   ];
   // The restaurant uses the same 1536×1024 shell, but has its own furniture map.
   // A seat has a walkable approach and a final chair anchor for the sitting sprite.
@@ -98,20 +116,61 @@
       const us=seats.map(d=>d.uv[0]),vs=seats.map(d=>d.uv[1]);
       const box={u0:Math.min(...us)-12,u1:Math.max(...us)+12,v0:Math.min(...vs)-24,v1:Math.max(...vs)+24};
       const mid=(box.u0+box.u1)/2;
-      for(const seat of seats){seat.approach=screen([seat.uv[0]<mid?box.u0-20:box.u1+20,seat.uv[1]]);}
+      for(const seat of seats){
+        seat.approach=screen([seat.uv[0]<mid?box.u0-20:box.u1+20,seat.uv[1]]);
+        // The ordinary right-side approach to E03 lands on the lower-edge
+        // pillar; its chair can instead be reached from the open left aisle.
+        if(seat.id==='E03')seat.approach=[1060,660];
+      }
       // Footprint includes chairs. The short final approach is allowed only into one's own chair.
       pods.push({zone,...box,seats,table:{u0:box.u0+29,u1:box.u1-29,v0:box.v0+7,v1:box.v1-7}});
     }
     const blockedUV=([u,v])=>pods.some(b=>u>=b.u0-6&&u<=b.u1+6&&v>=b.v0-6&&v<=b.v1+6);
+    // Tabletop art rises above the chair footprints. Keep routes off those
+    // visible surfaces as well, or actors appear to walk across the desks.
+    const deskTops=pods.map(({table:t})=>[[t.u0,t.v0],[t.u0,t.v1],[t.u1,t.v1],[t.u1,t.v0]].map(uv=>{
+      const [x,y]=screen(uv);return [x,y-DESK_TOP_RISE];
+    }));
+    const podSilhouettes=pods.map(p=>[[p.u0-6,p.v0-6],[p.u1+6,p.v0-6],[p.u1+6,p.v1+6],[p.u0-6,p.v1+6]].map(uv=>{
+      const [x,y]=screen(uv);return [x,y-POD_VISUAL_RISE];
+    }));
+    // Every four-seat pod has a tall cabinet at its upper-right end. Its top
+    // and front face sit above the chair-foot polygon and must stay out of the
+    // walking mask as well as the route planner.
+    const podCabinets=pods.map(p=>{
+      const [x,y]=p.seats[3].foot;
+      return [[x-23,y-86],[x+1,y-106],[x+47,y-82],[x+47,y-27],[x+17,y-9],[x-23,y-32]];
+    });
+    // The raised planter shelf behind the far pair of desks is another visible
+    // surface above the chair-foot polygon, shared by all seven pods.
+    const podPlanters=pods.map(p=>{
+      const [x,y]=p.seats[1].foot;
+      return [[x+28,y-76],[x+48,y-90],[x+87,y-62],[x+87,y-24],[x+46,y-15],[x+28,y-38]];
+    });
     const outline=options.floor||FLOOR,fixtures=options.fixtures||FIXTURES,walls=options.walls||WALLS;
-    const walkable=p=>inside(p,outline)&&!fixtures.some(poly=>inside(p,poly))&&!walls.some(([a,b])=>segmentDistance(p,a,b)<6)&&!blockedUV(iso(p));
+    const fixtureTops=options.fixtures?[]:fixtures.map((poly,i)=>poly.map(([x,y])=>[x,y-FIXTURE_TOP_RISES[i]]));
+    const sceneBlockers=options.fixtures?[]:SCENE_BLOCKERS;
+    const walkable=p=>inside(p,outline)&&!fixtures.some(poly=>inside(p,poly))&&!fixtureTops.some(poly=>inside(p,poly))&&!sceneBlockers.some(poly=>inside(p,poly))&&!deskTops.some(poly=>inside(p,poly))&&!podSilhouettes.some(poly=>inside(p,poly))&&!podCabinets.some(poly=>inside(p,poly))&&!podPlanters.some(poly=>inside(p,poly))&&!walls.some(([a,b])=>segmentDistance(p,a,b)<6)&&!blockedUV(iso(p));
     const clear=(a,b)=>{const n=Math.max(1,Math.ceil(distance(a,b)/2));for(let i=0;i<=n;i++)if(!walkable([a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n]))return false;return true;};
     const seat=id=>pods.flatMap(p=>p.seats).find(d=>d.id===id);
     const cellKey=(u,v)=>u+','+v;
     const fromKey=k=>screen(k.split(',').slice(0,2).map(n=>Number(n)*GRID));
-    const nodeCache=new Map(),edgeCache=new Map();
+    const nodeCache=new Map(),edgeCache=new Map(),clearanceCache=new Map();
     const nodeFree=k=>{if(!nodeCache.has(k))nodeCache.set(k,walkable(fromKey(k)));return nodeCache.get(k);};
     const edgeFree=(a,b)=>{const k=[a,b].sort().join('|');if(!edgeCache.has(k))edgeCache.set(k,clear(fromKey(a),fromKey(b)));return edgeCache.get(k);};
+    // Prefer the middle of desk aisles when several equally short grid routes
+    // exist, instead of following a table edge. Seat approaches remain legal.
+    const clearanceCost=k=>{
+      if(!pods.length)return 0;
+      if(!clearanceCache.has(k)){
+        const point=fromKey(k);
+        let nearest=Infinity;
+        for(const poly of podSilhouettes)for(let i=0;i<poly.length;i++)nearest=Math.min(nearest,segmentDistance(point,poly[i],poly[(i+1)%poly.length]));
+        const deficit=Math.max(0,18-nearest)/18;
+        clearanceCache.set(k,.1*deficit*deficit);
+      }
+      return clearanceCache.get(k);
+    };
     const nearest=p=>{
       if(!walkable(p))return null;
       const [u,v]=iso(p).map(n=>Math.round(n/GRID)),candidates=[];
@@ -141,7 +200,7 @@
         for(const [direction,[du,dv]] of [[1,0],[-1,0],[0,1],[0,-1]].entries()){
           const nextCell=cellKey(u+du,v+dv),next=nextCell+','+direction;
           if(!nodeFree(nextCell)||!edgeFree(cell,nextCell))continue;
-          const g=item.g+1+(heading!==4&&heading!==direction?.3:0);
+          const g=item.g+1+(heading!==4&&heading!==direction?.3:0)+clearanceCost(nextCell);
           if(g>=(cost.get(next)??Infinity))continue;
           parent.set(next,current);cost.set(next,g);push({key:next,g,f:g+h(next)});
         }
@@ -158,16 +217,17 @@
       }
       return null;
     };
-    return {pods,seat,path,walkable,clear,nearest:p=>{const k=nearest(p);return k?fromKey(k):null;},inside,randomPoint};
+    return {pods,deskTops,podSilhouettes,podCabinets,podPlanters,fixtureTops,sceneBlockers,seat,path,walkable,clear,nearest:p=>{const k=nearest(p);return k?fromKey(k):null;},inside,randomPoint};
   }
   const DINING_MAP=buildMap([],{fixtures:DINING_FIXTURES,walls:[]});
-  const STATUS={toWorkElevator:'从 1F 大堂入场，走向电梯',boardingWorkElevator:'乘电梯前往办公层',arrivingWorkElevator:'走出办公层电梯',toWorkTransfer:'走向电梯，前往新工位楼层',waitingForDesk:'在 1F 电梯厅等候安排工位',waiting:'在电梯厅等候',arriving:'走向工位',working:'在工位工作',toPantry:'去茶水区接水',drinking:'在茶水区喝水',waterQueue:'排队等接水',returning:'返回工位',leaving:'返回电梯厅',strolling:'随便转转',loitering:'站着发会儿呆',
+  const STATUS={toWorkElevator:'从 1F 大堂入场，走向电梯',boardingWorkElevator:'乘电梯前往办公层',arrivingWorkElevator:'走出办公层电梯',toWorkTransfer:'走向电梯，前往新工位楼层',waitingForDesk:'在 1F 电梯厅等候安排工位',waiting:'在电梯厅等候',arriving:'走向工位',working:'在工位工作',toPoint:'走向指定位置',atPoint:'停在指定位置',toPantry:'去茶水区接水',drinking:'在茶水区喝水',waterQueue:'排队等接水',returning:'返回工位',leaving:'返回电梯厅',strolling:'随便转转',loitering:'站着发会儿呆',
     toDiningElevator:'走向电梯，准备下楼吃饭',boardingDiningElevator:'乘电梯前往 2F',arrivingDiningElevator:'走出 2F 电梯',toDiningCounter:'前往餐台取餐',orderingFood:'正在取餐',toDiningSeat:'走向餐厅座位',eating:'坐着吃饭',toDiningExit:'离开餐厅，走向电梯',boardingReturnElevator:'乘电梯返回办公层',arrivingReturnElevator:'走出办公层电梯',
     toMeeting:'去会议室开会',meeting:'在会议室讨论',toLounge:'去休息区放松',resting:'在休息区小憩',toPrinter:'去打印区取件',printing:'在打印区取文件',toReception:'去前台看看',receiving:'在前台接待区',
     toMensRoom:'去男洗手间',openingMensRoom:'男洗手间开门',enteringMensRoom:'走进男洗手间',closingMensRoom:'男洗手间关门',usingMensRoom:'在男洗手间',openingMensExit:'男洗手间开门',exitingMensRoom:'走出男洗手间',closingMensExit:'男洗手间关门',
     toWomensRoom:'去女洗手间',openingWomensRoom:'女洗手间开门',enteringWomensRoom:'走进女洗手间',closingWomensRoom:'女洗手间关门',usingWomensRoom:'在女洗手间',openingWomensExit:'女洗手间开门',exitingWomensRoom:'走出女洗手间',closingWomensExit:'女洗手间关门',
     socialWalking:'正在赴约',socialWaiting:'等待对方',socialTalking:'正在交谈',socialArguing:'正在争论',socialDrinking:'一起喝一杯',socialReturning:'返回原来的活动',
     socialGreeting:'面对面打招呼',socialGuiding:'一对一指导',socialHoldingHands:'轻轻牵手',socialHugging:'温柔拥抱',socialKissing:'轻轻亲吻'};
+  Object.assign(STATUS,{goingHome:'收拾完毕，准备下班',boardingHome:'乘电梯下楼',leavingBuilding:'离开办公楼',away:'已下班'});
   class PlayerRoutine{
     constructor(map,assignment=null,options={}){
       this.map=map;this.floor=1;this.position=[...ENTRY];this.phase='waiting';this.route=[];this.direction=1;this.elapsed=0;this.time=0;this.visits=0;this.paused=false;this.seatKey=null;this.workTime=45000;this.error=null;this.activity=null;this.restroomPortalPassed=false;this.idleJitter=options.idleJitter||0;this.diningSeat=null;this.diningHomeFloor=null;
@@ -176,6 +236,7 @@
     }
     snapshot(){return {floor:this.floor,position:[...this.position],phase:this.phase,status:STATUS[this.phase],seatKey:this.seatKey,diningSeatId:this.diningSeat?.id||null,direction:this.direction,elapsed:this.elapsed,time:this.time,visits:this.visits,paused:this.paused,error:this.error,entryWait:this.entryWait||0,remaining:this.route.length};}
     beginCommute(delay=0){
+      this.homePending=false;
       this.floor=1;this.position=[...LOBBY_ENTRANCE];this.route=LOBBY_ROUTE.map(p=>[...p]);
       this.activity='commute';this.diningSeat=null;this.diningHomeFloor=null;this.socialResume=null;
       this.error=null;this.paused=false;this.entryWait=Math.max(0,delay);this.direction=3;this.phaseTo('toWorkElevator');
@@ -185,6 +246,20 @@
       this.floor=Number(this.seatKey.split(':')[0]);this.position=[...seat.foot];this.route=[];
       this.entryWait=0;this.activity=null;this.direction=seat.back?1:2;this.phaseTo('working');
     }
+    goHome(){
+      if(this.activity==='home')return;
+      if(this.homePending&&this.phase!=='working')return;
+      if(SPOTS[this.activity]?.portal||this.activity==='dining'||this.activity==='commute'){
+        this.homePending=true;this.paused=false;if(this.activity!=='commute')this.returnToDesk();return;
+      }
+      this.homePending=false;
+      this.paused=false;this.socialResume=null;this.entryWait=0;this.diningSeat=null;
+      const {start,prefix}=this.leaveChair();this.activity='home';
+      if(this.floor===1){this.route=LOBBY_ROUTE.slice().reverse().map(p=>[...p]);this.route.push([...LOBBY_ENTRANCE]);this.phaseTo('leavingBuilding');}
+      else if(this.floor===2){this.route=DINING_MAP.path(this.position,ENTRY);this.phaseTo('goingHome');}
+      else {this.walk(start,ENTRY,'goingHome');this.route.unshift(...prefix);}
+    }
+    restOvernight(){this.homePending=false;this.activity='home';this.floor=0;this.route=[];this.paused=false;this.entryWait=0;this.phaseTo('away');}
     phaseTo(phase){this.phase=phase;this.elapsed=0;}
     getSeat(){return this.seatKey?this.map.seat(this.seatKey.split(':')[1]):null;}
     walk(start,end,phase,lastPoint=null){
@@ -192,6 +267,17 @@
       this.route=route.filter(p=>distance(p,this.position)>.5);this.phaseTo(phase);
     }
     leaveChair(){const seat=this.getSeat(),atChair=seat&&(this.phase==='working'||!this.map.walkable(this.position)&&distance(this.position,seat.foot)<=distance(seat.foot,seat.approach)+1);return atChair?{start:seat.approach,prefix:[seat.approach]}:{start:this.position,prefix:[]};}
+    moveTo(point){
+      if(!Array.isArray(point)||point.length!==2||!point.every(Number.isFinite)||!this.map.walkable(point))return false;
+      if(this.floor<3||this.floor>5||['away','goingHome','leavingBuilding','boardingHome','toWorkElevator','boardingWorkElevator','arrivingWorkElevator','toWorkTransfer','toDiningElevator','boardingDiningElevator','arrivingDiningElevator','toDiningCounter','orderingFood','toDiningSeat','eating','toDiningExit','boardingReturnElevator','arrivingReturnElevator'].includes(this.phase)||SPOTS[this.activity]?.portal||this.activity==='commute'||this.activity==='dining'||this.activity==='home')return false;
+      const {start,prefix}=this.leaveChair();
+      let route;
+      try{route=this.map.path(start,point);}catch{return false;}
+      this.route=[...prefix,...route.slice(1)].filter(p=>distance(p,this.position)>.5);
+      this.activity='manual';this.socialResume=null;this.paused=false;
+      this.phaseTo(this.route.length?'toPoint':'atPoint');
+      return true;
+    }
     sync(assignment){
       if(assignment===this.seatKey)return;
       this.socialResume=null;
@@ -232,13 +318,13 @@
       }catch(e){this.error=e.message;this.route=[];this.phaseTo('waiting');}
     }
     // Shared amenity spots get a per-person ring offset so colleagues never stand inside each other.
-    spread(base){const ring=[[0,0],[30,10],[-30,-10],[14,30],[-14,-30],[44,-12],[-44,12],[30,34],[-30,-34]];const start=((this.idleJitter%ring.length)+ring.length)%ring.length;for(let i=0;i<ring.length;i++){const o=ring[(start+i)%ring.length],p=this.map.nearest([base[0]+o[0],base[1]+o[1]]);if(p)return p;}return base;}
+    spread(base){const ring=[[0,0],[30,10],[-30,-10],[14,30],[-14,-30],[44,-12],[-44,12],[30,34],[-30,-34]];const start=((this.idleJitter%ring.length)+ring.length)%ring.length;for(let i=0;i<ring.length;i++){const o=ring[(start+i)%ring.length],target=[base[0]+o[0],base[1]+o[1]];if(this.map.walkable(target))return target;const p=this.map.nearest(target);if(p)return p;}return base;}
     water(){
-      if(!this.seatKey||this.phase!=='working')return false;
+      if(!this.seatKey||!['working','toPoint','atPoint'].includes(this.phase))return false;
       const {start,prefix}=this.leaveChair();this.walk(start,this.spread(PANTRY),'toPantry');this.route.unshift(...prefix);return true;
     }
     eat(seat){
-      if(!this.seatKey||this.phase!=='working'||!seat||!DINING_SEATS.some(s=>s.id===seat.id))return false;
+      if(!this.seatKey||!['working','toPoint','atPoint'].includes(this.phase)||!seat||!DINING_SEATS.some(s=>s.id===seat.id))return false;
       const {start,prefix}=this.leaveChair();
       this.walk(start,ENTRY,'toDiningElevator');this.route.unshift(...prefix);
       this.diningSeat=seat;this.diningHomeFloor=this.floor;this.activity='dining';
@@ -263,7 +349,7 @@
       this.walk(start,seat.approach,'returning',seat.foot);this.route.unshift(...prefix);return true;
     }
     visit(name){
-      const spot=SPOTS[name];if(!spot||!this.seatKey||this.phase!=='working')return false;
+      const spot=SPOTS[name];if(!spot||!this.seatKey||!['working','toPoint','atPoint'].includes(this.phase))return false;
       if(spot.portal){
         const {start,prefix}=this.leaveChair();
         this.route=[...prefix,...this.map.path(start,spot.portal).slice(1),...spot.corridor,spot.point];
@@ -275,7 +361,7 @@
     }
     // Aimless wander: get up, drift to a random corner of the floor and just stand there.
     stroll(){
-      if(!this.seatKey||this.phase!=='working')return false;
+      if(!this.seatKey||!['working','toPoint','atPoint'].includes(this.phase))return false;
       const target=this.map.randomPoint(this.position,160);
       if(!target)return false;
       const {start,prefix}=this.leaveChair();
@@ -302,7 +388,7 @@
           this.route=back;this.activity=null;this.phaseTo('returning');return true;
         }
       }
-      const away=['toPantry','waterQueue','drinking','strolling','loitering',...Object.values(SPOTS).flatMap(s=>[s.go,s.stay])];
+      const away=['toPoint','atPoint','toPantry','waterQueue','drinking','strolling','loitering',...Object.values(SPOTS).flatMap(s=>[s.go,s.stay])];
       if(!away.includes(this.phase))return false;
       const {start,prefix}=this.leaveChair();this.walk(start,seat.approach,'returning',seat.foot);this.route.unshift(...prefix);return true;
     }
@@ -330,6 +416,8 @@
       if(!this.route.length)this.arrive();
     }
     arrive(){
+      if(this.phase==='goingHome'){this.phaseTo('boardingHome');return;}
+      if(this.phase==='leavingBuilding'){this.restOvernight();return;}
       if(this.phase==='toWorkElevator'||this.phase==='toWorkTransfer'){this.phaseTo(this.seatKey?'boardingWorkElevator':'waitingForDesk');return;}
       if(this.phase==='toDiningElevator'){this.phaseTo('boardingDiningElevator');return;}
       if(this.phase==='toDiningCounter'){this.phaseTo('orderingFood');this.direction=2;return;}
@@ -343,10 +431,11 @@
       if(this.phase==='socialWalking'){this.phaseTo('socialWaiting');return;}
       if(this.phase==='socialReturning'&&this.socialResume){
         const saved=this.socialResume;this.socialResume=null;
-        this.route=saved.route;this.phaseTo(saved.phase);this.elapsed=saved.elapsed;this.direction=saved.direction;this.activity=saved.activity;
+        this.route=saved.route;this.phaseTo(saved.phase);this.elapsed=saved.phase==='atPoint'?0:saved.elapsed;this.direction=saved.direction;this.activity=saved.activity;
         if(saved.remaining&&!this.route.length)this.arrive();
         return;
       }
+      if(this.phase==='toPoint'){this.phaseTo('atPoint');return;}
       if(this.phase==='toPantry'){this.phaseTo('drinking');this.direction=3;return;}
       if(this.phase==='waterQueue')return; // reached my spot in the queue line; just stand there
       // Reached a random spot: stop and space out for a while, facing a random way.
@@ -356,10 +445,13 @@
       if(this.phase==='leaving'){this.phaseTo('waiting');return;}
       this.phaseTo('working');this.activity=null;this.position=[...this.getSeat().foot];this.direction=this.getSeat().back?1:2;
     }
-    tick(dt){
+    tick(dt,realDt=dt){
       if(this.paused||!Number.isFinite(dt)||dt<=0)return;
       if(this.entryWait>0){const wait=Math.min(dt,this.entryWait);this.entryWait-=wait;dt-=wait;if(!dt)return;}
-      this.time+=dt;this.elapsed+=dt;
+      // Manual idle is a real five-second pause, independent of animation/game speed.
+      this.time+=dt;this.elapsed+=this.phase==='atPoint'&&Number.isFinite(realDt)&&realDt>=0?realDt:dt;
+      if(this.phase==='away')return;
+      if(this.phase==='boardingHome'&&this.elapsed>=800){this.floor=1;this.position=[...LOBBY_ROUTE[LOBBY_ROUTE.length-1]];this.route=LOBBY_ROUTE.slice().reverse().map(p=>[...p]);this.route.push([...LOBBY_ENTRANCE]);this.phaseTo('leavingBuilding');}
       if(this.route.length){
         let remaining=dt*.065; // constant speed in floor coordinates; unaffected by zoom
         while(this.route.length&&remaining>0){
@@ -404,7 +496,8 @@
         const room=SPOTS[this.activity],seat=this.getSeat();
         this.route=[...room.corridor.slice().reverse(),room.portal,...this.map.path(room.portal,seat.approach).slice(1),seat.foot];
         this.phaseTo('returning');this.activity=null;
-      }else if(this.phase==='working'&&this.elapsed>=this.workTime){if(!(Math.random()<.16&&this.stroll()))this.water();}
+      }else if(this.phase==='atPoint'&&this.seatKey&&this.elapsed>=5000){this.returnToDesk();}
+      else if(this.phase==='working'&&this.elapsed>=this.workTime){if(!(Math.random()<.16&&this.stroll()))this.water();}
       else if(this.phase==='loitering'&&this.elapsed>=(this.loiterUntil||8000)){
         if(this.strollsLeft>0){
           this.strollsLeft--;
@@ -417,6 +510,6 @@
       else{const spot=Object.values(SPOTS).find(s=>s.stay===this.phase);if(spot&&this.elapsed>=spot.dwell)this.returnToDesk();}
     }
   }
-  const api={buildMap,PlayerRoutine,iso,screen,inside,distance,ENTRY,LOBBY_ENTRANCE,LOBBY_ROUTE,PANTRY,SPOTS,FLOOR,FIXTURES,WALLS,DOOR,MEETING_ROOM,STATUS,DINING_SERVICE_VIA,DINING_COUNTER,DINING_FIXTURES,DINING_SEATS,DINING_MAP};
+  const api={buildMap,PlayerRoutine,iso,screen,inside,distance,ENTRY,LOBBY_ENTRANCE,LOBBY_ROUTE,PANTRY,SPOTS,FLOOR,FIXTURES,WALLS,DOOR,MEETING_ROOM,DESK_TOP_RISE,STATUS,DINING_SERVICE_VIA,DINING_COUNTER,DINING_FIXTURES,DINING_SEATS,DINING_MAP};
   root.OfficeWalk=api;if(typeof module!=='undefined')module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

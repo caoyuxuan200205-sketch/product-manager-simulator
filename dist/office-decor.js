@@ -3,21 +3,21 @@
   'use strict';
   const MATERIALS=Object.freeze([
     {id:'stone',name:'原始浅灰石材',detail:'明亮、克制 · 还原当前办公室',src:null},
-    {id:'oak',name:'浅橡木地板',detail:'温暖木纹 · 更有生活感',src:'assets/office/decor/lobby-oak-v1.png'},
-    {id:'terrazzo',name:'深灰水磨石',detail:'细碎石纹 · 沉稳的现代感',src:'assets/office/decor/lobby-terrazzo-v1.png'}
+    {id:'oak',name:'浅橡木地板',detail:'温暖木纹 · 更有生活感',src:'assets/office/decor/lobby-oak-v1.webp'},
+    {id:'terrazzo',name:'深灰水磨石',detail:'细碎石纹 · 沉稳的现代感',src:'assets/office/decor/lobby-terrazzo-v1.webp'}
   ]);
   const CARPETS=Object.freeze([
     {id:'office-gray',name:'原始办公灰毯',detail:'浅灰低绒 · 还原当前工作区',src:null},
-    {id:'warm-greige',name:'暖灰细纹地毯',detail:'暖灰褐低绒 · 细密线性纹理',src:'assets/office/decor/workspace-carpet-warm-greige-v1.png'},
-    {id:'charcoal-module',name:'深灰模块地毯',detail:'炭灰低绒 · 克制拼向纹理',src:'assets/office/decor/workspace-carpet-charcoal-module-v1.png'},
-    {id:'bluegray-herringbone',name:'灰蓝人字地毯',detail:'静谧灰蓝低绒 · 低对比人字细纹',src:'assets/office/decor/workspace-carpet-bluegray-herringbone-v1.png'}
+    {id:'warm-greige',name:'暖灰细纹地毯',detail:'暖灰褐低绒 · 细密线性纹理',src:'assets/office/decor/workspace-carpet-warm-greige-v1.webp'},
+    {id:'charcoal-module',name:'深灰模块地毯',detail:'炭灰低绒 · 克制拼向纹理',src:'assets/office/decor/workspace-carpet-charcoal-module-v1.webp'},
+    {id:'bluegray-herringbone',name:'灰蓝人字地毯',detail:'静谧灰蓝低绒 · 低对比人字细纹',src:'assets/office/decor/workspace-carpet-bluegray-herringbone-v1.webp'}
   ]);
   const DESK_STYLES=Object.freeze([
     {id:'standard',short:'原始',name:'原始桌椅',detail:'白色桌面 · 浅木柜体 · 黑色办公椅'},
-    {id:'walnut',short:'臻木',name:'臻木协作桌椅',detail:'胡桃木 · 石墨灰 · 精细金属收边',atlas:'assets/office/decor/desks-walnut-transparent-v2.png'},
-    {id:'nordic',short:'奶油',name:'北欧奶油桌椅',detail:'白橡木 · 暖象牙白 · 燕麦软包椅',atlas:'assets/office/decor/desks-nordic-cream-transparent-v2.png'},
-    {id:'tech',short:'黑银',name:'曜石科技桌椅',detail:'超哑光石墨 · 冷银细节 · 黑色网椅',atlas:'assets/office/decor/desks-obsidian-tech-transparent-v2.png'},
-    {id:'taupe',short:'暖灰',name:'暖灰行政桌椅',detail:'暖灰台面 · 深古铜 · 焦糖皮椅',atlas:'assets/office/decor/desks-warm-taupe-transparent-v2.png'}
+    {id:'walnut',short:'臻木',name:'臻木协作桌椅',detail:'胡桃木 · 石墨灰 · 精细金属收边',atlas:'assets/office/decor/desks-walnut-transparent-v2.webp'},
+    {id:'nordic',short:'奶油',name:'北欧奶油桌椅',detail:'白橡木 · 暖象牙白 · 燕麦软包椅',atlas:'assets/office/decor/desks-nordic-cream-transparent-v2.webp'},
+    {id:'tech',short:'黑银',name:'曜石科技桌椅',detail:'超哑光石墨 · 冷银细节 · 黑色网椅',atlas:'assets/office/decor/desks-obsidian-tech-transparent-v2.webp'},
+    {id:'taupe',short:'暖灰',name:'暖灰行政桌椅',detail:'暖灰台面 · 深古铜 · 焦糖皮椅',atlas:'assets/office/decor/desks-warm-taupe-transparent-v2.webp'}
   ]);
   const CATEGORIES=Object.freeze({
     floor:{key:'lobbyFloor',original:'stone',label:'电梯厅地板',title:'电梯厅 · 换地板',intro:'只更换电梯前方地面。人物、家具和通行路线保持不变。',choices:MATERIALS,selector:'[data-decor-image]'},
@@ -74,7 +74,7 @@
     {id:'F',path:'M 472,645 L 612,574 L 706,619 L 706,685 L 596,762 L 539,754 L 472,716 Z'},
     {id:'G',path:'M 785,657 L 929,583 L 1021,630 L 1021,697 L 908,771 L 850,763 L 785,730 Z'}
   ]);
-  const DESK_ATLAS='assets/office/decor/desks-walnut-transparent-v2.png';
+  const DESK_ATLAS='assets/office/decor/desks-walnut-transparent-v2.webp';
   const source=(id,category,pod)=>{
     const choice=material(id,category);if(category!=='desk'||!choice)return choice?.src;
     return choice.atlas;
@@ -118,7 +118,7 @@
       <p class="office-decor-status" role="status" aria-live="polite">${status}</p>
       ${category==='desk'?B('apply-all','本层全部桌组使用当前款式','class="office-decor-apply-all" title="预览应用到 A–G 七组桌子，仍需确认"'):''}
       <p class="office-decor-changes">${pending.length?'待应用：'+pending.map(([key])=>itemLabel(key)).join('、'):'与当前已应用的装修一致'}</p>
-      <p class="office-decor-note">免费试装 · 不消耗行动力<br>确认应用本次全部预览；恢复原样仅还原当前${category==='desk'?'桌组':category==='carpet'?'地毯':'地板'}。<br>${root.officePreview?'日常预览页不会写入游戏存档。':'确认后随当前游戏自动存档；取消不保留预览。'}</p>
+      <p class="office-decor-note">免费试装 · 不额外扣时<br>确认应用本次全部预览；恢复原样仅还原当前${category==='desk'?'桌组':category==='carpet'?'地毯':'地板'}。<br>${root.officePreview?'日常预览页不会写入游戏存档。':'确认后随当前游戏自动存档；取消不保留预览。'}</p>
       <div class="office-decor-footer">${B('reset','恢复原样',`title="仅预览${config.label}原样，确认后生效"`)}${B('cancel','取消')}${B('confirm','确认应用',`class="office-decor-confirm" ${ready?'':'disabled'}`)}</div>`;
     if(focus?.office)card.querySelector(`[data-office="${focus.office}"]${focus.material?`[data-material="${focus.material}"]`:focus.pod?`[data-pod="${focus.pod}"]`:focus.category?`[data-category="${focus.category}"]`:''}`)?.focus({preventScroll:true});
   }

@@ -1,0 +1,4 @@
+Generated with the built-in imagegen tool, 2026-10-25. Source: reward-hero-v1.png. Runtime: reward-hero-v1.webp (819x1024).
+
+Edit reference: user-supplied career reward modal design mockup.
+Retain the exact composition, camera angle, lighting, and photorealistic/cinematic office desk artwork from the reference image: floor-to-ceiling office windows overlooking a city skyline at warm golden sunset/blue hour, warm sunlight flare behind the buildings, dark monitor/laptop screens in the mid-ground, stacks of gold coins and a large upright 3D gold coin with embossed ¥ symbol on the right side of the desk, a dark fountain pen resting on papers in front of the coins, and the corner of a laptop on the far right, with dark shadowed office wall on the upper left and dark charcoal executive desk surface across the lower half. Remove all UI frames, buttons, task list cards, and text overlays.

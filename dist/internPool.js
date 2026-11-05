@@ -4,6 +4,29 @@
  */
 
 (function (window) {
+  // Recruitment quality is fixed when the candidate is generated. Development
+  // can improve abilities without recoloring a card that the player already owns.
+  const RARITIES = Object.freeze({
+    gold: Object.freeze({id:'gold',label:'金卡',rank:4,minScore:85}),
+    purple: Object.freeze({id:'purple',label:'紫卡',rank:3,minScore:75}),
+    red: Object.freeze({id:'red',label:'红卡',rank:2,minScore:60}),
+    white: Object.freeze({id:'white',label:'白卡',rank:1,minScore:0})
+  });
+  function rarityOf(person) {
+    if(!person || person.orgEmployee || person.isPlayer)return null;
+    if(Object.hasOwn(RARITIES,person.rarity))return RARITIES[person.rarity];
+    // Old saves may already contain trained members: use their original ability
+    // snapshot, never the upgraded values, to backfill the recruitment rarity.
+    const a=person.development?.initial || person.archetype?.realAbilities || person.realAbilities || ARCHETYPES[person.archetypeId]?.realAbilities || {};
+    const score=Math.round(['product','ai','data','execution'].reduce((n,k)=>n+(Number.isFinite(a[k])?a[k]:50),0)/4);
+    return Object.values(RARITIES).find(r=>score>=r.minScore) || RARITIES.white;
+  }
+  function ensureRarity(person) {
+    const rarity=rarityOf(person);if(rarity)person.rarity=rarity.id;
+    return person;
+  }
+  function ensureRarities(people) {for(const person of people||[])ensureRarity(person);}
+
   const ARCHETYPES = {
     packaging_master: {
       id: 'packaging_master',
@@ -810,7 +833,7 @@
     const portraitSheet = PORTRAIT_SHEETS[Math.floor(portraitId / 6)];
     const age = portraitSheet === 15 || portraitSheet === 16 ? randomInt(16, 20) : randomInt(20, 24);
 
-    return {
+    return ensureRarity({
       id,
       portraitId,
       name: candidateName,
@@ -837,7 +860,7 @@
       interviewSuspicion: 0,
       ratings: null,
       notes: ''
-    };
+    });
   }
 
   // 根据立绘槽位数量生成整局人才池，原型与渠道按公司层次权重定制分配。
@@ -851,7 +874,7 @@
     if (!forceRandom && CANDIDATE_SEEDS && CANDIDATE_SEEDS.length) {
       return CANDIDATE_SEEDS.map((seed, idx) => {
         const arch = ARCHETYPES[seed.archetypeId] || ARCHETYPES.sincere_beginner;
-        return {
+        return ensureRarity({
           ...seed,
           id: idx,
           archetype: arch,
@@ -860,7 +883,7 @@
           interviewSuspicion: 0,
           ratings: null,
           notes: ''
-        };
+        });
       });
     }
 
@@ -1992,6 +2015,10 @@
 
   // 挂载到全局 window.InternPool (支持浏览器与 Node.js 测试环境)
   const InternPoolExport = {
+    RARITIES,
+    rarityOf,
+    ensureRarity,
+    ensureRarities,
     COMPANY_TIERS,
     MAJOR_CONFIG,
     MAJORS,

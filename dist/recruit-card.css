@@ -134,3 +134,76 @@ dialog.recruit-summary-dialog{width:min(1360px,calc(100vw - 32px))}
   .recruit-reveal.is-entering .recruit-card-glow,.recruit-reveal.is-ready .recruit-flip-card.single:after,
   .recruit-reveal.is-ready .recruit-card-hint{animation:none}
 }
+
+/* Pearlescent ice-blue backing frame for the recruitment reveal (card + logic unchanged). */
+.recruit-reveal{position:relative;overflow:hidden;isolation:isolate;border-radius:21px;
+  background:
+    linear-gradient(118deg,transparent 18%,rgba(255,255,255,.55) 30%,transparent 40%),
+    linear-gradient(112deg,transparent 52%,rgba(190,225,255,.5) 62%,rgba(255,225,235,.38) 68%,transparent 78%),
+    radial-gradient(circle at 18% 78%,rgba(255,255,255,.7) 0,transparent 32%),
+    linear-gradient(145deg,#dfeafc 0%,#eef5ff 38%,#d8e7ff 72%,#eef4ff 100%);
+  color:#17345f}
+.recruit-reveal>*{position:relative;z-index:1}
+.recruit-reveal:before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    linear-gradient(225deg,rgba(255,255,255,.8) 0 26px,rgba(120,160,225,.5) 26px 27px,transparent 27px) top right/60px 60px no-repeat,
+    linear-gradient(60deg,transparent 60%,rgba(255,255,255,.55) 61%,rgba(190,215,250,.35) 85%,transparent 86%) right bottom/46% 52% no-repeat}
+.recruit-reveal:after{content:attr(data-round);position:absolute;right:18px;top:44%;z-index:0;pointer-events:none;
+  font:800 38px/1 system-ui,sans-serif;letter-spacing:.04em;color:rgba(255,255,255,.7);text-shadow:0 0 14px rgba(120,170,255,.35)}
+.recruit-reveal header h2{font-size:28px;font-weight:800;margin:8px 0 6px}
+.recruit-reveal header>span{font-size:11px;letter-spacing:.16em}
+.recruit-reveal header p{font-size:13px}
+.recruit-flip-progress{font-size:13px;font-weight:600}
+.recruit-flip-progress b{font-size:12px;font-weight:700;padding:6px 14px}
+.recruit-flip-progress b:before{content:'\2726 ';color:#356ee6}
+.recruit-reveal footer{font-size:12.5px;border-top-color:rgba(168,198,238,.68)}
+.recruit-card-hint{font-weight:800}
+.recruit-card-hint:after{content:' \203A';color:#356ee6;font-weight:700}
+.recruit-reveal .recruit-flip-stage:before,.recruit-reveal .recruit-flip-stage:after{width:250px;height:250px;border:1px dashed rgba(110,150,220,.4);z-index:0}
+.recruit-reveal .recruit-flip-stage:before{transform:scale(1.45)}
+.recruit-reveal .recruit-flip-stage:after{transform:scale(1.8);border:1px solid rgba(110,150,220,.2)}
+.recruit-reveal .recruit-card-glow{width:340px;height:70px;top:auto;bottom:10px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(150,185,255,.75),rgba(190,210,255,.25) 55%,transparent 72%);
+  box-shadow:0 0 0 1px rgba(255,255,255,.7);filter:blur(2px)}
+.recruit-reveal .recruit-flip-card.single{box-shadow:0 22px 50px rgba(80,120,210,.3),0 0 40px rgba(160,190,255,.35)}
+
+/* Fixed frame height: flipping a card must never resize the dialog. */
+.recruit-reveal:not(.recruit-summary-dialog .recruit-reveal) header{min-height:92px}
+.recruit-reveal:not(.recruit-summary-dialog .recruit-reveal) header p{min-height:2.7em}
+.recruit-reveal:not(.recruit-summary-dialog .recruit-reveal) .recruit-flip-progress{min-height:32px;box-sizing:border-box}
+.recruit-reveal:not(.recruit-summary-dialog .recruit-reveal) .recruit-flip-stage{height:462px;min-height:462px;box-sizing:border-box}
+.recruit-reveal:not(.recruit-summary-dialog .recruit-reveal) footer{min-height:44px;box-sizing:content-box}
+
+/* One rarity palette follows the same saved candidate across every card view. */
+[data-rarity="gold"]{--rarity-edge:#e8b74e;--rarity-glow:#dfac4566;--rarity-ink:#fff0be;--rarity-surface:#60441c;--rarity-deep:#21180d;--rarity-shadow:#866022}
+[data-rarity="purple"]{--rarity-edge:#aa78f0;--rarity-glow:#a66aff55;--rarity-ink:#efdeff;--rarity-surface:#4d2b70;--rarity-deep:#1e102e;--rarity-shadow:#603e91}
+[data-rarity="red"]{--rarity-edge:#e26075;--rarity-glow:#d94c6255;--rarity-ink:#ffe0e4;--rarity-surface:#73283c;--rarity-deep:#2b101b;--rarity-shadow:#903244}
+[data-rarity="white"]{--rarity-edge:#ccd8e3;--rarity-glow:#dce5ef33;--rarity-ink:#f7fbff;--rarity-surface:#435365;--rarity-deep:#17212c;--rarity-shadow:#758a9f}
+.talent-rarity-badge{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-shrink:0;vertical-align:middle;padding:4px 10px;border:1px solid var(--rarity-ink);border-radius:4px;background:linear-gradient(120deg,var(--rarity-edge),var(--rarity-ink) 44%,var(--rarity-edge));color:var(--rarity-deep);box-shadow:inset 0 0 0 1px #ffffff35,0 2px 6px #0003;font:800 11px/1.35 system-ui,sans-serif;letter-spacing:.12em;white-space:nowrap;text-shadow:0 1px #ffffff45}
+.talent-rarity-badge:before{content:'◆';font-size:9px;color:var(--rarity-surface);filter:drop-shadow(0 1px #fff8)}
+/* The portrait sits inside a bevelled metal rim, rather than covering its material. */
+.recruit-reveal .recruit-flip-card.single[data-rarity],.recruit-summary-card[data-rarity]{box-sizing:border-box;border:3px solid var(--rarity-edge);border-radius:17px;background:linear-gradient(135deg,var(--rarity-ink),var(--rarity-edge) 16%,var(--rarity-shadow) 35%,var(--rarity-ink) 51%,var(--rarity-edge) 68%,var(--rarity-shadow) 85%,var(--rarity-ink));box-shadow:0 14px 28px #07152455,0 0 22px var(--rarity-glow),inset 0 0 0 1px var(--rarity-ink)}
+.recruit-reveal .recruit-flip-card.single[data-rarity] .recruit-flip-face,.recruit-summary-card[data-rarity]>.recruit-flip-front{inset:5px;border-radius:10px}
+.recruit-reveal .recruit-flip-card.single[data-rarity]:focus-visible{outline-color:var(--rarity-edge)}
+.recruit-reveal .recruit-flip-card.single[data-rarity] .recruit-flip-front,.recruit-reveal .recruit-flip-card.single[data-rarity] .recruit-flip-back{border-color:var(--rarity-edge)}
+.recruit-reveal [data-rarity] .recruit-flip-front:before{background:linear-gradient(180deg,var(--rarity-deep),transparent 24%,transparent 40%,var(--rarity-deep) 81%,var(--rarity-surface)),linear-gradient(110deg,var(--rarity-glow),transparent 24%,transparent 78%,var(--rarity-glow))}
+.recruit-reveal [data-rarity] .recruit-flip-front:after{inset:5px;border:1px solid var(--rarity-edge);border-radius:6px;opacity:.85;background:linear-gradient(var(--rarity-ink),var(--rarity-ink)) top left/28px 2px no-repeat,linear-gradient(var(--rarity-ink),var(--rarity-ink)) top left/2px 28px no-repeat,linear-gradient(var(--rarity-ink),var(--rarity-ink)) bottom right/28px 2px no-repeat,linear-gradient(var(--rarity-ink),var(--rarity-ink)) bottom right/2px 28px no-repeat}
+.recruit-reveal [data-rarity] .recruit-card-edition{inset:6px 6px auto;padding:10px 11px;background:linear-gradient(180deg,var(--rarity-surface),transparent);color:var(--rarity-ink);gap:6px}
+.recruit-reveal .recruit-card-edition .talent-rarity-badge{padding:6px 12px;font-size:13px;letter-spacing:.14em}
+.recruit-reveal .recruit-flip-stage[data-rarity] .recruit-card-glow{background:radial-gradient(ellipse,var(--rarity-glow),transparent 72%);box-shadow:none}
+.recruit-reveal [data-rarity] .recruit-card-rule{width:100%;height:2px;background:linear-gradient(90deg,var(--rarity-edge),var(--rarity-ink) 20%,transparent);box-shadow:0 1px #0003}
+.recruit-reveal [data-rarity] .recruit-card-specialty{color:var(--rarity-ink);letter-spacing:.16em}
+.team-card[data-rarity]{border:3px solid var(--rarity-edge);box-shadow:inset 0 4px var(--rarity-edge),0 8px 24px #07152426,0 0 12px var(--rarity-glow)}
+/* 图鉴卡面：斜向金属反光描边压入边框区，用明暗渐变代替单色描边与外发光。 */
+.catalog-card[data-rarity]{position:relative;border:3px solid transparent;box-shadow:0 10px 26px #07152438,0 2px 6px #07152426}
+.catalog-card[data-rarity="gold"]{--rarity-frame:linear-gradient(150deg,#fff7d8,#e8ba54 14%,#8a6122 34%,#fff7d8 48%,#e8ba54 62%,#4a3210)}
+.catalog-card[data-rarity="purple"]{--rarity-frame:linear-gradient(150deg,#f1e3ff,#ad7bef 14%,#5e3c8f 34%,#f1e3ff 48%,#ad7bef 62%,#2a1740)}
+.catalog-card[data-rarity="red"]{--rarity-frame:linear-gradient(150deg,#ffd8d0,#d4566a 14%,#872535 34%,#ffd8d0 48%,#d4566a 62%,#3f0f1a)}
+.catalog-card[data-rarity="white"]{--rarity-frame:linear-gradient(150deg,#ffffff,#d3dee8 14%,#7b8c9d 34%,#ffffff 48%,#d3dee8 62%,#2b3946)}
+.catalog-card[data-rarity]:before{content:'';position:absolute;inset:-3px;border-radius:inherit;padding:4px;background:var(--rarity-frame);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none}
+.catalog-card[data-rarity]:after{content:'';position:absolute;inset:0;border-radius:9px;box-shadow:inset 0 0 0 1px rgba(3,10,18,.5);pointer-events:none}
+.team-card[data-rarity] .team-portrait-wrap{box-shadow:inset 0 0 0 1px var(--rarity-edge)}
+.team-identity .talent-rarity-badge{margin-top:6px}
+.fm-person-hero[data-rarity]{border:3px solid var(--rarity-edge);box-shadow:inset 0 3px var(--rarity-edge),0 0 18px var(--rarity-glow)}
+.fm-person-title h1 .talent-rarity-badge{font-size:11px;letter-spacing:.08em;vertical-align:middle}
+.candidate .talent-rarity-badge{display:inline-flex;width:auto;margin:3px 5px 3px 9px;color:var(--rarity-deep);font-size:10px}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>空间实验室 · 产品经理模拟器</title>
+  <link rel="stylesheet" href="office-3d.css?v=core-3">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="office-mvp.html" title="返回办公室日常预览"><span class="brand-mark">P<span>·</span></span><span>产品经理模拟器<small>WORKPLACE SIMULATOR</small></span></a>
+    <div class="breadcrumb"><span>办公室</span><i>/</i><strong>空间实验室</strong><span class="version">3D 样板 01</span></div>
+    <a class="back-link" href="office-mvp.html">返回 2D 预览 <span>↗</span></a>
+  </header>
+  <main class="workspace">
+    <section class="scene-panel" aria-label="固定轴测 3D 办公室">
+      <div class="scene-heading"><div><span class="eyebrow">A SMALL SPACE, A WORKING DAY.</span><h1>让办公室，动起来。</h1><p>一组工位、两位同事，和一个可以重新布置的下午。</p></div><div class="floor-badge"><b>03</b><span>产品协作层<small>空间样板</small></span></div></div>
+      <div id="viewport" tabindex="0" aria-label="3D 办公室：滚轮缩放，右键或 Shift 拖动平移，布置模式下拖动工位">
+        <div id="loading" class="loading"><span class="spinner"></span><strong>正在打开办公室</strong><small>加载场景与角色素材…</small></div>
+        <div id="labels" aria-hidden="true"></div>
+        <div id="edit-banner" class="edit-banner" hidden><span>●</span> 布置模式 <i>日常暂停 · 拖动工位调整位置</i></div>
+        <div class="view-caption"><span class="live-dot"></span><span id="view-status">办公日常运行中</span></div>
+        <div class="view-tools"><button id="zoom-out" aria-label="缩小">−</button><span id="zoom-value">100%</span><button id="zoom-in" aria-label="放大">+</button><span class="tool-divider"></span><button id="fit" aria-label="恢复全图" title="恢复全图">⌖</button></div>
+        <div id="toast" role="status" hidden></div>
+      </div>
+      <footer class="scene-footer"><span><i class="mini-axis">◇</i> 固定轴测视角 <b>·</b> 滚轮缩放 <b>·</b> 右键拖动平移</span><span class="renderer-tag">3D 场景 / 2D 角色</span></footer>
+    </section>
+    <aside class="sidebar">
+      <div class="mode-switch" aria-label="场景模式"><button id="mode-live" class="active" aria-pressed="true">◉ 办公日常</button><button id="mode-edit" aria-pressed="false">▦ 自由布置</button></div>
+      <section class="panel intro"><span class="eyebrow">SPACE STUDY / 01</span><h2 id="panel-title">小空间，真实的日常</h2><p id="panel-description">同事会走到工位、坐下工作，再起身喝杯咖啡。试着重新摆放桌椅，观察路线如何改变。</p></section>
+      <section id="floor-navigation" class="panel" hidden><div class="section-label"><h3>楼层导览</h3><span>3F</span></div><div id="zone-list"></div></section>
+      <section id="life-panel" class="panel" hidden>
+        <div class="section-label"><h3>同事的一天</h3><span id="life-clock">00:00</span></div>
+        <label class="field-label" for="life-person">查看人物</label><select id="life-person"></select>
+        <div class="life-status"><strong id="life-state"></strong><button id="life-focus" class="text-button">定位人物 ↗</button></div>
+        <div id="life-actions"></div>
+        <button id="life-meeting" class="secondary full">召集三人会议</button>
+        <div class="life-settings"><label><input id="life-auto" type="checkbox" checked> 自主办公</label><label>速度 <select id="life-speed" aria-label="日常速度"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label></div>
+        <p id="life-note" role="status">点击动作安排日常；设施繁忙时会等候。</p>
+        <details><summary>最近活动</summary><ol id="life-events"></ol></details>
+      </section>
+      <section class="panel furniture-panel"><div class="section-label"><h3>工位</h3><span id="desk-count">2 个可布置</span></div><div id="group-list" hidden></div><div id="desk-list"></div><div class="coordinates"><span>位置 <b id="position-value"></b></span><span>朝向 <b id="rotation-value"></b></span></div><button class="secondary full" id="focus-desk" hidden>⌖ 查看所选工位</button>
+        <div id="edit-controls" hidden><button class="secondary full" id="rotate">↻ 旋转 90° <kbd>R</kbd></button><button class="secondary full" id="join-desk" hidden>⇥ 贴合邻桌</button><p class="edit-help">拖动桌椅，按 0.25 m 网格吸附。桌椅作为一个完整工位一起移动。</p><div id="placement-status" role="status"></div><div class="edit-actions"><button class="secondary" id="cancel">取消</button><button class="primary" id="apply">应用布局</button></div></div>
+        <button class="primary full" id="start-edit">布置这个空间 <span>↗</span></button>
+      </section>
+      <section class="panel people-panel"><div class="section-label"><h3>空间里的同事</h3><button class="text-button" id="pause" aria-pressed="false">暂停</button></div><div id="people-list"></div><button class="secondary full" id="demo">↝ 观察桌边与玻璃遮挡</button><label class="toggle-row"><span>显示行走路线</span><input type="checkbox" id="show-paths"><span class="toggle"></span></label></section>
+      <div class="sidebar-bottom"><div class="save-note"><span>◈</span><p id="save-status">样板布局单独保存在此浏览器</p></div><button id="reset" class="text-button">恢复初始布局</button><p class="prototype-note">独立实验场景 · 不关联正式游戏进度</p></div>
+    </aside>
+  </main>
+  <script src="office-3d-poses.js"></script>
+  <script src="office-3d-floor.js?v=core-3"></script>
+  <script src="office-3d-layout.js?v=core-3"></script>
+  <script src="office-3d-life.js?v=game-4"></script>
+  <script src="office-sprite-data.js"></script>
+  <script src="assets/office/lin-zihan/sprite-data.js"></script>
+  <script src="assets/office/zhang-yumo/sprite-data.js"></script>
+  <script src="assets/office/li-mingxuan/sprite-data.js"></script>
+  <script src="assets/office/chen-yuqing/sprite-data.js"></script>
+  <script src="assets/office/wang-haoran/sprite-data.js"></script>
+  <script src="assets/office/shen-manning/sprite-data.js"></script>
+  <script src="assets/office/xu-qingqing/sprite-data.js"></script>
+  <script type="module">
+    import('./office-3d.js?v=game-4').then(m => m.mountOffice3D()).catch(error => {
+      const loading = document.getElementById('loading');
+      loading.replaceChildren();
+      const title = document.createElement('strong'); title.textContent = '办公室暂时无法打开';
+      const detail = document.createElement('small'); detail.textContent = location.protocol === 'file:' ? '请通过本地 HTTP 服务打开此页面，运行方法见 README。' : error.message;
+      loading.append(title, detail); console.error(error);
+    });
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,6 @@
+Built-in image_gen, transparent PNG atlas, 2026-10-28.
+Create one 4:3 transparent sprite sheet, exact four columns and three rows. Twelve isolated icons centered in equal cells with generous transparent padding; no frames, words or numbers. Premium dark navy / cyan / gold game UI artwork, thick silhouettes, beveled metal and controlled glow, readable at 40 pixels.
+Row 1: two diagonal gold spearheads; icy cyan medical plus; cyan double-rim shield; two upward gold chevrons.
+Row 2: gold flame burst; concentric cyan shockwave arcs; gold crosshair; gold lightning with cyan return arc.
+Row 3: three gold human busts; cyan open book; cyan curved return arrow; crossed gold swords.
+Keep icons disconnected, consistently sized and aligned to the regular grid. No backdrop scene.

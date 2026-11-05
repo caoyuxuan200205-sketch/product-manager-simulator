@@ -8,7 +8,7 @@ function projectButton(label, action, id, disabled = false, cls = 'secondary'){
 function memberGrowth(p){
   if(p.state !== '已入职') return '';
   Project.ensure(state.career, people);
-  const d = p.development, t = Project.activeTask(state.career, p.id);
+  const d = p.development, t = Project.activeTask(state.career, p.id), level=Project.levelStatus(p);
   const ca = Project.average(p.archetype.realAbilities);
   const pa = Project.average(d.caps || p.archetype.realAbilities);
 
@@ -38,9 +38,10 @@ function memberGrowth(p){
 
   return `<div class="growth-compact">
     <div class="growth-head-row">
-      <strong>CA ${ca} <small>/ PA ${pa}</small></strong>
+      <strong>Lv.${level.level} · CA ${ca} <small>/ PA ${pa}</small></strong>
       <button class="growth-action-btn secondary" data-action="project-growth" data-id="${p.id}">培养档案</button>
     </div>
+    <div class="growth-level-progress"><small>${level.capped?'能力已达潜力上限':`等级经验 ${level.xp.toFixed(1)} / ${level.threshold}`}</small><div class="project-meter"><i style="width:${level.capped?100:Math.min(100,level.xp/level.threshold*100)}%"></i></div></div>
     ${taskHtml}
     ${mentorHtml}
   </div>`;
@@ -50,21 +51,21 @@ function showGrowth(p){
   const c = state.career;
   Project.ensure(c, people);
   if(!p || p.state !== '已入职') throw Error('入职后查看培养档案。');
-  const d = p.development, t = Project.activeTask(c, p.id);
+  const d = p.development, t = Project.activeTask(c, p.id), level=Project.levelStatus(p);
   modal(
     `${p.name} · 培养档案`,
-    `<p>CA ${Project.average(p.archetype.realAbilities)} / PA ${Project.average(d.caps)} · 初始 CA ${Project.average(d.initial)}</p>` +
+    `<section class="growth-skill"><strong>Lv.${level.level} · ${level.capped?'能力已达潜力上限':`等级经验 ${level.xp.toFixed(1)} / ${level.threshold}`}</strong><div class="project-meter"><i style="width:${level.capped?100:Math.min(100,level.xp/level.threshold*100)}%"></i></div><small>指导、实践和导师带教积累等级经验，升级时按培养方向分配最多 4 点能力，不超过潜力上限。</small></section><p>CA ${Project.average(p.archetype.realAbilities)} / PA ${Project.average(d.caps)} · 初始 CA ${Project.average(d.initial)}</p>` +
     Object.entries(Project.skills).map(([k, label]) => `
       <div class="growth-skill">
         <strong>${label} ${p.archetype.realAbilities[k]} / ${d.caps[k]}</strong>
         <div class="project-meter"><i style="width:${p.archetype.realAbilities[k]}%"></i></div>
-        <small>${p.archetype.realAbilities[k] === d.caps[k] ? '已达该项潜力上限' : '下一点经验 ' + d.xp[k].toFixed(1) + ' / ' + (8 + Math.floor(p.archetype.realAbilities[k] / 20))}</small>
+        <small>${p.archetype.realAbilities[k] === d.caps[k] ? '已达该项潜力上限' : '升级时按累计培养方向分配能力点'}</small>
       </div>
     `).join('') +
     `<p>当前任务：${t ? esc(t.name) + ' · ' + esc(t.status) : '空闲'}</p><h3>能力提升记录</h3>` +
     (d.log.length ? d.log.map(x => `<p>第 ${x.day} 天 · ${esc(x.text)}</p>`).join('') : '<p>还未获得能力加点。积累实践经验后，会在这里记录提升。</p>'),
     t?.status === '进行中'
-      ? `<button class="primary" data-action="project-guide" data-id="${p.id}" ${d.guidedDay === c.day || c.ap < 1 ? 'disabled' : ''}>${d.guidedDay === c.day ? '今天已指导' : '一对一指导 · 1 点'}</button>`
+      ? `<button class="primary" data-action="project-guide" data-id="${p.id}" ${d.guidedDay === c.day ? 'disabled' : ''}>${d.guidedDay === c.day ? '今天已指导' : '专业指导 · 30分钟'}</button>`
       : ''
   );
 }
@@ -78,26 +79,26 @@ function openAssignModal(taskId, seatId){
     const id=isPlayer?'player':p.id;
     const current=t.seats?.some(s=>s.assignee===id);
     const active=Project.activeTask(c,id);
-    const disabled=current||c.ap<1;
+    const disabled=current;
     const name=isPlayer?(c.player?.name||state.playerName||'你'):p.name;
     const score=isPlayer?null:Math.round(Project.score(p,t));
     const status=current?'已在本任务':active?'正在负责 '+active.name:'空闲，可安排';
     return `<article class="assign-person ${current?'is-current':''}">
       ${avatar(isPlayer?{isPlayer:true,gender:c.player?.gender||state.setup?.gender||'男'}:p,'assign-portrait')}
       <div class="assign-info"><div class="assign-name"><strong>${esc(name)}</strong><span>${isPlayer?'产品负责人':'产品团队成员'}</span></div>
-      <p>${isPlayer?'亲自参与，结束当天自动推进':esc(p.school)+' · '+esc(p.major)}</p>
-      <div class="assign-facts">${isPlayer?'<span>推进 22 / 天</span><span>质量 88+</span>':`<span>CA <b>${Project.average(p.archetype.realAbilities)}</b></span><span>PA ${Project.average(p.development.caps)}</span>${p.mindset?.slacking?'<span class="assign-warning">今日产出降低</span>':''}`}</div>
+      <p>${isPlayer?'亲自参与，按模拟分钟持续推进':esc(p.school)+' · '+esc(p.major)}</p>
+      <div class="assign-facts">${isPlayer?'<span>独占时约 25 / 90分钟</span><span>质量 88+</span>':`<span>CA <b>${Project.average(p.archetype.realAbilities)}</b></span><span>PA ${Project.average(p.development.caps)}</span>${p.mindset?.slacking?'<span class="assign-warning">今日产出降低</span>':''}`}</div>
       <small class="assign-status ${current?'current':active?'busy':'free'}">${esc(status)}</small></div>
       <div class="assign-match">${isPlayer?'<strong>PM</strong>':`<strong>${score}<span>分</span></strong>`}<small>${isPlayer?'产品判断':'任务匹配'}</small></div>
-      <button class="assign-confirm" data-action="project-assign-seat" data-task-id="${taskId}" data-seat-id="${seatId}" data-target="${id}" ${disabled?'disabled':''}>${current?'已安排':c.ap<1?'精力不足':active?'调动至此':'指派'}${disabled?'':'<small>1 点行动力</small>'}</button>
+      <button class="assign-confirm" data-action="project-assign-seat" data-task-id="${taskId}" data-seat-id="${seatId}" data-target="${id}" ${disabled?'disabled':''}>${current?'已安排':active?'并行安排':'指派'}${disabled?'':'<small>不额外扣时</small>'}</button>
     </article>`;
   };
   modal('','','',{cls:'assign-modal-dialog',customContent:`<div class="assign-shell">
     <header class="assign-header"><div><span class="assign-eyebrow">产品团队席位 ${String(seatId).padStart(2,'0')}</span><h2>${esc(t.name)}</h2><p>这里只安排你直接带领的产品团队。研发、设计、数据、测试与运营需在任务卡中另行申请协作。</p></div><button class="assign-close" data-action="close" aria-label="关闭指派窗口">×</button></header>
-    <div class="assign-scroll"><div class="assign-section-title"><h3>亲自参与</h3><span>剩余行动力 ${c.ap} 点</span></div>${row(null,true)}
+    <div class="assign-scroll"><div class="assign-section-title"><h3>亲自参与</h3><span>可并行，按任务数分摊速度</span></div>${row(null,true)}
     <div class="assign-section-title"><h3>产品团队 <span>${members.length}</span></h3><span>按任务匹配度排序</span></div>
     <div class="assign-list">${members.length?members.map(p=>row(p)).join(''):'<div class="assign-empty">暂无已入职的实习生，可先安排自己或前往招聘。</div>'}</div></div>
-    <footer class="assign-footer"><span>调动成员会移出其原任务，请留意已有分工。</span><button class="secondary" data-action="close">取消</button></footer></div>`});
+    <footer class="assign-footer"><span>安排新任务保留原任务，并行任务共享该成员的工作时间。</span><button class="secondary" data-action="close">取消</button></footer></div>`});
 }
 
 function battleDeltaText(total){
@@ -116,10 +117,10 @@ function battleGateCard(c,pr){
   const b=Battle.ensure(c,pr),ready=Battle.prereqsDone(pr);
   if(b.status==='已解决')return `<section class="battle-gate is-done">
     <div class="battle-gate-icon">✓</div><div class="battle-gate-copy"><span>研发评审已通过</span><strong>方案已与研发对齐，可以进入需求文档与原型</strong><small>${esc(battleDeltaText(b.total))}</small></div>
-    <div class="battle-gate-score"><b>${b.results.length?Math.round(b.results.reduce((s,x)=>s+x.score,0)/b.results.length):'—'}</b><small>评审表现 · 研发关系 ${Math.round(c.spine?.rdRelation??60)}</small></div>
+    <button class="secondary" data-meeting="open-battle" data-project-id="${esc(pr.id)}">查看评审纪要 →</button><div class="battle-gate-score"><b>${b.results.length?Math.round(b.results.reduce((s,x)=>s+x.score,0)/b.results.length):'—'}</b><small>评审表现 · 研发关系 ${Math.round(c.spine?.rdRelation??60)}</small></div>
   </section>`;
   if(!ready)return `<section class="battle-gate is-locked">
-    <div class="battle-gate-icon">🔒</div><div class="battle-gate-copy"><span>主线关卡 · 研发评审</span><strong>完成前两项验收后，研发会对方案提出异议</strong><small>评审结果将改变原型工作量、交付质量与跨团队关系。</small></div>
+    <div class="battle-gate-icon">◇</div><div class="battle-gate-copy"><span>阶段节点 · 研发评审</span><strong>完成调研与竞品分析后解锁</strong><small>与研发对齐方案，再进入原型设计。</small></div>
   </section>`;
   const round=Battle.current(c,pr);
   return `<section class="battle-gate is-ready">
@@ -131,33 +132,14 @@ function battleGateCard(c,pr){
 function openBattleModal(){
   const c=state.career;Project.ensure(c,people);
   const pr=Project.findProject(c,'main',c.product?.id);
-  const b=Battle.open(c,pr),round=Battle.current(c,pr);
-  if(!round||b.status==='已解决')throw Error('研发评审已经结束。');
-  const members=people.filter(p=>p.state==='已入职');
-  const last=b.results[b.results.length-1];
-  modal('','','',{cls:'battle-modal-dialog',customContent:`<div class="battle-shell">
-    <header class="battle-head"><div><span>${esc(round.step)} · 研发评审</span><h2>${esc(round.title)}</h2><p>还剩 ${c.ap} 点行动力 · 本轮回应消耗 1 点</p></div><button class="assign-close" data-action="close" aria-label="关闭评审">×</button></header>
-    <div class="battle-body">
-      <div class="battle-speaker"><span class="battle-rd-avatar">研</span><div><strong>秦锋 <small>研发负责人</small></strong><p>${esc(round.objection)}</p></div></div>
-      ${last?`<div class="battle-last"><strong>上一轮：${esc(last.level)} · ${last.score} 分</strong><span>${esc(battleDeltaText(last.delta))}</span></div>`:''}
-      <label class="battle-helper"><span>带一名实习生参会 <small>能力与已识别特质会影响结果</small></span><select id="battle-helper"><option value="">独立参会</option>${members.map(p=>`<option value="${p.id}">${esc(p.name)} · CA ${Project.average(p.archetype.realAbilities)} · ${esc(p.archetype?.name||'')}</option>`).join('')}</select></label>
-      <div class="battle-options">${round.options.map((o,i)=>`<button class="battle-option" data-action="project-battle-resolve" data-strategy="${o.id}" ${c.ap<1?'disabled':''}><em>0${i+1}</em><span><strong>${esc(o.label)}</strong><small>${esc(o.desc)}</small></span><b>回应</b></button>`).join('')}</div>
-      <p class="battle-footnote">选择前不会显示数值结果。背景特质、参会成员能力和面试中识别的战力都会影响交锋。</p>
-    </div></div>`});
+  MeetingUI.openBattle(pr.id);
 }
 
 function openBattleReadyModal(pr){
   const battle=Battle.ensure(state.career,pr);
   if(!battle||battle.status==='已解决')return;
   battle.invited=true;
-  modal('','','',{cls:'battle-ready-dialog',customContent:`<div class="battle-ready-shell">
-    <span class="battle-ready-kicker">REQUIREMENT REVIEW · 已就绪</span>
-    <div class="battle-ready-icon">⚔</div>
-    <h2>研发需求评审现在开始</h2>
-    <p>用户调研与竞品分析已经完成。秦锋对技术可行性和排期提出了异议，需要你当场做出产品取舍。</p>
-    <div class="battle-ready-summary"><span>已完成前置任务 <b>2 / 2</b></span><span>评审轮次 <b>2 轮</b></span><span>每轮消耗 <b>1 点行动力</b></span></div>
-    <div class="battle-ready-actions"><button class="secondary" data-action="close">稍后处理</button><button class="primary" data-action="project-open-battle">进入需求评审 →</button></div>
-  </div>`});
+  MeetingUI.openBattle(pr.id,'invite');
 }
 
 function openStageReview(){
@@ -290,16 +272,9 @@ function handleProjectAction(a, d){
     }
     if(a === 'project-battle-resolve'){
       const helperId=document.getElementById('battle-helper')?.value||'';
-      const result=Battle.resolve(c,people,d.strategy,helperId);
+      Battle.resolve(c,people,d.strategy,helperId);
       persistCareer();
-      if(Battle.resolved(c,Project.findProject(c,'main',c.product?.id))){
-        document.getElementById('modal')?.close();
-        render();
-        toast(`研发评审结束：${result.level}。需求文档与原型已解锁。`);
-      }else{
-        openBattleModal();
-        toast(`本轮${result.level}，进入下一项异议。`);
-      }
+      MeetingUI.openBattle(Project.findProject(c,'main',c.product?.id).id,'result');
       return true;
     }
     if(a === 'project-stage-review'){
@@ -344,7 +319,7 @@ function handleProjectAction(a, d){
       Project.unlockSeat(c, d.taskId, d.seatId);
       render();
       persistCareer();
-      toast('已消耗 1 点行动力解锁产品团队席位！');
+      toast('已消耗 不额外扣时解锁产品团队席位！');
       return true;
     }
     if(a === 'project-request-collab'){
@@ -358,10 +333,11 @@ function handleProjectAction(a, d){
       return true;
     }
 
-    let message = '已更新项目安排。',battleJustReady=null;
+    let message = '已更新项目安排。',battleJustReady=null,deliveryResult=null;
     if(a === 'project-start'){
       Project.start(c, people, d.taskId);
       state.inspectProjectKind = d.taskId;
+      state.inspectProjectId=c.project.id;
       message = `成功接取支线「${Project.catalog[d.taskId]?.name || ''}」！请在右侧安排席位。`;
     }else if(a === 'project-select'){
       const selected = c.projects.find(p=>p.id===d.projectId)||Project.findProject(c,d.taskId,c.product?.id);
@@ -371,16 +347,31 @@ function handleProjectAction(a, d){
       state.inspectProjectId = selected.id;
     }else if(a === 'project-self'){
       Project.self(c, d.taskId);
-      message = '你亲自加班突击，大幅推进了任务进度并提升交付质量！';
+      message = '已安排亲自写方案，随工作时间完成后获得产出。';
     }else if(a === 'project-guide'){
       Project.guide(c, people, +d.id);
-      message = '指导完成！交付质量改善，该成员获得了实战能力经验。';
+      message = '已安排专业指导，完成后结算成长。';
+    }else if(a === 'project-check'){
+      WorkActivities.start(c,'check',{taskId:d.taskId,projectId:c.project.id,title:'深入检查 · '+Project.task(c,d.taskId).name});message='已安排深入检查，完成后可查看质量。';
     }else if(a === 'project-review'){
+      const before=window.OutcomeUI?.snapshot(c,people);
       message = Project.review(c, people, d.taskId);
+      const reviewed=Project.task(c,d.taskId);
+      if(before&&reviewed.status==='已验收')deliveryResult=OutcomeUI.delivery(c,people,before,reviewed);
       const pr=c.project,battle=pr?.kind==='main'?Battle.ensure(c,pr):null;
       if(battle&&Battle.ready(c,pr)&&!battle.invited)battleJustReady=pr;
     }else if(a === 'project-finish'){
+      const before=window.OutcomeUI?.snapshot(c,people);
       message = Project.finish(c, people);
+      if(before)deliveryResult=OutcomeUI.delivery(c,people,before,null);
+      if(deliveryResult){
+        document.getElementById('modal')?.close();render();persistCareer();
+        const project=c.project,product=(c.products||[]).find(p=>p.id===project.productId)||c.product;
+        OutcomeUI.show(deliveryResult,()=>{
+          if(project.launch)startProductLaunchReveal(project.launch,product);
+          else if(c.spine?.stage?.review?.pending)openStageReview();
+        });return true;
+      }
       if(c.project?.launch){
         document.getElementById('modal')?.close();render();persistCareer();
         startProductLaunchReveal(c.project.launch,c.product);toast(message);return true;
@@ -398,6 +389,7 @@ function handleProjectAction(a, d){
     document.getElementById('modal')?.close();
     render();
     persistCareer();
+    if(deliveryResult){OutcomeUI.show(deliveryResult,()=>{if(battleJustReady){openBattleReadyModal(battleJustReady);persistCareer();}});return true;}
     toast(message);
     if(battleJustReady){openBattleReadyModal(battleJustReady);persistCareer();}
   }catch(error){
@@ -474,6 +466,7 @@ function startProductLaunchReveal(report,product){
     if(!card||!number)return;
     card.classList.remove('is-pending');card.classList.add('is-counting');
     const target=Math.max(0,Math.round(Number(values[index])||0));
+    const visual=document.querySelector(`[data-launch-visual="${index}"]`);
     const status=document.querySelector('.launch-status');
     if(status)status.innerHTML=`<i></i>正在揭晓 ${index+1} / 4`;
     let started;
@@ -481,7 +474,13 @@ function startProductLaunchReveal(report,product){
       if(!valid())return;
       started??=now;
       const progress=reduced?1:Math.min(1,(now-started)/1450);
-      number.textContent=Math.floor(target*(1-Math.pow(1-progress,3))).toLocaleString();
+      const amount=Math.floor(target*(1-Math.pow(1-progress,3)));
+      number.textContent=amount.toLocaleString();
+      if(visual){
+        visual.style.setProperty('--launch-rate',`${Math.max(0,Math.min(100,amount))}%`);
+        visual.classList.add('has-data');
+        visual.querySelector('[data-launch-chart-value]').textContent=`${amount}%`;
+      }
       if(progress<1){requestAnimationFrame(frame);return;}
       number.textContent=target.toLocaleString();
       card.classList.remove('is-counting');card.classList.add('is-revealed');
@@ -497,13 +496,22 @@ function startProductLaunchReveal(report,product){
 function openProductLaunch(report,product){
   const reveal=getLaunchReveal(report,product),complete=reveal.done||reveal.step>=5;
   const metrics=[['首周试用者',report.users,' 人'],['激活率',report.activation,'%'],['7 日留存',report.retention,'%'],['满意度',report.satisfaction,' / 100']];
-  const metric=([label,value,unit],index)=>`<div data-launch-metric="${index}" class="launch-metric ${reveal.step>index?'is-revealed':'is-pending'}"><span>${label}</span><em class="launch-metric-seq">0${index+1}</em><strong class="launch-number"><b data-launch-number>${reveal.step>index?Number(value).toLocaleString():'0'}</b><small>${unit}</small></strong><strong class="launch-metric-wait">数据回流中</strong></div>`;
+  const icons=['<circle cx="12" cy="8" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3Z"/>','<path d="m5 3 14 10-7 1-3 7Z"/><path d="m14 15 5 6"/>','<path d="M13 2v9h9A9 9 0 0 0 13 2Z"/><path d="M9 5a9 9 0 1 0 10 10H9Z"/>','<path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z"/>'];
+  const hints=['首周体验样本','完成首次关键体验','一周后仍在使用','用户体验评分'];
+  const metric=([label,value,unit],index)=>`<div data-launch-metric="${index}" class="launch-metric launch-kpi-${index} ${reveal.step>index?'is-revealed':'is-pending'}"><i class="launch-kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${icons[index]}</svg></i><span>${label}</span><strong class="launch-number"><b data-launch-number>${reveal.step>index?Number(value).toLocaleString():'0'}</b><small>${unit}</small></strong><strong class="launch-metric-wait">数据回流中</strong><small class="launch-kpi-hint">${hints[index]}</small></div>`;
   const diagnosis=complete&&report.diagnosis?`<section class="launch-diagnosis"><span>下一步优先处理</span><strong>${esc(report.diagnosis.title)}</strong><p>${esc(report.diagnosis.detail)}</p></section>`:'';
   const orgImpact=complete&&report.organizationImpact?`<section class="launch-org-impact"><div><span>TEAM IMPACT</span><strong>${esc(report.organizationImpact.label)}</strong></div><div><b>${report.organizationImpact.valueDelta>=0?'+':''}${report.organizationImpact.valueDelta}<small>用户价值</small></b><b>${report.organizationImpact.reliabilityDelta>=0?'+':''}${report.organizationImpact.reliabilityDelta}<small>可靠性</small></b><b>${report.organizationImpact.growthDelta>=0?'+':''}${report.organizationImpact.growthDelta}<small>增长势能</small></b></div></section>`:'';
+  const paid=window.ProductRevenue?.quote(product,state.career.day);
+  const commerce=complete&&paid?`<section class="launch-diagnosis"><span>商业化已开启</span><strong>付费转化率 ${paid.conversion.toFixed(1)}% · 平均付费 ¥20</strong><p>活跃用户越多、产品质量与满意度越高，持续收入越多。回到办公室，看团队头顶的真实到账。</p></section>`:'';
   const progress=complete?'全部数据已揭晓':'上线成功 · 等待数据揭晓';
-  const feedback=complete?`<section class="launch-feedback"><h3>来自用户的声音</h3>${report.feedback.map((x,i)=>`<article><b>${['用户评价','使用反馈','边界提醒'][i]}</b><p>“${esc(x)}”</p></article>`).join('')}</section>`:`<section class="launch-feedback launch-feedback-pending"><div class="launch-signal"><i></i><i></i><i></i></div><h3>用户声音正在汇总</h3><p>真实反馈马上抵达。先别眨眼，下一项数据正在刷新。</p></section>`;
+  const feedback=complete?`<section class="launch-feedback"><h3>来自用户的声音 <small>${report.feedback.length} 条反馈</small></h3><div class="launch-voices">${report.feedback.map((x,i)=>`<article><b><i aria-hidden="true">0${i+1}</i>${['用户评价','使用反馈','边界提醒'][i]||'用户反馈'}</b><p>“${esc(x)}”</p></article>`).join('')}</div></section>`:'';
+  const bars=[{index:1,name:'首次价值',label:'激活率',note:'完成首次关键体验的用户比例',value:report.activation},{index:2,name:'持续使用',label:'7 日留存',note:'一周后仍在使用的用户比例',value:report.retention}];
+  const chart=`<section class="launch-performance launch-data-panel"><header><h3>首周用户表现</h3><span>激活与留存 · 独立指标</span></header><div class="launch-chart">${bars.map(x=>{const shown=reveal.step>x.index;return `<div class="launch-chart-row ${shown?'has-data':''}" data-launch-visual="${x.index}" style="--launch-rate:${shown?Math.max(0,Math.min(100,x.value)):0}%"><div class="launch-chart-label"><span>${x.name}<small>${x.label}</small></span><b data-launch-chart-value>${shown?x.value+'%':'等待揭晓'}</b></div><div class="launch-chart-track"><i></i></div><p>${x.note}</p></div>`}).join('')}<div class="launch-chart-scale" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div><p class="launch-chart-note">两项指标均以 0—100% 展示；分别反映首次体验与持续使用。</p></section>`;
+  const brief=complete?`<div class="launch-brief-summary"><span>首周触达</span><p><b>${Number(report.users).toLocaleString()}</b> 位试用者已体验产品，<br>用户满意度 <strong>${report.satisfaction}</strong> / 100。</p></div>${diagnosis}`:`<div class="launch-feedback-pending"><div class="launch-signal" aria-hidden="true">${'<i></i>'.repeat(9)}</div><h4>正在形成第一份答卷</h4><p>指标将逐项揭晓。全部回流后，在这里查看结果与下一步方向。</p></div>`;
+  const supporting=complete?`<details class="launch-more"><summary><span>用户声音 <b>${report.feedback.length}</b> <i>·</i> 协作贡献 <i>·</i> 商业化</span><small><span class="launch-expand-label">展开详情</span><span class="launch-collapse-label">收起详情</span></small></summary><div class="launch-supporting">${feedback}<div class="launch-support-grid">${orgImpact}${commerce}</div></div></details>`:'';
   const footer=complete?`<span>${report.satisfaction>=75?'用户愿意留下，是你做对产品取舍的证据。':'上线不是终点；把反馈转成下一轮更好的判断。'}</span><button class="primary" data-action="project-launch-close">查看项目复盘 →</button>`:`<span>${progress}</span><button class="secondary launch-skip" data-action="project-launch-skip">跳过揭晓</button>`;
-  modal('','', '',{cls:'product-launch-dialog',customContent:`<div class="product-launch ${complete?'launch-complete':'launch-revealing'}"><header><span>PRODUCT LAUNCH · ${esc(report.version)}</span><div class="launch-status" role="status"><i></i>${progress}</div><h2>${esc(product.name)} 已上线</h2><p>${complete?`第 ${report.day} 个工作日 · 这是用户对你定义的产品给出的第一份答卷。`:'首批用户正在使用产品，数据从真实场景中回流。'}</p></header><div class="launch-reveal-track"><i style="width:${complete?100:0}%"></i></div><section class="launch-metrics">${metrics.map(metric).join('')}</section>${orgImpact}${feedback}${diagnosis}<footer>${footer}</footer></div>`});
+  const frame=`<svg class="launch-report-frame" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true"><path d="M28 2H1172L1198 28V772L1172 798H28L2 772V28Z"/><path d="M34 10H1166L1190 34V766L1166 790H34L10 766V34Z"/><path class="launch-frame-light" d="M12 70V36L38 12H180M1020 12H1162L1188 36V70M12 730V764L38 788H140M1060 788H1162L1188 764V730"/></svg>`;
+  modal('','', '',{cls:'product-launch-dialog',customContent:`${frame}<div class="product-launch launch-report ${complete?'launch-complete':'launch-revealing'}"><header class="launch-report-head"><h2>产品上线 <span>PRODUCT LAUNCH</span></h2><div class="launch-status" role="status" aria-live="polite"><i></i>${progress}</div></header><div class="launch-report-scroll" tabindex="0" role="region" aria-label="上线数据与用户反馈"><div class="launch-scope launch-data-panel"><div><h3>${esc(product.name)}</h3><span>${esc(report.version)}</span></div><small>第 ${report.day} 个工作日 <i>·</i> 上线首周报告</small></div><div class="launch-reveal-track"><i style="width:${complete?100:Math.min(100,reveal.step*25)}%"></i></div><section class="launch-metrics" aria-label="上线核心指标">${metrics.map(metric).join('')}</section><div class="launch-primary-grid">${chart}<aside class="launch-brief launch-data-panel"><h3>上线简报</h3>${brief}<span class="launch-brief-watermark" aria-hidden="true">LAUNCH BRIEF</span></aside></div>${supporting}</div><footer>${footer}</footer></div>`});
 }
 
 function projectsPage(){
@@ -531,6 +539,8 @@ function projectsPage(){
   const defaultProject=activeProductProjects.at(-1)||productProjects.at(-1);
   let curProj=productProjects.find(p=>p.id===state.inspectProjectId)
     ||productProjects.find(p=>p.kind===state.inspectProjectKind)||defaultProject;
+  const selectedSide=(c.projects||[]).find(p=>p.id===state.inspectProjectId&&!Project.catalog[p.kind]?.required);
+  if(selectedSide)curProj=selectedSide;
   let viewKind=curProj?.kind||'main';
   if(curProj){
     c.project = curProj;
@@ -549,6 +559,17 @@ function projectsPage(){
     </button>
   `;
 
+  const quickActionsHtml=`    <div class="project-quick-actions">
+
+      <div class="row">
+        ${Project.canCreateProduct(c)
+          ?'<button class="primary" data-action="project-open-product-composer">＋ 新建产品项目</button>'
+          :'<button class="secondary project-new-locked" data-action="project-new-locked" title="完成当前产品 V1.0 正式上线后解锁"><span>＋ 新建产品项目</span><small>完成当前产品 V1.0 后解锁</small></button>'}
+        <button class="secondary" data-page="orgchart" data-company-tab="team">查看团队成员</button>
+        ${window.TasksUI?'<button class="secondary" data-task-action="project-options">探索专项项目</button>':''}
+      </div>
+    </div>`;
+
   // ===== 左侧：项目池与接取切换列表 =====
   const sidebarHtml = `
   <aside class="project-sidebar panel">
@@ -559,7 +580,7 @@ function projectsPage(){
           <span class="ps-count">${filteredUnits.length} 个</span>
         </h3>
       </div>
-      <span class="ps-ap-tag">⚡ 行动力 ${c.ap}/${c.maxAp||6}</span>
+      <span class="ps-ap-tag">◷ 工作时间制</span>
     </div>
 
     <div class="pool-filter-bar" role="tablist">
@@ -576,7 +597,7 @@ function projectsPage(){
       ` : filteredUnits.map(item => {
         const pr=item.current,cardProduct=item.product,spec={...Project.catalog[pr?.kind||'main'],name:cardProduct.name,description:`${cardProduct.category.name} · ${cardProduct.topic?.name||cardProduct.job.name} · 面向${cardProduct.audience.name}`};
         const phaseSpec = Project.catalog[pr?.kind||'main'] || spec;
-        const isSelected = cardProduct.id===product.id;
+        const isSelected = !selectedSide&&cardProduct.id===product.id;
         const acceptedCount = pr ? pr.tasks.filter(t => t.status === '已验收').length : 0;
         const totalCount = pr?.tasks.length||0;
         const progressPercent = pr ? Math.round((acceptedCount / totalCount) * 100) : 0;
@@ -630,14 +651,15 @@ function projectsPage(){
         </article>
         `;
       }).join('')}
+      ${(c.projects||[]).filter(p=>!Project.catalog[p.kind]?.required).map(pr=>`<article class="project-nav-card ${curProj?.id===pr.id?'active':''}"><h4>${esc(pr.name)}</h4><small>${pr.settled?'已结项':'专项项目 · 待推进'}</small><button class="secondary" data-action="project-inspect" data-project-id="${pr.id}" data-kind="${pr.kind}">查看项目 →</button></article>`).join('')}
     </div>
 
   </aside>
   `;
 
-  const phaseNavHtml=productProjects.length>1?`<nav class="product-phase-nav" aria-label="项目阶段">
-    <span>项目阶段</span>
-    ${productProjects.map(pr=>`<button class="${pr.id===curProj?.id?'active':''}" data-action="project-inspect" data-project-id="${pr.id}" data-kind="${pr.kind}">${pr.settled?'✓ ':''}${esc(phaseLabels[pr.kind]||pr.name)}</button>`).join('')}
+  const phaseNavHtml=!selectedSide&&productProjects.length?`<nav class="product-phase-nav" aria-label="项目阶段">
+    <span class="phase-heading">◇ 项目阶段</span>
+    ${productProjects.map(pr=>`<button class="${pr.id===curProj?.id?'active':''} ${pr.settled?'phase-complete':''}" data-action="project-inspect" data-project-id="${pr.id}" data-kind="${pr.kind}" aria-label="${pr.settled?'✓ ':''}${esc(phaseLabels[pr.kind]||pr.name)}"><i aria-hidden="true">${pr.settled?'✓':pr.id===curProj?.id?'●':'○'}</i>${esc(phaseLabels[pr.kind]||pr.name)}</button>`).join('')}
   </nav>`:'';
 
   // ===== 右侧：项目进度与任务看板 =====
@@ -647,35 +669,13 @@ function projectsPage(){
     // 场景 1：进行中的项目看板
     const acceptedCount = curProj.tasks.filter(t => t.status === '已验收').length;
     const totalCount = curProj.tasks.length;
-    const progressPercent = Math.round((acceptedCount / totalCount) * 100);
-    const isOverdue = c.day > curProj.dueDay;
     const canFinish = (acceptedCount === totalCount);
 
     rightPanelHtml = `
     <main class="project-main-panel compact-project-panel panel">
       ${phaseNavHtml}
-      <!-- 紧凑项目概览：只保留名称、期限、进度和当前可执行动作 -->
-      <div class="project-hero compact-project-hero ${curSpec.required ? 'main-hero' : 'side-hero'}">
-        <div class="pdh-left">
-          <div class="pdh-tag-row">
-            ${isOverdue
-              ? `<span class="proj-badge risk">逾期 ${c.day - curProj.dueDay} 天</span>`
-              : `<span class="proj-badge ok">剩 ${curProj.dueDay - c.day + 1} 天</span>`
-            }
-            <span class="project-compact-meta">第 ${curProj.dueDay} 天截止 · ¥${curSpec.base}+绩效</span>
-          </div>
-          <h2 class="pdh-title">${esc(curProj.name)}</h2>
-        </div>
-        <div class="project-compact-progress">
-          <div><span>已验收 ${acceptedCount}/${totalCount}</span><strong>${progressPercent}%</strong></div>
-          <div class="project-meter"><i style="width:${progressPercent}%"></i></div>
-        </div>
-        ${canFinish?projectButton('结项复盘', 'finish', '', false, 'primary compact-finish-btn'):''}
-      </div>
 
-      ${battleGateCard(c,curProj)}
-
-      <div class="project-tasks-header row between"><h3>任务 <span>${acceptedCount}/${totalCount}</span></h3><small>安排成员后，结束当天自动推进</small></div>
+      <div class="project-tasks-header row between"><h3><i aria-hidden="true">▤</i> 任务 <span>${acceptedCount}/${totalCount}</span></h3><div class="row"><small>安排成员后，随工作时钟推进 · 多任务分摊速度</small>${canFinish?projectButton('结项复盘', 'finish', '', false, 'primary compact-finish-btn'):''}</div></div>
 
       <!-- 任务卡片网格 -->
       <div class="project-tasks-grid compact-task-grid">
@@ -705,8 +705,8 @@ function projectsPage(){
                   ${collaborationRows.length?collaborationRows.map(row=>{
                     const confirmed=row.status==='已确认',pending=row.status==='协调中',frozen=['待验收','已验收'].includes(t.status);
                     const action=confirmed?'':pending
-                      ?`<button data-action="project-escalate-collab" data-task-id="${t.id}" data-family="${row.id}" ${frozen||c.ap<1?'disabled':''}>升级协调 · 1点</button>`
-                      :`<button data-action="project-request-collab" data-task-id="${t.id}" data-family="${row.id}" ${frozen||c.ap<1?'disabled':''}>申请 · 1点</button>`;
+                      ?`<button data-action="project-escalate-collab" data-task-id="${t.id}" data-family="${row.id}" ${frozen||''}>升级协调</button>`
+                      :`<button data-action="project-request-collab" data-task-id="${t.id}" data-family="${row.id}" ${frozen||''}>申请</button>`;
                     const status=confirmed?'已确认':pending?`第 ${row.readyDay} 日到位`:'待申请';
                     return `<div class="ptc-collab-row ${confirmed?'confirmed':pending?'pending':'unrequested'}"><i>${confirmed?'✓':pending?'…':'○'}</i><span><strong>${esc(row.label)}</strong></span><b>${status}</b>${action}</div>`;
                   }).join(''):'<div class="ptc-collab-empty">本阶段由产品团队独立完成</div>'}
@@ -746,7 +746,8 @@ function projectsPage(){
             <!-- 直属产品团队推进区 -->
             <div class="ptc-seats-container">
               <div class="ptc-seats-header row between">
-                <span class="ptc-seats-title">执行成员 ${assignedCount}/${unlockedCount}</span>
+                <span class="ptc-seats-title"><i aria-hidden="true">♙</i> 执行成员 <b>${assignedCount}/${unlockedCount}</b></span>
+                ${running&&seats.some(s=>s.unlocked&&s.assignee===null)?`<button class="project-add-member" data-action="project-open-assign-modal" data-task-id="${t.id}" data-seat-id="${seats.find(s=>s.unlocked&&s.assignee===null).id}">＋ 添加成员</button>`:''}
               </div>
 
               <div class="ptc-seats-grid">
@@ -754,10 +755,10 @@ function projectsPage(){
                   if (!seat.unlocked) {
                     // 未解锁席位
                     return `
-                    <div class="ptc-seat-box locked ${!unlocked ? 'disabled' : ''}" ${unlocked?`data-action="project-unlock-seat" data-task-id="${t.id}" data-seat-id="${seat.id}"`:''} title="${unlocked?'点击消耗 1 点行动力解锁产品团队席位':'任务尚未解锁'}">
-                      <span class="seat-icon">🔒</span>
+                    <div class="ptc-seat-box locked ${!unlocked ? 'disabled' : ''}" ${unlocked?`data-action="project-unlock-seat" data-task-id="${t.id}" data-seat-id="${seat.id}"`:''} title="${unlocked?'点击消耗 不额外扣时解锁产品团队席位':'任务尚未解锁'}">
+                      <span class="seat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="5.5" y="10" width="13" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2.5"/></svg></span>
                       <span class="seat-name">席位 0${seat.id}</span>
-                      <small class="seat-hint">解锁 · 1点</small>
+                      <small class="seat-hint">解锁更多成员位</small>
                     </div>
                     `;
                   }
@@ -766,7 +767,7 @@ function projectsPage(){
                     // 已解锁但为空
                     return `
                     <div class="ptc-seat-box empty ${!unlocked || ['待验收','已验收'].includes(t.status) ? 'disabled' : ''}" ${unlocked&&!['待验收','已验收'].includes(t.status)?`data-action="project-open-assign-modal" data-task-id="${t.id}" data-seat-id="${seat.id}"`:''} title="${unlocked?'点击安排成员（包括自己）推进该任务':'任务尚未解锁'}">
-                      <span class="seat-icon">➕</span>
+                      <span class="seat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14"/></svg></span>
                       <span class="seat-name">席位 0${seat.id}</span>
                       <small class="seat-hint">安排成员</small>
                     </div>
@@ -819,7 +820,7 @@ function projectsPage(){
             <!-- 工作量进度条 -->
             <div class="ptc-meter-wrap">
               <div class="row between" style="font-size:11px;color:#607c9b;margin-bottom:4px">
-                <span>交付进度 ${t.progress}/${t.effort}</span>
+                <span>交付进度 ${Number(Number(t.progress).toFixed(1))}/${t.effort}</span>
                 <strong>${taskProgress}%</strong>
               </div>
               <div class="project-meter"><i style="width:${taskProgress}%"></i></div>
@@ -827,16 +828,19 @@ function projectsPage(){
 
             <!-- 操作按钮工具栏 -->
             <div class="ptc-actions">
-              ${running ? projectButton('加班突击 · 2点', 'self', t.id, c.ap < 2, 'secondary') : ''}
+              ${running ? projectButton(t.reviews?'亲自返工 · 90分钟':'亲自写方案 · 90分钟', 'self', t.id, false, 'secondary') : ''}
               ${guideIntern && t.status === '进行中' ? `
-                <button class="secondary" data-action="project-guide" data-id="${guideIntern.id}" ${c.ap < 1 || guideIntern.development?.guidedDay === c.day ? 'disabled' : ''}>
-                  ${guideIntern.development?.guidedDay === c.day ? '今日已指导' : '指导实习生 · 1点'}
+                <button class="secondary" data-action="project-guide" data-id="${guideIntern.id}" ${guideIntern.development?.guidedDay === c.day ? 'disabled' : ''}>
+                  ${guideIntern.development?.guidedDay === c.day ? '今日已指导' : '指导实习生'}
                 </button>
               ` : ''}
-              ${t.status === '待验收' ? projectButton('评审验收 · 1点', 'review', t.id, c.ap < 1, 'primary') : ''}
+              ${t.status === '待验收' ? projectButton('深入检查 · 30分钟','check',t.id,false,'secondary') : ''}
+              ${t.inspection?`<small>检查质量：${t.inspection.quality} 分</small>`:''}
+              ${t.status === '待验收' ? projectButton('确认验收 · 免费', 'review', t.id, false, 'primary') : ''}
             </div>
             `}
           </article>
+          ${idx===1?battleGateCard(c,curProj):''}
           `;
         }).join('')}
       </div>
@@ -901,7 +905,7 @@ function projectsPage(){
           <button class="primary puh-launch-btn" data-action="project-start" data-task-id="${viewKind}">
             🚀 立即接取「${esc(curSpec.name)}」并启动排期
           </button>
-          <p class="puh-launch-hint">接取后将自动加入项目列表，与主线并行推进，共享每日行动力。</p>
+          <p class="puh-launch-hint">接取后将自动加入项目列表，与主线并行推进，共享成员工作时间。</p>
         </div>
       </div>
     </main>
@@ -910,7 +914,7 @@ function projectsPage(){
     // 场景 3：已完成结项复盘档案
     const stage=c.spine?.stage,stageReview=stage?.review;
     const stageProductId=stage?.productId||c.product?.id;
-    const canContinueLifecycle=!unitSettled&&curProj?.settled&&stageReview?.pending&&stageProductId===product.id;
+    const canContinueLifecycle=curSpec.required&&!unitSettled&&curProj?.settled&&stageReview?.pending&&stageProductId===product.id;
     const nextStepLabel=!stageReview?.summarySeen?'查看阶段复盘':!product.iteration?'选择 V1.0 改进路线':Math.max(0,(stageReview?.rewardSlots||0)-(stageReview?.chosen||[]).length)?'领取阶段奖励':'启动 V1.0 正式版';
     const finishedPhase=phaseLabels[curProj.kind]||'当前阶段';
     const lifecycleNext=canContinueLifecycle?`<section class="project-lifecycle-next"><div><span>NEXT STEP · 产品仍待推进</span><strong>${esc(finishedPhase)}已完成，确认结算后继续</strong><p>${curSpec.recovery?'整改已经通过，确认结果后会自动创建 V1.0 正式上线项目。':'当前的 100% 只是本阶段验收进度，完成复盘后继续产品生命周期。'}</p></div><button class="primary" data-action="project-stage-review">${nextStepLabel} →</button></section>`:'';
@@ -960,21 +964,11 @@ function projectsPage(){
 
   return `
   <div class="project-page-wrap">
-    <div class="row between heading">
-      <div>
-        <h1>项目</h1>
-      </div>
-      <div class="row">
-        ${Project.canCreateProduct(c)
-          ?'<button class="primary" data-action="project-open-product-composer">＋ 新建产品项目</button>'
-          :'<button class="secondary project-new-locked" data-action="project-new-locked" title="完成当前产品 V1.0 正式上线后解锁"><span>＋ 新建产品项目</span><small>完成当前产品 V1.0 后解锁</small></button>'}
-        <button class="secondary" data-page="team">查看团队成员</button>
-      </div>
-    </div>
+
 
     ${stageReviewBanner}
     <div class="project-workspace">
-      ${sidebarHtml}
+      <div class="project-sidebar-column">${quickActionsHtml}${sidebarHtml}</div>
       ${rightPanelHtml}
     </div>
   </div>

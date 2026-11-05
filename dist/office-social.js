@@ -4,11 +4,32 @@
   const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const clamp=(value,fallback)=>Number.isFinite(value)?Math.max(0,Math.min(100,value)):fallback;
   const member=(c,people,ref)=>root.Office.roster(c,people).find(m=>m.ref===ref);
-  function relationship(c,ref){
+  const hashSeed=str=>{let h=0;for(let i=0;i<String(str).length;i++)h=(h*31+String(str).charCodeAt(i))|0;return Math.abs(h);};
+  // 初始工作信任：分类基线 + 部门/职级/性格修正 + 确定性随机扰动（docs/social-relationship-algorithm-design.md §3.0）
+  function initialTrust(c,people,ref){
+    const m=member(c,people,ref);
+    if(!m)return 45;
+    let trust=m.kind==='intern'?58:45;
+    try{
+      const comm=m.person?.attributes?.work?.['沟通影响'];
+      if(Number.isFinite(comm))trust+=comm>=65?3:comm<=35?-3:0;
+      if(m.kind!=='intern'){
+        const node=root.OrgChart?.nodes?.(c,people).find(n=>n.ref===ref&&n.unitId);
+        if(node){
+          if(node.kind==='unit')trust-=3; // 对方是团队/部门负责人，职级距离感
+          const playerUnit=root.OrgChart.playerUnitId?.(c);
+          if(node.unitId===playerUnit)trust+=5;else if(!node.onPlayerPath)trust-=5;
+        }
+      }
+    }catch(e){}
+    trust+=hashSeed(ref)%7-3;
+    return Math.max(0,Math.min(100,trust));
+  }
+  function relationship(c,ref,people=root.people||[]){
     const saved=c.office?.social?.relationships?.[ref];
     return {affection:clamp(saved?.affection,20),
       // Boss trust has one source of truth in the existing career system.
-      trust:ref==='npc:boss'?clamp(c.spine?.boss?.trust,50):clamp(saved?.trust,50),
+      trust:ref==='npc:boss'?clamp(c.spine?.boss?.trust,50):clamp(saved?.trust,initialTrust(c,people,ref)),
       lastGreetingDay:Number.isInteger(saved?.lastGreetingDay)?saved.lastGreetingDay:null,
       completedDays:{...(saved?.completedDays||{})},
       history:Array.isArray(saved?.history)?saved.history.slice(0,20):[]};
@@ -32,7 +53,7 @@
     const person=member(c,people,ref);
     if(!person||ref==='player')throw Error('请选择仍在公司的成员');
     const day=c.day;if(!Number.isInteger(day)||day<1)throw Error('当前游戏日期无效');
-    const record=relationship(c,ref);
+    const record=relationship(c,ref,people);
     const line=`${person.name}，你好！今天过得怎么样？`;
     if(record.lastGreetingDay===day)return {changed:false,delta:0,spent:0,line,reply:'“又见面啦！”对方笑着回应，和你寒暄了几句。'};
     const before=record.affection;record.affection=Math.min(100,before+1);record.lastGreetingDay=day;
@@ -47,12 +68,12 @@
     return {changed:true,delta,reply,line,spent:0};
   }
 
-  const KINDS={greet:{label:'打招呼',affection:1,pressure:0,cost:0},chat:{label:'聊两句',affection:3,pressure:-1,cost:1},
-    advice:{label:'请教问题',affection:2,pressure:0,cost:1},drink:{label:'邀请喝一杯',affection:4,pressure:-3,cost:1},
-    guide:{label:'一对一指导',affection:3,pressure:0,cost:1,internOnly:true},
-    holdHands:{label:'牵手',affection:3,pressure:0,cost:1,internOnly:true,threshold:45},
-    hug:{label:'拥抱',affection:4,pressure:-1,cost:1,internOnly:true,threshold:65},
-    kiss:{label:'亲吻',affection:5,pressure:0,cost:1,internOnly:true,threshold:85}};
+  const KINDS={greet:{label:'打招呼',affection:1,pressure:0,cost:0},chat:{label:'聊两句',affection:3,pressure:-1,cost:0},
+    advice:{label:'请教问题',affection:2,pressure:0,cost:0},drink:{label:'邀请喝一杯',affection:4,pressure:-3,cost:0},
+    guide:{label:'一对一指导',affection:3,pressure:0,cost:0,internOnly:true},
+    holdHands:{label:'牵手',affection:3,pressure:0,cost:0,internOnly:true,threshold:45},
+    hug:{label:'拥抱',affection:4,pressure:-1,cost:0,internOnly:true,threshold:65},
+    kiss:{label:'亲吻',affection:5,pressure:0,cost:0,internOnly:true,threshold:85}};
   const TOPICS={
     greet:[{id:'hello',label:'走过去打个招呼',line:'你好，今天过得怎么样？'}],
     chat:[{id:'recent',label:'聊聊近况',line:'最近工作怎么样？有没有什么新鲜事？'},
@@ -81,7 +102,7 @@
     const person=member(c,people,ref),config=KINDS[kind];
     if(!person||ref==='player'||!config)return '请选择仍在公司的成员';
     if(kind!=='greet'&&!kindsFor(person).includes(kind))return config.internOnly?'这项互动仅对我带教的实习生开放':'请教用于同事交流；对实习生请选择指导';
-    const record=relationship(c,ref);
+    const record=relationship(c,ref,people);
     if(config.threshold&&record.affection<config.threshold)return `好感度达到 ${config.threshold} 后解锁${config.label}`;
     if(config.threshold&&person.person.socialPreferences?.[kind]===false)return '对方暂不愿意进行这项互动';
     if(kind!=='greet'&&record.completedDays[kind]===c.day)return '今天已经进行过这类互动，明天再来吧';
@@ -90,7 +111,6 @@
       if(person.person.development.guidedDay===c.day)return '今天已经指导过这位实习生';
       if(topicId&&person.person.archetype?.realAbilities?.[topicId]>=person.person.development.caps[topicId])return '该方向已达到成长上限，请选择其他方向';
     }
-    if(config.cost&&(!Number.isFinite(c.ap)||c.ap<config.cost))return `需要 ${config.cost} 点行动力`;
     return '';
   }
   function professionalAdvice(person){
@@ -113,7 +133,7 @@
     if(!person||ref==='player'||!config||!topic)throw Error('这项互动已不可用');
     const blocked=actionReason(c,people,ref,kind,topicId);if(blocked)throw Error(blocked);
     if(kind==='greet')return settleGreeting(c,people,ref);
-    const record=relationship(c,ref),day=c.day;
+    const record=relationship(c,ref,people),day=c.day;
     if(!Number.isInteger(day)||day<1)throw Error('当前游戏日期无效');
     let reply,growth;
     if(kind==='advice')reply=topicId==='professional'?professionalAdvice(person):'先把一个完整的小项目做扎实：明确目标、记录取舍、主动反馈，再复盘哪些判断真正有效。';
@@ -128,7 +148,7 @@
     const before=record.affection;record.affection=Math.min(100,before+config.affection);record.completedDays[kind]=day;
     const pressureBefore=Number.isFinite(c.spine?.pressure)?c.spine.pressure:null;
     if(kind==='guide')growth=root.Project.coach(c,people,person.person.id,topicId);
-    else root.Career.spend(c,config.cost);
+    else if(config.cost)root.Career.spend(c,config.cost);
     if(pressureBefore!==null)c.spine.pressure=clamp(pressureBefore+config.pressure,pressureBefore);
     const outcome={changed:true,delta:record.affection-before,pressureDelta:pressureBefore===null?0:c.spine.pressure-pressureBefore,
       spent:config.cost,reply,line:topic.line,advice:kind==='advice'?reply:null,growth,emote:config.threshold?kind:null};
@@ -138,9 +158,9 @@
     root.Office.ensure(c,people);c.office.social??={version:1,relationships:{}};c.office.social.relationships??={};c.office.social.relationships[ref]=record;
     return outcome;
   }
-  let owner=null,host=null,card=null,targetRef=null,result=null,statusKey='',category=null,banner=null,bannerKey='';
+  let quick=false,owner=null,host=null,card=null,targetRef=null,result=null,statusKey='',category=null,banner=null,bannerKey='';
   function close(restoreFocus=true){
-    const previous=targetRef;targetRef=null;result=null;statusKey='';category=null;
+    const previous=targetRef;quick=false;targetRef=null;result=null;statusKey='';category=null;
     if(card){card.hidden=true;card.innerHTML='';}
     if(restoreFocus&&previous){
       const hit=[...(host?.querySelectorAll('[data-office="actor-select"]')||[])].find(el=>el.dataset.ref===previous);
@@ -158,7 +178,8 @@
     });
     if(targetRef)render();
   }
-  function show(ref){
+  function show(ref,compact=false){
+    quick=compact;
     if(!host?.isConnected||!member(owner,root.people,ref))return;
     targetRef=ref;result=null;statusKey='';category=null;
     const active=root.OfficeActor?.interaction();if(active?.ref===ref)result=active.result;
@@ -168,24 +189,72 @@
   const button=(action,text,attrs='')=>`<button type="button" data-office="social-${action}" ${attrs}>${text}</button>`;
   function render(){
     const person=member(owner,root.people,targetRef);if(!person){close(false);return;}
+    card.classList.toggle('office-quick-menu',quick);card.style.left='';card.style.top='';
+    if(quick){renderQuick(person);return;}
+    card.style.width='';card.style.height='';card.style.maxHeight='';
     const self=targetRef==='player',intern=person.kind==='intern',r=relationship(owner,targetRef),loc=root.Office.locate(owner,targetRef);
+    const level=intern?root.Project.levelStatus(person.person):null;
     const portrait=root.avatar?root.avatar({...person.person,isPlayer:self},'office-avatar'):`<span class="office-initial">${E(person.name.slice(-2))}</span>`;
     card.hidden=false;
     card.innerHTML=`<div class="office-social-heading"><span>${self?'我的日常':intern?'我与实习生 · 带教与陪伴':'我与同事 · 职场交流'}</span>${button('close','×','aria-label="关闭人物互动"')}</div>
       <div class="office-social-person">${portrait}<div><h2>${E(person.name)}${self?' · 我':''}</h2><p>${E(person.role)}</p><p>${E(person.department)}</p></div></div>
       <p class="office-social-status" data-social-status></p>
       ${self?'':`<div class="office-social-metrics"><div><span>好感度</span><strong>${r.affection}<small> / 100</small></strong><small>${label(r.affection)}</small></div><div><span>工作信任</span><strong>${Math.round(r.trust)}<small> / 100</small></strong><small>${targetRef==='npc:boss'?'与上级信任同步':'合作评价'}</small></div></div>`}
-      ${intern?`<div class="office-social-growth"><strong>成长记录</strong><p>${['product','ai','data','execution'].map((key,i)=>`${['产品','AI','数据','执行'][i]} ${E(person.person.archetype?.realAbilities?.[key]??'—')}`).join(' · ')}</p><small>指导积累经验，达到所需经验后能力提升。${person.person.development?.guidedDay===owner.day?'今天已完成指导。':''}</small></div>`:''}
-      <div class="office-social-actions">${self?
-        button('self-water','我去接水')+button('self-lounge','我去休息')+button('self-return','我回工位'):
-        button('greet','<span>走过去打个招呼</span><small>不消耗行动力 · 每天首次好感度 +1</small>')+
-        kindsFor(person).map(id=>{const k=KINDS[id];return button('category-'+id,`${id==='chat'&&intern?'聊天与关心':k.label}<small>${k.threshold&&r.affection<k.threshold?`好感度 ${k.threshold} 解锁`:'1 点行动力'}</small>`);}).join('')}
-        ${!self&&category?`<div class="office-social-topics"><p>${E(KINDS[category].label)} · ${KINDS[category].threshold?'发出邀请':'选择话题'}</p>${topicsFor(owner,root.people,targetRef,category).map(t=>button('start',E(t.label),`data-kind="${category}" data-topic="${t.id}"`)).join('')}<small>双方到场后消耗 1 点行动力。每天每人每类一次。${category==='drink'?'一起喝水可缓解压力。':''}${KINDS[category].threshold?'对方愿意后才进行亲密互动。':''}</small></div>`:''}
+      ${intern?`<div class="office-social-growth"><strong>Lv.${level.level} · 成长记录</strong><p>${['product','ai','data','execution'].map((key,i)=>`${['产品','AI','数据','执行'][i]} ${E(person.person.archetype?.realAbilities?.[key]??'—')}`).join(' · ')}</p><small>${level.capped?'能力已达潜力上限':`等级经验 ${level.xp.toFixed(1)} / ${level.threshold}`} · 指导积累等级经验，升级后提升能力。${person.person.development?.guidedDay===owner.day?'今天已完成指导。':''}</small></div>`:''}
+      <div class="office-social-actions">${!self&&category?`<div class="office-social-topics"><p>${E(KINDS[category].label)} · ${KINDS[category].threshold?'发出邀请':'选择话题'}</p>${topicsFor(owner,root.people,targetRef,category).map(t=>button('start',E(t.label),`data-kind="${category}" data-topic="${t.id}"`)).join('')}<small>${category==='guide'?'专业指导占用双方 30 分钟专注时间，完成后结算成长。':'不额外扣时，交谈时工作时钟正常推进。'}每天每人每类一次。${category==='drink'?'一起喝水可缓解压力。':''}${KINDS[category].threshold?'对方愿意后才进行亲密互动。':''}</small></div>`:''}
       </div><p class="office-social-reason" data-social-reason></p>
-      <div class="office-social-result" role="status" aria-live="polite">${result?`${E(result.reply)}<small>${result.changed?(result.delta?`好感度 +${result.delta}`:'好感度已达上限'):'好感度不变'} · 工作信任不变${result.spent?' · 行动力 −1':''}${result.pressureDelta?` · 压力 ${result.pressureDelta}`:''}${result.growth?` · ${E(result.growth.focus)}经验 +${result.growth.experience}${result.growth.changes.length?' · '+E(result.growth.changes.join('、')):''}`:''}</small>`:''}</div>
+      <div class="office-social-result" role="status" aria-live="polite">${result?`${E(result.reply)}<small>${result.changed?(result.delta?`好感度 +${result.delta}`:'好感度已达上限'):'好感度不变'} · 工作信任不变${result.spent?' · 行动力 −1':''}${result.pressureDelta?` · 压力 ${result.pressureDelta}`:''}${result.growth?` · 等级经验 +${result.growth.experience}${result.growth.changes.length?' · '+E(result.growth.changes.join('、')):''}`:''}</small>`:''}</div>
       ${!self?`<div class="office-social-history"><h3>最近互动</h3>${r.history.length?r.history.slice(0,3).map(h=>`<p><small>第 ${E(h.day)} 天</small>${E(h.text)}${h.action==='advice'?`<span class="office-social-advice">${E(h.reply)}</span>`:''}</p>`).join(''):'<p>还没有互动记录，先打个招呼吧。</p>'}</div>`:''}
       ${button('seat',loc?'查看／调整工位':'安排工位','class="office-social-seat"')}`;
     statusKey='';refresh();
+  }
+  const quickIcon=paths=>`<svg viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>`;
+  const quickSymbols={
+    greet:quickIcon('<circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2M18 18l2 2M4 20l2-2M18 6l2-2"/>'),
+    chat:quickIcon('<path d="M4 4h16v12H9l-5 4V4Z"/><path d="M8 8h8M8 12h5"/>'),
+    equipment:quickIcon('<path d="M4 8h16v12H4zM8 8V6a4 4 0 0 1 8 0v2M4 13h16M10 13v2h4v-2"/>'),
+    advice:quickIcon('<circle cx="12" cy="12" r="9"/><path d="M9 8a3 3 0 0 1 6 1c0 2-3 2-3 4M12 17h.01"/>'),
+    drink:quickIcon('<path d="M4 8h12v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3ZM16 9h2a3 3 0 0 1 0 6h-2M7 3v2M12 3v2"/>'),
+    guide:quickIcon('<path d="m2 8 10-5 10 5-10 5-10-5ZM6 10v7q6 5 12 0v-7M22 8v8"/>'),
+    details:quickIcon('<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/>')};
+  function renderQuick(person){
+    const self=targetRef==='player',intern=person.kind==='intern';
+    const item=(action,label,small,icon,attrs='')=>button(action,`<i aria-hidden="true">${icon}</i><span>${E(label)}<small>${E(small)}</small></span>`,attrs);
+    card.hidden=false;card.setAttribute('aria-label',person.name+'的快捷行动');
+    card.innerHTML=`<div class="office-quick-backdrop" aria-hidden="true"></div><div class="office-quick-center" aria-hidden="true"><span>${E(person.name)}</span></div><p data-social-status></p><div class="office-quick-actions">${self?
+      item('self-water','接水','去茶水区',quickSymbols.drink)+item('self-lounge','休息','放松一下',quickSymbols.greet)+item('self-return','回工位','继续工作',quickSymbols.details):
+      intern?item('greet','打招呼','问候与聊天',quickSymbols.greet)+item('equipment','装备与道具','查看装备栏与背包',quickSymbols.equipment)+item('category-guide','一对一指导','占时30分钟',quickSymbols.guide)+item('category-drink','邀请喝一杯','自然交流，不额外扣时',quickSymbols.drink):
+      item('greet','打招呼','免费',quickSymbols.greet)+kindsFor(person).filter(k=>!KINDS[k].threshold).map(kind=>item('category-'+kind,kind==='chat'?'聊两句':KINDS[kind].label,kind==='guide'?'占时30分钟':'自然交流，不额外扣时',quickSymbols[kind])).join('')}
+      ${item('details','查看详情','关系 · 成长 · 更多互动',quickSymbols.details)}${item('close','收起','关闭快捷行动',quickIcon('<path d="m7 7 10 10M17 7 7 17"/>'),'aria-label="关闭快捷行动"')}</div>
+      ${category?`<div class="office-social-topics"><header><b>${category==='greeting'?'打招呼 · 选择话题':E(KINDS[category].label)}</b>${button('back','返回')}</header>${category==='greeting'?[
+        ...TOPICS.greet.map(t=>({kind:'greet',...t})),...topicsFor(owner,root.people,targetRef,'chat').map(t=>({kind:'chat',...t}))
+      ].map(t=>button('start',E(t.label),`data-kind="${t.kind}" data-topic="${t.id}"`)).join(''):topicsFor(owner,root.people,targetRef,category).map(t=>button('start',E(t.label),`data-kind="${category}" data-topic="${t.id}"`)).join('')}</div>`:''}<p data-social-reason></p>`;
+    card.classList.toggle('has-topics',!!category);
+    statusKey='';refresh();
+  }
+  function positionQuick(){
+    if(!quick||!card||card.hidden)return;
+    const anchor=[...host.querySelectorAll('[data-office="actor-select"],.office-seat[data-ref]')].find(el=>el.dataset.ref===targetRef&&!el.hidden&&el.getBoundingClientRect().width>0);
+    if(!anchor){close(false);return;}
+    const scale=root.GameDisplay?.scale||1;
+    const rect=el=>{const r=el.getBoundingClientRect();return Object.fromEntries(['left','right','top','bottom','width','height'].map(k=>[k,r[k]/scale]));};
+    const box=rect(host),r=rect(anchor);
+    const viewport=host.querySelector('.office-viewport')?rect(host.querySelector('.office-viewport')):box;
+    if(r.bottom<viewport.top||r.top>viewport.bottom||r.right<viewport.left||r.left>viewport.right){close(false);return;}
+    const pad=8;
+    const toolbar=host.querySelector('.office-toolbar')?rect(host.querySelector('.office-toolbar')):null;
+    const minY=toolbar?Math.max(pad,toolbar.bottom-box.top+8):pad;
+    const footer=host.querySelector('.office-map-footer')?rect(host.querySelector('.office-map-footer')):null;
+    const bottom=footer?Math.min(box.height-pad,footer.top-box.top-8):box.height-pad;
+    const size=Math.max(180,Math.min(370,box.width-pad*2,bottom-minY));
+    card.style.setProperty('--quick-focus-x',((r.left+r.right)/2)+'px');
+    card.style.setProperty('--quick-focus-y',((r.top+r.bottom)/2)+'px');
+    card.style.setProperty('--quick-focus-radius',Math.max(48,Math.min(85,r.height*.65))+'px');
+    card.style.width=size+'px';card.style.height=size+'px';card.style.maxHeight='none';
+    card.style.setProperty('--quick-scale',size/370);
+    card.style.left=Math.max(pad,Math.min((r.left+r.right)/2-box.left-size/2,box.width-size-pad))+'px';
+    card.style.top=Math.max(minY,Math.min((r.top+r.bottom)/2-box.top-size/2,bottom-size))+'px';
+
   }
   function refresh(){
     const session=root.OfficeActor?.interaction();
@@ -193,11 +262,12 @@
       const key=session?[session.ref,session.kind,session.state].join('|'):'';
       if(key!==bannerKey){bannerKey=key;banner.hidden=!session;
         if(session){const name=member(owner,root.people,session.ref)?.name||'同事';
-          banner.innerHTML=`<span role="status">${session.state==='approaching'?`正在走近${E(name)} · ${session.kind==='greet'?'不消耗行动力':'尚未扣行动力'}`:`正在与${E(name)}${E(KINDS[session.kind]?.label||'交流')}`}</span>${button('resume','查看互动')}${button('cancel-session',session.state==='approaching'?'取消会合':'结束交流')}`;
+          banner.innerHTML=`<span role="status">${session.state==='approaching'?`正在走近${E(name)} · ${!KINDS[session.kind]?.cost?'不额外扣时':'尚未扣行动力'}`:`正在与${E(name)}${E(KINDS[session.kind]?.label||'交流')}`}</span>${button('resume','查看互动')}${button('cancel-session',session.state==='approaching'?'取消会合':'结束交流')}`;
         }
       }
     }
     if(!targetRef||!card?.isConnected)return;
+    positionQuick();if(!targetRef)return;
     const p=root.OfficeActor?.snapshot('player'),t=root.OfficeActor?.snapshot(targetRef);
     const r=relationship(owner,targetRef),self=targetRef==='player';
     const reason=session?'正在互动，可在下方结束交流':self?'':availability(p,t),already=r.lastGreetingDay===owner.day;
@@ -205,12 +275,12 @@
     card.querySelector('[data-social-status]').textContent=t?`${t.floor}F · ${t.paused?'活动已暂停':t.status}`:'尚未进入办公室';
     card.querySelector('[data-social-reason]').textContent=reason;
     const greeting=card.querySelector('[data-office="social-greet"]');
-    if(greeting){greeting.disabled=!!reason;greeting.querySelector('small').textContent=already?'今天已问候 · 再次问候不增加好感度':'不消耗行动力 · 每天首次好感度 +1';}
+    if(greeting){greeting.disabled=!!reason;greeting.querySelector('small').textContent=already?'今天已问候 · 再次问候不增加好感度':'不额外扣时 · 每天首次好感度 +1';}
     for(const [kind,k] of Object.entries(KINDS)){
       const el=card.querySelector(`[data-office="social-category-${kind}"]`);if(!el)continue;
       const blocked=session?'请先结束当前互动':deepReason(owner,root.people,targetRef,kind,p,t);
       el.disabled=!!blocked;el.title=blocked||`好感度 +${k.affection}${k.pressure?` · 压力 ${k.pressure}`:''}`;
-      el.querySelector('small').textContent=k.threshold&&r.affection<k.threshold?`好感度 ${k.threshold} 解锁`:kind==='guide'&&member(owner,root.people,targetRef)?.person.development?.guidedDay===owner.day?'今天已指导':r.completedDays[kind]===owner.day?'今日已交流':blocked||'1 点行动力';
+      el.querySelector('small').textContent=k.threshold&&r.affection<k.threshold?`好感度 ${k.threshold} 解锁`:kind==='guide'&&member(owner,root.people,targetRef)?.person.development?.guidedDay===owner.day?'今天已指导':r.completedDays[kind]===owner.day?'今日已交流':blocked||(kind==='guide'?'占时30分钟':'不额外扣时');
     }
     for(const el of card.querySelectorAll('[data-office="social-start"]')){
       const blocked=deepReason(owner,root.people,targetRef,el.dataset.kind,p,t)||actionReason(owner,root.people,targetRef,el.dataset.kind,el.dataset.topic);
@@ -218,8 +288,8 @@
     }
     for(const action of ['water','lounge','return']){
       const el=card.querySelector(`[data-office="social-self-${action}"]`);if(!el)continue;
-      const away=['toPantry','drinking',...Object.values(root.OfficeWalk.SPOTS).flatMap(s=>[s.go,s.stay])];
-      el.disabled=!!session||!p||!!p.error||p.paused||!p.seatKey||(action==='return'?!away.includes(p.phase):p.phase!=='working');
+      const away=['toPoint','atPoint','toPantry','drinking',...Object.values(root.OfficeWalk.SPOTS).flatMap(s=>[s.go,s.stay])];
+      el.disabled=!!session||!p||!!p.error||p.paused||!p.seatKey||(action==='return'?!away.includes(p.phase):!['working','toPoint','atPoint'].includes(p.phase));
     }
   }
   function action(name,data={}){
@@ -227,16 +297,21 @@
     if(name==='resume'){const active=root.OfficeActor?.interaction();if(active)show(active.ref);return;}
     if(name==='close'){close();return;}
     if(!targetRef||!member(owner,root.people,targetRef)){close(false);return;}
+    if(name==='back'){category=null;render();return;}
+    if(name==='details'){quick=false;category=null;render();return;}
     if(name==='seat'){const ref=targetRef;close(false);root.OfficeUI.action('social-seat-target',{ref});return;}
-    if(name.startsWith('self-')){if(targetRef==='player')root.OfficeActor?.action(name.slice(5),'player');refresh();return;}
+    if(name.startsWith('self-')){if(targetRef==='player'){root.OfficeActor?.action(name.slice(5),'player');close(false);}return;}
+    if(name==='equipment'){if(member(owner,root.people,targetRef)?.kind==='intern'){const ref=targetRef;close(false);root.EquipmentUI?.open(ref);}return;}
     if(name.startsWith('category-')){const kind=name.slice(9);if(kindsFor(member(owner,root.people,targetRef)).includes(kind)){category=kind;result=null;render();}return;}
     if(name==='start'){
-      try{root.OfficeActor.beginInteraction(targetRef,data.kind,data.topic);category=null;result=null;render();}
+      try{root.OfficeActor.beginInteraction(targetRef,data.kind,data.topic);category=null;result=null;if(quick){close(false);refresh();}else render();}
       catch(e){root.toast?.(e.message);refresh();}return;
     }
     if(name==='greet'){
       try{
+        if(quick&&member(owner,root.people,targetRef)?.kind==='intern'){category='greeting';result=null;render();return;}
         root.OfficeActor.beginInteraction(targetRef,'greet','hello');result=null;category=null;
+        if(quick){close(false);refresh();return;}
         render();card.querySelector('[data-office="social-greet"]')?.focus({preventScroll:true});
       }catch(e){root.toast?.(e.message);refresh();}
     }
@@ -244,5 +319,6 @@
   function notify(ref,outcome){
     if(targetRef===ref){result=outcome;category=null;if(card?.isConnected)render();}
   }
-  root.OfficeSocial={relationship,label,availability,greet,deepReason,actionReason,complete,KINDS,TOPICS,kindsFor,topicsFor,mount,show,close,refresh,action,notify,isOpen:()=>!!targetRef};
+  root.document?.addEventListener?.('keydown',e=>{if(e.key==='Escape'&&quick&&targetRef){e.preventDefault();close();}});
+  root.OfficeSocial={relationship,label,availability,greet,deepReason,actionReason,complete,KINDS,TOPICS,kindsFor,topicsFor,mount,show,quick:ref=>show(ref,true),close,refresh,action,notify,isQuickOpen:()=>quick&&!!targetRef,isOpen:()=>!!targetRef};
 })(typeof window!=='undefined'?window:globalThis);

@@ -2,6 +2,7 @@
   'use strict';
   const W=root.OfficeWalk,MAP=W.buildMap(root.Office.DESKS),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const actors=new Map(),images=new Map();
+  let projection=null;
   let attendanceDay=null;
   function attendance(c,members){
     if(!c.office)root.Office.ensure(c,root.people);
@@ -92,7 +93,7 @@
       // Unassigned colleagues stay offstage until they are given their first desk.
       if(m.ref!=='player'&&!assignment&&!existing)continue;
       valid.add(m.ref);
-      if(existing){existing.member=m;existing.source=source;if(newDay&&!log.arrived[m.ref]){existing.routine.seatKey=assignment;existing.routine.beginCommute(arrivalIndex++*750);}else existing.routine.sync(assignment);}
+      if(existing){existing.member=m;existing.source=source;if((newDay||existing.routine.phase==='away'&&root.Career.clock(c).minute<root.Career.WORK_END)&&!log.arrived[m.ref]){existing.routine.seatKey=assignment;existing.routine.beginCommute(arrivalIndex++*750);}else existing.routine.sync(assignment);}
       else{
         const offset=source.id==='player'?0:source.id%7;
         const options=m.ref==='player'?{}:{workTime:75000+offset*13000,repeatWorkTime:150000+offset*17000};
@@ -100,14 +101,24 @@
         const routine=new W.PlayerRoutine(MAP,assignment,options);
         if(log.arrived[m.ref])routine.restoreAtWork();
         else routine.beginCommute(arrivalIndex++*750);
+        const saved=c.office.routines3d,record=saved?.day===c.day?saved.actors?.[m.ref]:null;
+        if(record?.assignment===assignment&&record.journey){
+          const j=record.journey,seat=W.DINING_SEATS.find(s=>s.id===j.diningSeatId);
+          if(j.activity==='commute'||seat){
+            for(const k of ['floor','position','phase','route','direction','elapsed','time','visits','entryWait','activity','diningHomeFloor'])if(j[k]!==undefined)routine[k]=JSON.parse(JSON.stringify(j[k]));
+            routine.diningSeat=seat||null;
+          }
+        }
         actors.set(m.ref,{member:m,source,routine});
       }
     }
     for(const ref of actors.keys())if(!valid.has(ref))actors.delete(ref);
+    const minute=root.Career.clock(c).minute;
+    for(const a of actors.values())if(minute>=root.Career.LIGHTS_OUT)a.routine.restOvernight();else if(minute>=root.Career.departure(c,a.member.ref))a.routine.goHome();
     if(!actors.has(selected))selected='player';
     return actors.get('player')?.routine;
   }
-  const FLOOR_ART='assets/office/office-floor-v6-passage-clean.png';
+  const FLOOR_ART='assets/office/office-floor-v6-passage-clean.webp';
   const ROOM_DOORS={
     mensRoom:{x:1208,path:'M 1208,165 L 1244,184 L 1244,279 L 1208,260 Z'},
     womensRoom:{x:1301,path:'M 1301,218 L 1340,240 L 1340,337 L 1301,316 Z'}
@@ -148,7 +159,7 @@
     for(const pod of MAP.pods){
       const t=pod.table;
       if(u>t.u0-70&&u<t.u1-10&&v>t.v0-18&&v<t.v1+18){
-        const corners=[[t.u0,t.v0],[t.u0,t.v1],[t.u1,t.v1],[t.u1,t.v0]].map(p=>{const [x,y]=W.screen(p);return [x,y-39];});
+        const corners=[[t.u0,t.v0],[t.u0,t.v1],[t.u1,t.v1],[t.u1,t.v0]].map(p=>{const [x,y]=W.screen(p);return [x,y-W.DESK_TOP_RISE];});
         const lower=W.screen([t.u1,t.v0]),upper=W.screen([t.u1,t.v1]);
         ctx.save();clip(ctx,[corners[0],corners[1],corners[2],[upper[0],upper[1]-9],[lower[0],lower[1]-9],corners[3]]);ctx.restore();
       }
@@ -196,7 +207,7 @@
     const rows=[];
     if(outcome.delta>0)rows.push([ref,`好感度 +${outcome.delta}`,'affection']);
     if(outcome.growth){
-      rows.push([ref,`${outcome.growth.focus}经验 +${outcome.growth.experience}`,'growth']);
+      rows.push([ref,`等级经验 +${outcome.growth.experience}`,'growth']);
       for(const change of outcome.growth.changes)rows.push([ref,change,'growth']);
     }
     if(outcome.pressureDelta)rows.push(['player',`压力 ${outcome.pressureDelta}`,'relief']);
@@ -224,18 +235,19 @@
     }
   }
   function select(ref){if(!actors.has(ref))return;selected=ref;following=true;statusKey='';const picker=host?.querySelector('#office-life-person');if(picker)picker.value=ref;draw();followScroll();}
-  function cancelFollow(){following=false;}
+  function cancelFollow(){following=false;projection?.onNavigate?.();}
   // Camera follow: smooth-pan the viewport so the tracked actor stays centered.
   // Actors that change floors trigger a one-shot floor switch in office-ui.
   function followScroll(){
-    if(!following||!host?.isConnected)return;
+    if(root.OnboardingMeeting?.active()||!following||!host?.isConnected)return;
     const a=actors.get(selected);if(!a)return false;
-    if(a.routine.floor!==visibleFloor){root.OfficeUI?.action('follow-floor',{floor:String(a.routine.floor)});return true;}
+    if(a.routine.floor!==visibleFloor){if(!projection)root.OfficeUI?.action('follow-floor',{floor:String(a.routine.floor)});return true;}
     const vp=host.querySelector('#office-viewport'),canvas=host.querySelector('.office-canvas');
     if(!vp||!canvas)return;
     const [x,y]=a.routine.position,r=canvas.getBoundingClientRect(),vr=vp.getBoundingClientRect();
     if(!r.width)return;
-    const px=r.left-vr.left+vp.scrollLeft+x/1536*r.width,py=r.top-vr.top+vp.scrollTop+y/1024*r.height-40;
+    const displayScale=root.GameDisplay?.scale||1;
+    const px=(r.left-vr.left+x/1536*r.width)/displayScale+vp.scrollLeft,py=(r.top-vr.top+y/1024*r.height)/displayScale+vp.scrollTop-40;
     const tx=Math.max(0,Math.min(vp.scrollWidth-vp.clientWidth,px-vp.clientWidth/2));
     const ty=Math.max(0,Math.min(vp.scrollHeight-vp.clientHeight,py-vp.clientHeight/2));
     const dx=tx-vp.scrollLeft,dy=ty-vp.scrollTop;
@@ -319,12 +331,14 @@
   // Hot temper (0-100) per member, resolved once from the same attribute shown on the
   // person detail page; hotheads quarrel and brawl far more often.
   const temperCache=new Map();
-  function temperOfMember(m){
+  let temperCareer=null;
+  function temperOfMember(m,c=owner){
     if(!m)return 50;
+    if(temperCareer!==c){temperCache.clear();temperCareer=c;}
     if(temperCache.has(m.ref))return temperCache.get(m.ref);
     let v=m.person?.attributes?.work?.['脾气暴躁'];
     if(!Number.isFinite(v)&&root.League){
-      const lp=root.League.anyPerson?.(owner,String(m.person?.id??m.ref).replace(/^(npc|talent):/,''),root.people||[]);
+      const lp=root.League.anyPerson?.(c,String(m.person?.id??m.ref).replace(/^(npc|talent):/,''),root.people||[]);
       v=lp?.attributes?.work?.['脾气暴躁'];
     }
     if(!Number.isFinite(v))v=root.League?.temperOf?root.League.temperOf(m.ref):50;
@@ -475,7 +489,7 @@
   function endAmbient(id){const amb=ambientSessions.get(id);if(!amb)return;try{amb.session.cancel();}catch{}ambientSessions.delete(id);}
   function cancelAmbientFor(ref){for(const amb of [...ambientSessions.values()])if(amb.a===ref||amb.b===ref)endAmbient(amb.id);}
   function cancelAllAmbient(){for(const id of [...ambientSessions.keys()])endAmbient(id);}
-  function startAmbientSession(initiator,target,{kind,cls='',lines,delta,extra=null,toast=null,hallway=false,cooldown=45000,scriptIndex=null,thirdName=null}){
+  function startAmbientSession(initiator,target,{kind,cls='',lines,delta,extra=null,toast=null,hallway=false,cooldown=45000,scriptIndex=null,thirdName=null,settle=null}){
     const a=initiator.member.ref,b=target.member.ref,day=owner.day;
     if(scriptIndex!==null&&(!Number.isInteger(scriptIndex)||scriptIndex<0||scriptIndex>=lines.length))throw Error(`剧本编号应在 1–${lines.length} 之间`);
     const selected=lines[scriptIndex===null?Math.floor(Math.random()*lines.length):scriptIndex];
@@ -484,7 +498,7 @@
     const session=new root.OfficeInteraction.Session({player:initiator.routine,target:target.routine,ref:b,kind,day,
       onBegin:()=>{
         if(owner?.day!==day)throw Error('日期已变化');
-        shiftAffinity(owner,a,b,delta);extra?.(mentionsThird);
+        if(settle)settle(mentionsThird);else{shiftAffinity(owner,a,b,delta);extra?.(mentionsThird);}
         if(toast)root.toast?.(toast);
         if(!root.officePreview)root.persistCareer?.();
         return {line:rounds[0][0],reply:rounds[0][1],rounds,emote:null};
@@ -493,60 +507,69 @@
     const id=++ambientId;ambientSessions.set(id,{id,session,a,b,kind,cls,hallway});
     return id;
   }
-  function trySpawnAmbient(){
-    if(!owner)return;
-    const now=simNow(),day=owner.day;
-    const idle=[...actors.values()].filter(a=>a.member.ref!=='player'&&a.routine.floor===visibleFloor&&ready(a)&&!a.routine.paused&&!a.routine.error&&a.routine.phase==='working'&&a.routine.seatKey&&(ambientCooldown.get(a.member.ref)||0)<=now);
-    if(idle.length<2)return;
-    const initiator=idle[Math.floor(Math.random()*idle.length)],others=idle.filter(a=>a!==initiator);
+  function chooseAmbient(c,initiator,others,{near=()=>false,now=0,dramaUntil=0,random=Math.random}={}){
+    const day=c.day;let nextDrama=dramaUntil;
     // Deadline stress makes the whole floor pricklier.
-    const stressed=(owner.projects||[]).some(p=>!p.settled&&p.dueDay!=null&&p.dueDay>=day&&p.dueDay-day<=2);
-    const argue=Math.random()<(.06+.14*temperOfMember(initiator.member)/100)*(stressed?1.5:1);
+    const stressed=(c.projects||[]).some(p=>!p.settled&&p.dueDay!=null&&p.dueDay>=day&&p.dueDay-day<=2);
+    const argue=random()<(.06+.14*temperOfMember(initiator,c)/100)*(stressed?1.5:1);
     // Friction needs contact: strangers ignore each other; familiar-but-cold pairs flare up.
     const pool=others.map(a=>{
-      const rec=thaw(owner,initiator.member.ref,a.member.ref,pairRec(owner,initiator.member.ref,a.member.ref));
+      const rec=thaw(c,initiator.ref,a.ref,pairRec(c,initiator.ref,a.ref));
       if(rec.coldUntil>day)return null; // cold war: no contact at all
-      const pa=MAP.inside(initiator.routine.seatKey),pb=MAP.inside(a.routine.seatKey);
-      const near=pa&&pb&&Math.hypot(pa[0]-pb[0],pa[1]-pb[1])<150;
+      const nearby=near(initiator,a);
       let w;
-      if(argue){w=rec.count>0||near?rec.count*.6+(100-rec.affection)*.4:0;if(near)w*=1.3;w*=.5+(temperOfMember(initiator.member)+temperOfMember(a.member))/200;}
+      if(argue){w=rec.count>0||nearby?rec.count*.6+(100-rec.affection)*.4:0;if(nearby)w*=1.3;w*=.5+(temperOfMember(initiator,c)+temperOfMember(a,c))/200;}
       else{w=rec.affection>=8?(rec.affection+5)*(rec.makeup?3:1)*(rec.frictionUntil>day?.5:1):0;}
       return w>0?{a,w,rec}:null;
     }).filter(Boolean);
     if(!pool.length)return;
-    let roll=Math.random()*pool.reduce((s,p)=>s+p.w,0),pick=pool[pool.length-1];
+    let roll=random()*pool.reduce((s,p)=>s+p.w,0),pick=pool[pool.length-1];
     for(const p of pool){roll-=p.w;if(roll<=0){pick=p;break;}}
-    const target=pick.a,rec=pick.rec,a=initiator.member.ref,b=target.member.ref;
+    const target=pick.a,rec={...pick.rec},a=initiator.ref,b=target.ref;
     let kind,cls='',lines,delta,extra=null,toast=null,thirdName=null;
     if(argue){
-      const r=Math.random(),dramaOk=now>=dramaCooldownUntil;
-      const heat=(temperOfMember(initiator.member)+temperOfMember(target.member))/200; // 0..1 pair heat
+      const r=random(),dramaOk=now>=nextDrama;
+      const heat=(temperOfMember(initiator,c)+temperOfMember(target,c))/200; // 0..1 pair heat
       let drama=null;
-      if(dramaOk&&r<.08+.22*heat){const opts=['romance'];if(rec.affection<40||heat>=.55)opts.push('fight','affair');drama=opts[Math.floor(Math.random()*opts.length)];}
+      if(dramaOk&&r<.08+.22*heat){const opts=['romance'];if(rec.affection<40||heat>=.55)opts.push('fight','affair');drama=opts[Math.floor(random()*opts.length)];}
       if(drama){
         const d=AMBIENT_DRAMA[drama];kind=drama==='romance'?'chat':'argue';cls=d.cls;lines=d.lines;toast=d.toast;
-        if(drama==='fight')delta=-15-Math.floor(Math.random()*11)-Math.round(heat*5);
+        if(drama==='fight')delta=-15-Math.floor(random()*11)-Math.round(heat*5);
         else if(drama==='affair'){
           delta=-30;
           const third=others.find(o=>o!==target);
-          if(third)extra=mentionsThird=>{if(mentionsThird)shiftAffinity(owner,a,third.member.ref,-15);};
-          thirdName=third?.member.name||'那位同事';
+          if(third)extra=mentionsThird=>{if(mentionsThird)shiftAffinity(c,a,third.ref,-15);};
+          thirdName=third?.name||'那位同事';
         }
-        else delta=Math.random()<.5?10:-10;
-        dramaCooldownUntil=now+300000;rec.conflicts++;rec.lastConflictDay=day;savePair(owner,a,b,rec);
+        else delta=random()<.5?10:-10;
+        nextDrama=now+300000;rec.conflicts++;rec.lastConflictDay=day;
       }else{
         kind='argue';cls='argue';lines=AMBIENT_ARGUE;
-        if(rec.affection<20&&r<.32){delta=-8-Math.floor(Math.random()*5);rec.coldUntil=day+3;rec.cap=40;} // falling out
-        else if(r<.6){delta=-4-Math.floor(Math.random()*3);rec.frictionUntil=day+1;} // open dispute
-        else{delta=-2-Math.floor(Math.random()*2);rec.makeup=Math.random()<.5;} // minor spat
-        rec.conflicts++;rec.lastConflictDay=day;savePair(owner,a,b,rec);
+        if(rec.affection<20&&r<.32){delta=-8-Math.floor(random()*5);rec.coldUntil=day+3;rec.cap=40;} // falling out
+        else if(r<.6){delta=-4-Math.floor(random()*3);rec.frictionUntil=day+1;} // open dispute
+        else{delta=-2-Math.floor(random()*2);rec.makeup=random()<.5;} // minor spat
+        rec.conflicts++;rec.lastConflictDay=day;
       }
     }else{
-      kind=(r=>r<.58?'chat':r<.86?'guide':'drink')(Math.random());lines=AMBIENT_LINES[kind];delta=2+Math.floor(Math.random()*3);
+      kind=(r=>r<.58?'chat':r<.86?'guide':'drink')(random());lines=AMBIENT_LINES[kind];delta=2+Math.floor(random()*3);
     }
-    try{
-      startAmbientSession(initiator,target,{kind,cls,lines,delta,extra,toast,thirdName});
-    }catch{}
+    const patch={};for(const k of ['conflicts','lastConflictDay','coldUntil','cap','frictionUntil','makeup'])if(rec[k]!==pick.rec[k])patch[k]=rec[k];
+    return {target,kind,cls,lines,delta,extra,toast,thirdName,patch,nextDrama};
+  }
+  function settleAmbient(c,a,b,plan,mentionsThird){
+    const rec=pairRec(c,a,b);Object.assign(rec,plan.patch||{});savePair(c,a,b,rec);
+    shiftAffinity(c,a,b,plan.delta);plan.extra?.(mentionsThird);
+  }
+  function trySpawnAmbient(){
+    if(!owner)return;const now=simNow();
+    const idle=[...actors.values()].filter(a=>!root.WorkActivities?.occupied(owner,a.member.ref)&&a.member.ref!=='player'&&a.routine.floor===visibleFloor&&ready(a)&&!a.routine.paused&&!a.routine.error&&a.routine.phase==='working'&&a.routine.seatKey&&(ambientCooldown.get(a.member.ref)||0)<=now);
+    if(idle.length<2)return;
+    const initiator=idle[Math.floor(Math.random()*idle.length)],others=idle.filter(a=>a!==initiator);
+    const plan=chooseAmbient(owner,initiator.member,others.map(a=>a.member),{now,dramaUntil:dramaCooldownUntil,near:(a,b)=>{
+      const pa=MAP.inside(actors.get(a.ref).routine.seatKey),pb=MAP.inside(actors.get(b.ref).routine.seatKey);return pa&&pb&&Math.hypot(pa[0]-pb[0],pa[1]-pb[1])<150;
+    }});if(!plan)return;
+    const target=actors.get(plan.target.ref),c=owner;dramaCooldownUntil=plan.nextDrama;
+    try{startAmbientSession(initiator,target,{...plan,settle:mentions=>settleAmbient(c,initiator.member.ref,target.member.ref,plan,mentions)});}catch{}
   }
   function ambientTick(ms){
     for(const amb of [...ambientSessions.values()]){
@@ -564,10 +587,10 @@
     const a=actors.get(selected);if(!a)return;const s=a.routine.snapshot(),failed=images.get(a.source.src)?.failed,loaded=ready(a);
     const locked=interactionSession&&!interactionSession.done&&(selected==='player'||selected===interactionSession.ref);
     const key=[selected,s.phase,s.paused,s.seatKey,s.floor,visibleFloor,failed,loaded,s.error,locked].join('|');if(key===statusKey)return;statusKey=key;
-    const label=failed?'人物素材未加载，请刷新重试':!loaded?'正在加载人物…':s.error||(s.paused?'已暂停活动':s.floor!==visibleFloor?'在 '+s.floor+'F · '+s.status:s.status);
+    const label=failed?'人物素材未加载，请刷新重试':!loaded?'正在加载人物…':s.error||(s.phase==='away'?'已下班':s.paused?'已暂停活动':s.floor!==visibleFloor?'在 '+s.floor+'F · '+s.status:s.status);
     host.querySelector('#office-life-status').textContent=label+(s.seatKey?' · '+s.seatKey.replace(':','F / '):' · 点击＋安排工位');
-    const away=['toPantry','drinking','strolling','loitering','toDiningElevator','boardingDiningElevator','arrivingDiningElevator','toDiningCounter','orderingFood','toDiningSeat','eating','toDiningExit','boardingReturnElevator','arrivingReturnElevator',...Object.values(root.OfficeWalk.SPOTS).flatMap(sp=>[sp.go,sp.stay,sp.opening,sp.entering,sp.closing,sp.openingExit,sp.exiting,sp.closingExit].filter(Boolean))];
-    for(const id of ['water','eat','meeting','lounge','printer','reception','mensRoom','womensRoom'])host.querySelector('#office-'+id).disabled=locked||failed||!loaded||!s.seatKey||s.paused||s.phase!=='working'||(id==='mensRoom'&&a.member.person?.gender==='女')||(id==='womensRoom'&&a.member.person?.gender==='男');
+    const away=['toPoint','atPoint','toPantry','drinking','strolling','loitering','toDiningElevator','boardingDiningElevator','arrivingDiningElevator','toDiningCounter','orderingFood','toDiningSeat','eating','toDiningExit','boardingReturnElevator','arrivingReturnElevator',...Object.values(root.OfficeWalk.SPOTS).flatMap(sp=>[sp.go,sp.stay,sp.opening,sp.entering,sp.closing,sp.openingExit,sp.exiting,sp.closingExit].filter(Boolean))];
+    for(const id of ['water','eat','meeting','lounge','printer','reception','mensRoom','womensRoom'])host.querySelector('#office-'+id).disabled=locked||failed||!loaded||!s.seatKey||s.paused||!['working','toPoint','atPoint'].includes(s.phase)||(id==='mensRoom'&&a.member.person?.gender==='女')||(id==='womensRoom'&&a.member.person?.gender==='男');
     host.querySelector('#office-return').disabled=locked||failed||!loaded||!s.seatKey||s.paused||!away.includes(s.phase);
     const pause=host.querySelector('#office-pause');pause.textContent=s.paused?'▶':'Ⅱ';pause.setAttribute('aria-label',s.paused?'继续此人活动':'暂停此人活动');pause.setAttribute('title',s.paused?'继续此人活动':'暂停此人活动');pause.setAttribute('aria-pressed',String(s.paused));
     pause.disabled=!!locked;
@@ -602,7 +625,7 @@
     }
   }
   function draw(){
-    if(!ctx||!host?.isConnected)return;ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,1536,1024);updateStatus();root.OfficeSocial?.refresh();drawDoors();
+    if(!ctx||!host?.isConnected)return;ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,1536,1024);if(!projection){updateStatus();root.OfficeSocial?.refresh();}drawDoors();
     const indoor=new Set(['closingMensRoom','usingMensRoom','openingMensExit','closingWomensRoom','usingWomensRoom','openingWomensExit']);
     const elevatorHidden=new Set(['boardingWorkElevator','arrivingWorkElevator','boardingDiningElevator','arrivingDiningElevator','boardingReturnElevator','arrivingReturnElevator']);
     const visible=[...actors.values()].filter(a=>a.routine.floor===visibleFloor&&ready(a)&&!(a.routine.entryWait>0)&&!indoor.has(a.routine.phase)&&!elevatorHidden.has(a.routine.phase)&&(a.member.ref==='player'||a.routine.seatKey||a.routine.phase==='leaving')).sort((a,b)=>a.routine.position[1]-b.routine.position[1]);
@@ -621,7 +644,7 @@
       const session=interactionSession,intimate=session?.state==='talking'&&session.result?.emote&&session.elapsed>=2300&&(a.member.ref==='player'||a.member.ref===session.ref);
       ac.save();
       if(intimate){const partner=a.member.ref==='player'?session.target:session.player,lean=(partner.position[0]>x?1:-1)*.06*Math.sin(Math.min(1,(session.elapsed-2300)/600)*Math.PI/2);ac.translate(x,y);ac.rotate(lean);ac.translate(-x,-y);}
-      if(a.member.ref===selected){ac.shadowColor='rgba(247,202,81,.8)';ac.shadowBlur=13;}
+      if(a.member.ref===selected){ac.shadowColor=root.OfficeSocial?.isQuickOpen?.()?'rgba(100,190,255,1)':'rgba(247,202,81,.8)';ac.shadowBlur=13;}
       if(s.phase==='eating'){
         const face=a.routine.diningSeat.face,side=face===0||face===2?-1:1;
         ac.translate(x,y-18);ac.rotate(side*diningMotion(s).lean);ac.translate(-x,-y+18);
@@ -633,8 +656,8 @@
       occlude(a,s,ac);
       ctx.drawImage(scratch,0,0,bw*ratio,bh*ratio,dx-PAD,dy,bw,bh);
       if(s.phase==='eating')drawDiningChopsticks(ctx,a.routine.diningSeat,s);
-      const hit=hits.get(a.member.ref);hit.style.left=x/1536*100+'%';hit.style.top=(y-f.height/2)/1024*100+'%';hit.style.width=Math.max(34,dw+12)/1536*100+'%';hit.style.height=(f.height+12)/1024*100+'%';hit.title=a.member.name+' · '+s.status;hit.setAttribute('aria-label',hit.title);hit.classList.toggle('is-selected',a.member.ref===selected);
-      if(hit.dataset.label!==hit.title){hit.dataset.label=hit.title;hit.innerHTML='<span>'+E(a.member.name)+'<small>'+E(s.status)+'</small></span>';}
+      const hit=hits.get(a.member.ref);hit.style.left=x/1536*100+'%';hit.style.top=(y-f.height/2)/1024*100+'%';hit.style.width=Math.max(34,dw+12)/1536*100+'%';hit.style.height=(f.height+12)/1024*100+'%';hit.title=a.member.name;hit.setAttribute('aria-label',hit.title);hit.classList.toggle('is-selected',a.member.ref===selected);
+      if(hit.dataset.label!==hit.title){hit.dataset.label=hit.title;hit.innerHTML='<span>'+E(a.member.name)+'</span>';}
     }
     for(const marker of host.querySelectorAll('.office-seat')){
       const a=actors.get(marker.dataset.ref);marker.classList.toggle('actor-working',!!(a&&ready(a)&&a.routine.phase==='working'&&a.routine.seatKey===visibleFloor+':'+marker.dataset.desk));
@@ -715,58 +738,71 @@
     }
     drawEffects();
   }
-  function tick(ms){
+  function tick(ms,realMs=ms){
     simMs+=ms;
     let arrivalsChanged=false;
     if(Number.isFinite(ms)&&ms>0){for(const effect of effects)effect.age+=ms;effects=effects.filter(effect=>effect.age<2400);}
     if(interactionSession&&!interactionSession.valid(owner.day))cancelInteraction('日期或位置已变化，已结束互动');
     for(const a of actors.values()){
       if(!ready(a))continue;
+      const shiftMinute=root.Career.clock(owner).minute;
+      if(shiftMinute>=root.Career.departure(owner,a.member.ref)){
+        if(a.routine.activity!=='home'){cancelInteraction('准备下班');cancelAllAmbient();a.routine.goHome();}
+        if(shiftMinute>=root.Career.LIGHTS_OUT&&a.routine.phase!=='away')a.routine.restOvernight();
+        a.routine.tick(ms,realMs);if(a.routine.floor===0&&selected===a.member.ref)following=false;continue;
+      }
+      if(a.routine.phase==='working'&&root.WorkActivities?.occupied(owner,a.member.ref)&&shiftMinute<root.Career.WORK_END){a.routine.time+=ms;continue;}
       // NPCs take staggered lunch breaks around noon; the player chooses theirs.
       const minute=root.Career?.clock(owner)?.minute,offset=[...a.member.ref].reduce((sum,ch)=>sum+ch.charCodeAt(0),0)%60;
       if(a.member.ref!=='player'&&a.lunchDay!==owner.day&&minute>=720+offset&&minute<=810&&a.routine.phase==='working'){
         const seat=freeDiningSeat();if(seat&&a.routine.eat(seat))a.lunchDay=owner.day;
       }
-      a.routine.tick(ms);
+      a.routine.tick(ms,realMs);
       arrivalsChanged=recordArrival(a)||arrivalsChanged;
     }
     if(arrivalsChanged&&!root.officePreview)root.persistCareer?.();
     if(interactionSession){interactionSession.afterTick(ms);if(interactionSession.done)interactionSession=null;}
-    ambientTick(ms);
-    pantryTick();
-    mumbleTick();
-    hallwayTick(ms);
+    if(root.Career.clock(owner).minute<root.Career.WORK_END){ambientTick(ms);pantryTick();mumbleTick();hallwayTick(ms);}
   }
   function frame(now){
     frameId=0;if(!host?.isConnected||root.state?.page!=='office'){stop();return;}
+    if(projection){
+      const ms=last?Math.min(100,Math.max(0,now-last)):0;last=now;
+      projection.step(ms/1000);if(!projection||!host?.isConnected)return;
+      syncProjection();const follow=projection.selection?.();if(follow){selected=follow.ref;following=follow.following;}draw();followScroll();frameId=root.requestAnimationFrame(frame);return;
+    }
     // A bad frame (exception, or a follow-floor switch that failed to remount) must never
     // kill the loop: catch the error, then reschedule unless a remount already queued one.
     try{
       if(owner&&attendanceDay!==owner.day)ensure(owner);
       const realMs=last?Math.min(100,Math.max(0,now-last)):0;
       const clock=owner&&root.Career?.clock(owner);
-      const modalOpen=root.document.querySelector('#modal')?.open;
+      const modalOpen=!!root.document.querySelector('#modal[open],.message-window[open]');
       const reading=root.OfficeMessages?.isOpen?.()||(!interactionSession&&(root.OfficeSocial?.isOpen?.()||root.OfficeDecor?.isOpen?.()||root.document.querySelector('.office-people-panel')));
-      const hold=modalOpen?'modal':interactionSession?.state==='talking'?'dialogue':reading?'reading':'';
+      const paidDialogue=false;
+      const hold=modalOpen?'modal':paidDialogue?'dialogue':reading?'reading':'';
       if(hold!==lastClockHold){lastClockHold=hold;root.refreshOfficeClock?.();}
       if(!document.hidden&&!modalOpen&&realMs>0){
-        // A player's spoken exchange holds the office clock and other routines,
-        // but its own lines must continue so the conversation can finish.
-        if(interactionSession?.state==='talking'&&!clock?.paused&&!root.OfficeMessages?.isOpen?.()){
+        // Paid professional sessions retain the old reading pause during migration.
+        // Free social exchanges advance with the ordinary clock, without an extra time charge.
+        if(paidDialogue&&!clock?.paused&&!root.OfficeMessages?.isOpen?.()){
           interactionSession.afterTick(realMs);
           if(interactionSession.done)interactionSession=null;
         }else if(!clock?.paused&&!reading){
           const before=Math.floor(clock.minute),progress=root.Career?.clockTick(owner,realMs)||{simMs:realMs,ended:false};
-          if(progress.simMs>0)tick(progress.simMs);
+          if(progress.morning){ensure(owner);lastClockSave=clock.minute;root.persistCareer?.();}
+          if(progress.simMs>0)tick(progress.simMs,realMs);
           if(Math.floor(clock.minute)!==before||progress.ended)root.refreshOfficeClock?.();
           if(clock.minute-lastClockSave>=15||progress.ended){lastClockSave=clock.minute;if(!root.officePreview)root.persistCareer?.();}
           if(progress.ended){
-            root.modal?.('18:00 · 工作日结束','今天的办公室时间已停止。你仍可处理未读消息和待办事项；准备好后再手动结算，进入下一个工作日。','<button class="primary" data-action="career-end">查看日结</button>');
+            root.advanceOfficeMorning?.();
           }
         }
       }
-      last=now;draw();followScroll();
-      root.OfficeMessages?.tick(now,!clock?.paused&&!hold&&!document.hidden);
+      if(root.LeagueMatchdayUI?.tick())return;
+      last=now;draw();followScroll();root.RevenueUI?.frame(now);root.WorkActivities?.frame(now);root.EquipmentUI?.frame(now);
+      root.LeadershipCallsUI?.tick(now);
+      root.OfficeMessages?.tick(now,!clock?.paused&&clock.minute<root.Career.LIGHTS_OUT&&!hold&&!document.hidden);
     }catch(e){const t=Date.now();if(t-frameErrorAt>5000){frameErrorAt=t;console.error('[office] frame error',e);}}
     if(!frameId&&host?.isConnected&&root.state?.page==='office')frameId=root.requestAnimationFrame(frame);
   }
@@ -779,15 +815,44 @@
     if(root.ResizeObserver){canvasObserver=new root.ResizeObserver(()=>{fitBuffer(canvas);draw();});canvasObserver.observe(canvas);}
     frameId=root.requestAnimationFrame(frame);
   }
-  function stop(endInteraction=true){if(endInteraction){cancelInteraction('离开办公室，已结束互动');cancelAllAmbient();effects=[];effectNodes.clear();ambientBubbles.clear();}if(frameId)root.cancelAnimationFrame(frameId);canvasObserver?.disconnect();canvasObserver=null;frameId=0;last=0;host=null;ctx=null;}
+  function stop(endInteraction=true){if(endInteraction){cancelInteraction('离开办公室，已结束互动');cancelAllAmbient();effects=[];effectNodes.clear();ambientBubbles.clear();}if(frameId)root.cancelAnimationFrame(frameId);canvasObserver?.disconnect();canvasObserver=null;frameId=0;last=0;host=null;ctx=null;if(projection){projection=null;actors.clear();owner=null;}}
+  function syncProjection(){
+    const entries=projection.entries();actors.clear();for(const a of entries)actors.set(a.member.ref,a);
+    const hits=host.querySelector('#office-actor-hits');
+    for(const a of entries)if(![...hits.querySelectorAll('[data-ref]')].some(b=>b.dataset.ref===a.member.ref)){
+      const b=root.document.createElement('button');b.className='office-player-hit';b.dataset.office='actor-select';b.dataset.ref=a.member.ref;b.hidden=true;hits.append(b);
+    }
+    loadImages();
+  }
+  function mountProjection(c,floor,view){
+    stop();owner=c;projection=view;visibleFloor=floor;host=root.document.querySelector('.office-page');
+    const canvas=host.querySelector('#office-actor-layer');ctx=canvas.getContext('2d');fitBuffer(canvas);syncProjection();draw();
+    if(root.ResizeObserver){canvasObserver=new root.ResizeObserver(()=>{fitBuffer(canvas);draw();});canvasObserver.observe(canvas);}
+    frameId=root.requestAnimationFrame(frame);
+  }
+  function resumeWorld(world){
+    stop();owner=null;ensure(world.c);
+    for(const [ref,r] of world.journeys){const a=actors.get(ref);if(a)a.routine=r;}
+  }
+  function checkpointJourneys(c){
+    const saved=c.office?.routines3d;if(owner!==c||saved?.day!==c.day)return;
+    for(const [ref,{routine:r}] of actors){
+      const entry=saved.actors[ref];if(!entry||entry.assignment!==r.seatKey)continue;
+      delete entry.journey;entry.action='return';entry.work=r.phase==='working'?r.elapsed/1000:0;entry.visits=r.visits;
+      if(r.activity==='dining'||r.activity==='commute'&&r.floor===1){
+        const j={diningSeatId:r.diningSeat?.id};for(const k of ['floor','position','phase','route','direction','elapsed','time','visits','entryWait','activity','diningHomeFloor'])if(r[k]!==undefined)j[k]=JSON.parse(JSON.stringify(r[k]));entry.journey=j;
+      }
+    }
+  }
   function interaction(){return interactionSession&&!interactionSession.done?interactionSession.snapshot():null;}
   function cancelInteraction(reason){
     const session=interactionSession;if(!session)return;
-    session.cancel(reason||(session.state==='approaching'?'已取消会合，未消耗行动力':'已结束交流，双方恢复原活动'));
+    session.cancel(reason||(session.state==='approaching'?'已取消会合，不另扣时间':'已结束交流，双方恢复原活动'));
     interactionSession=null;statusKey='';
   }
   function beginInteraction(ref,kind,topic){
     if(interaction())throw Error('请先完成或取消当前互动');
+    if(kind==='guide')return root.Project.coach(owner,root.people,Number(ref.replace('talent:','')),topic);
     const player=actors.get('player'),target=actors.get(ref),career=owner,day=career.day;
     const reason=root.OfficeSocial.deepReason(career,root.people,ref,kind,player?.routine.snapshot(),target?.routine.snapshot());
     if(reason)throw Error(reason);
@@ -830,6 +895,14 @@
     if(interaction()&&(ref==='player'||ref===interactionSession.ref)){root.toast?.('请先结束当前互动');return;}
     cancelAmbientFor(ref); // a direct order interrupts that colleague's small talk
     const a=actors.get(ref);if(!a)return;try{if(action==='water')a.routine.water();else if(action==='eat'){const seat=freeDiningSeat();if(!seat)throw Error('餐厅座位已满，请稍后再试');if(!a.routine.eat(seat))throw Error('请等人物回到工位后再去吃饭');following=true;selected=ref;}else if(['meeting','lounge','printer','reception','mensRoom','womensRoom'].includes(action)){if((action==='mensRoom'&&a.member.person?.gender==='女')||(action==='womensRoom'&&a.member.person?.gender==='男'))throw Error('请选择与人物相符的洗手间');a.routine.visit(action);}if(action==='stroll')a.routine.stroll();if(action==='return')a.routine.returnToDesk();if(action==='pause')a.routine.paused=!a.routine.paused;statusKey='';draw();}catch(e){root.toast?.(e.message);}
+  }
+  function movePlayerTo(point,floor){
+    const player=actors.get('player');
+    if(projection||!player||player.routine.floor!==floor||!root.Office.OFFICE_FLOORS.includes(floor)||interaction())return false;
+    if(!player.routine.moveTo(point))return false;
+    selected='player';following=false;statusKey='';
+    const picker=host?.querySelector('#office-life-person');if(picker)picker.value='player';
+    draw();return true;
   }
   function previewOnly(){if(!root.officePreview||!owner)throw Error('行为测试仅在办公室 MVP 预览中可用');}
   function previewPrepare(refs){
@@ -949,4 +1022,6 @@
   }
   function advance(ms,ref='player'){const a=actors.get(ref);if(!a)return;for(let n=0;n<ms;n+=100)a.routine.tick(Math.min(100,ms-n));if(recordArrival(a)&&!root.officePreview)root.persistCareer?.();draw();return a.routine.snapshot();}
   root.OfficeActor={markup,controls,mount,stop,action,select,cancelFollow,supports,ensure,advance,interaction,beginInteraction,cancelInteraction,effects:()=>effects.map(e=>({...e})),ambient:()=>[...ambientSessions.values()].map(amb=>({a:amb.a,b:amb.b,kind:amb.kind,state:amb.session.state})),selection:()=>({ref:selected,following}),snapshot:(ref='player')=>actors.get(ref)?.routine.snapshot(),snapshots:()=>[...actors.values()].map(a=>({ref:a.member.ref,name:a.member.name,source:a.source.src,ready:ready(a),...a.routine.snapshot()})),previewTest:{prepare:previewPrepare,pair:previewPair,queue:previewQueueConflict,complaint:previewQueueComplaint,mumble:previewMumble,command:previewCommand,player:previewPlayerInteraction,status:previewStatus,scripts:()=>({chat:AMBIENT_LINES.chat.length,guide:AMBIENT_LINES.guide.length,drink:AMBIENT_LINES.drink.length,argue:AMBIENT_ARGUE.length,fight:AMBIENT_DRAMA.fight.lines.length,romance:AMBIENT_DRAMA.romance.lines.length,affair:AMBIENT_DRAMA.affair.lines.length,hallway:HALLWAY_LINES.length})},map:MAP};
+  root.OfficeAmbientRules={choose:chooseAmbient,settle:settleAmbient,pair:pairRec,shift:shiftAffinity,thaw,temper:(c,m)=>temperOfMember(m,c),lines:AMBIENT_LINES,argue:AMBIENT_ARGUE,drama:AMBIENT_DRAMA,hallway:HALLWAY_LINES,queue:QUEUE_FIGHT,mumbles:WORK_MUMBLES};
+  Object.assign(root.OfficeActor,{movePlayerTo,mountProjection,resumeWorld,checkpointJourneys,entries:()=>[...actors.values()]});
 })(window);

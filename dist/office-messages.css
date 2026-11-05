@@ -1,5 +1,6 @@
 .desk-message{position:absolute;z-index:18;box-sizing:border-box;border:1px solid #becdb8;border-radius:16px;background:#fffff8f5;color:#284437;box-shadow:0 12px 36px #19392b30;backdrop-filter:blur(16px);line-height:1.5;}
 .desk-message[hidden],.desk-message-locator[hidden]{display:none!important}
+.desk-message.expanded{max-height:calc(100dvh - 48px);display:flex;flex-direction:column;z-index:35}.desk-message.expanded .desk-message-reader{min-height:0;flex:1}.desk-message.expanded .desk-message-head,.desk-message.expanded footer{flex-shrink:0}
 .desk-message:not(.detached)::after{content:'';position:absolute;left:var(--desk-arrow,50%);bottom:-8px;width:14px;height:14px;background:#fffff8;border-right:1px solid #becdb8;border-bottom:1px solid #becdb8;transform:translateX(-50%) rotate(45deg)}
 .desk-message-open{display:flex;flex-direction:column;text-align:left;width:100%;gap:6px;padding:16px 22px 16px 18px;color:inherit;background:none;border:0;border-radius:16px}
 .desk-message-open small{font-size:11px;letter-spacing:.06em;color:#6a7d65}.desk-message-open strong{font-size:14px}.desk-message-open span{font-size:12px;line-height:1.65;color:#778271}.desk-message-hide{position:absolute;right:5px;top:4px;background:none;border:0;color:#6a7d65}
@@ -7,3 +8,295 @@
 .desk-message-reader{max-height:min(48dvh,500px);overflow:auto;overscroll-behavior:contain;padding:0 18px}.desk-message-reader .ibx-read{padding:18px 0;border:0;box-shadow:none;background:transparent;min-height:0}.desk-message-reader .ibx-subject{font-size:18px}.desk-message-reader .ibx-body{font-size:14px;line-height:1.8}.desk-message-reader .ibx-read-head{gap:10px}.desk-message-reader .spine-opts{display:grid;gap:8px}.desk-message-reader .spine-opt{white-space:normal;text-align:left}
 .desk-message footer{display:flex;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid #dce3d4}.desk-message footer small{flex:1;font-size:10px;color:#7d8975}.desk-message footer button,.desk-message-locator{font-size:11px;padding:7px 9px;border:1px solid #ccd7c3;border-radius:8px;background:#edf3e6;color:#466746}.desk-message button:focus-visible{outline:2px solid #527f63;outline-offset:2px}
 @media(max-width:650px){.desk-message-reader{max-height:36dvh}.desk-message-locator{max-width:95px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+
+/* Holographic message archive, kept clear of the office clock. */
+/* Shared viewport shade for sidebar windows; onboarding supplies its own spotlight. */
+body:has(>dialog.message-window[open]):not(:has(#onboarding-meeting))::after{content:"";position:fixed;inset:0;z-index:39;background:rgba(3,10,18,.62);pointer-events:auto;cursor:pointer}
+dialog.message-window{position:fixed;z-index:40;inset:clamp(112px,15vh,155px) 0 auto;margin:0 auto;width:min(80vw,1360px);max-width:calc(100vw - 100px);height:calc(100dvh - clamp(112px,15vh,155px) - 155px);max-height:none;box-sizing:border-box;padding:30px 26px 22px;overflow:visible;border:1px solid #64eaff;border-radius:24px 34px 24px 34px;background:radial-gradient(ellipse at 60% 0,#20556b80,transparent 55%),linear-gradient(120deg,#092333f5,#071b29f7);color:#effaff;box-shadow:0 0 0 5px #5feaff14,0 0 22px #39dfff70,inset 0 0 35px #0e698130;font-family:'Microsoft YaHei',sans-serif;display:none;grid-template-rows:auto minmax(0,1fr);gap:16px}
+dialog.message-window[open]{display:grid}
+.message-window::backdrop{background:#03121e75}
+.message-frame{position:absolute;inset:-7px;pointer-events:none;border:2px solid #62eaff;clip-path:polygon(0 0,25% 0,25% 2px,2% 2px,2px 4%,2px 96%,3% calc(100% - 2px),38% calc(100% - 2px),38% 100%,0 100%,0 0,100% 0,100% 100%,70% 100%,70% calc(100% - 2px),97% calc(100% - 2px),calc(100% - 2px) 96%,calc(100% - 2px) 4%,97% 2px,75% 2px,75% 0);filter:drop-shadow(0 0 5px #5eeaff)}
+.message-window:before,.message-window:after{content:'';position:absolute;width:90px;height:32px;pointer-events:none;border-top:4px solid #d9ffff;border-left:4px solid #d9ffff;transform:skewY(-42deg);filter:drop-shadow(0 0 6px #20dfff)}
+.message-window:before{top:-5px;left:-6px}.message-window:after{bottom:-5px;right:-6px;transform:rotate(180deg) skewY(-42deg)}
+.message-window .heading{margin:0;padding:0 60px 0 66px;min-height:60px;display:block;position:relative}.message-window .heading:before{content:'▤';position:absolute;left:12px;top:0;font-size:38px;color:#d7f7ff}.message-window .heading h1,.message-window .heading h2{font-size:30px;letter-spacing:2px;color:#f3fbff;margin:0 0 7px}.message-window .heading p{font-size:13px;line-height:1.6;color:#b8d7e8;margin:0}
+.message-window-close{position:absolute;right:22px;top:18px;width:46px;height:46px;border:1px solid #69eaff;border-radius:12px;background:#092a3e;color:#fff;font-size:34px;line-height:1;cursor:pointer;z-index:2;box-shadow:inset 0 0 16px #13cfff25}
+.message-window .ibx-layout{display:grid;grid-template-columns:minmax(280px,37%) minmax(0,1fr);gap:16px;height:auto;min-height:0;overflow:hidden}
+.message-window .panel{background:linear-gradient(130deg,#12384e99,#061b2999);border:1px solid #4bcfeaaa;border-radius:16px;box-shadow:inset 0 0 18px #27cfff12;color:#ecf8ff;min-width:0}
+.message-window .ibx-list{display:flex;flex-direction:column;min-height:0;padding:16px 12px;overflow:hidden}.message-window .ibx-list>[data-page]{align-self:flex-start;margin:0 0 12px 6px;padding:10px 18px;border:1px solid #55e6ff;border-radius:10px;background:#0c3549;color:#d9f5ff;box-shadow:inset 0 0 12px #13cfff20}
+.message-window .ibx-list-head{padding:4px 10px 14px;border:0}.message-window .ibx-list-head strong{color:white;font-size:20px}.message-window .muted{color:#a8cbdc}
+.message-window .ibx-filters{display:flex;gap:6px;flex-wrap:wrap;padding:0 10px 14px;border:0}.message-window .ibx-filters button{border:1px solid #477e9e;background:#102e47;color:#c3d9e8;border-radius:22px;padding:6px 12px;font-size:13px}.message-window .ibx-filters button.active{background:#a1efff;color:#1646bf;border-color:#63e5ff;box-shadow:0 0 13px #3edfff9c}
+.message-window .ibx-rows{flex:1;min-height:0;max-height:none;overflow:auto;padding:3px;scrollbar-width:thin;scrollbar-color:#33738b transparent}
+.message-window .ibx-row{min-height:88px;border:0;border-bottom:1px solid #3e718155;border-radius:0;padding:12px 10px;background:transparent;color:#edf8ff;gap:12px}.message-window .ibx-row.active{background:linear-gradient(100deg,#1b5676bb,#153e6399);border:1px solid #7aeeff;border-radius:10px;box-shadow:inset 0 0 15px #36cdff33,0 0 9px #53e6ff88}.message-window .ibx-row-main strong{color:#eaf7ff;font-size:15px}.message-window .ibx-row-main small{color:#a6c8df;font-size:12px;margin-top:6px}.message-window .ibx-dot{background:#4ceaff;box-shadow:0 0 8px #46dfff}.message-window .ibx-av{width:54px;height:54px;border-radius:50%;border:1px solid #b9edff;overflow:hidden;background:#1a455a;flex-shrink:0}.message-window .ibx-av.lg{width:76px;height:76px}.message-window .ibx-av .avatar{width:100%!important;height:100%!important;border-radius:50%;margin:0;border:0}
+.message-window .ibx-read{padding:18px 24px;overflow:auto;min-height:0;scrollbar-color:#33738b transparent}.message-window .ibx-read-head{gap:22px;padding-bottom:18px;border-bottom:1px solid #487d9455}.message-window .ibx-read-head strong{font-size:24px;color:#f2faff}.message-window .ibx-read-head small{font-size:14px;color:#aeccdf;margin-top:7px}.message-window .ibx-subject{font-size:23px;color:#fff;line-height:1.5;margin:18px 0 10px}.message-window .ibx-body{color:#eff7fc;font-size:16px;line-height:1.85}.message-window .ibx-read :is(.ibx-contest-bar,.ibx-project-jump,.ibx-weekly-cover,.spine-chosen){background:#163c5099;color:#d9efff;border:1px solid #467d94;border-radius:13px}.message-window .ibx-read button{background:#123d51;color:#ecfaff;border:1px solid #5bdaef;border-radius:10px}.message-window button:focus-visible{outline:2px solid #c5faff;outline-offset:3px}
+@media(max-width:1100px){dialog.message-window{width:90vw;padding:22px 16px;max-width:calc(100vw - 80px)}.message-window .ibx-layout{grid-template-columns:36% minmax(0,1fr)}.message-window .ibx-read{padding:16px}.message-window .ibx-body{font-size:14px}.message-window .ibx-av{width:40px;height:40px}.message-window .ibx-row-main strong{font-size:13px}}
+@media(max-width:700px){dialog.message-window{inset:82px 8px auto 72px;margin:0;width:auto;max-width:none;height:calc(100dvh - 190px);padding:16px 10px;border-radius:16px}.message-window .heading{padding:0 42px 0 0}.message-window .heading:before{display:none}.message-window .heading h1{font-size:20px}.message-window .heading p{font-size:10px}.message-window-close{right:10px;top:12px;width:32px;height:32px;font-size:26px}.message-window .ibx-layout{grid-template-columns:1fr;grid-template-rows:40% minmax(0,1fr);gap:8px}.message-window .ibx-list{padding:8px}.message-window .ibx-list>[data-page]{display:none}.message-window .ibx-list-head{padding:3px 6px}.message-window .ibx-list-head strong{font-size:14px}.message-window .ibx-filters{padding:6px;gap:4px}.message-window .ibx-filters button{font-size:10px;padding:3px 7px}.message-window .ibx-row{min-height:64px}.message-window .ibx-read-head .ibx-av{width:44px;height:44px}.message-window .ibx-read-head strong{font-size:18px}.message-window .ibx-subject{font-size:17px}}
+
+dialog.message-window{border-radius:2px;border:0;box-shadow:0 0 24px #22dfff40;clip-path:polygon(0 28px,28px 0,calc(100% - 28px) 0,100% 28px,100% calc(100% - 28px),calc(100% - 28px) 100%,28px 100%,0 calc(100% - 28px))}
+.message-window::backdrop{backdrop-filter:none}
+.message-window:before,.message-window:after{display:none}
+.message-window .message-frame{inset:0;width:100%;height:100%;border:0;clip-path:none;filter:drop-shadow(0 0 4px #30dfff);fill:none;stroke:#66e6fc;stroke-width:1.3;pointer-events:none}
+.message-frame path{vector-effect:non-scaling-stroke}.message-frame .message-trace{stroke:#c5ffff;stroke-width:2}
+.message-window .heading>div{background:none;border:0;box-shadow:none;padding:0}
+.message-window .heading:before{content:'';width:34px;height:34px;border:2px solid #d7f7ff;border-radius:50%;top:4px;background:linear-gradient(#d7f7ff,#d7f7ff) 8px 11px/18px 2px no-repeat,linear-gradient(#d7f7ff,#d7f7ff) 8px 19px/12px 2px no-repeat}
+.message-window .panel{border-radius:2px;clip-path:polygon(0 12px,12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px))}
+.message-window .ibx-read-head{background:radial-gradient(circle,#39c9fc55 1px,transparent 1.5px) right top/13px 13px no-repeat}
+
+/* Read and hover states must not inherit the old light inbox palette. */
+.message-window .ibx-row:not(.active){background:#0d293a;opacity:1;box-shadow:none}
+.message-window .ibx-row:not(.active):hover{background:#173d52;opacity:1}
+.message-window .ibx-row:not(.active) .ibx-row-main strong{color:#dcebf6;font-weight:500}
+.message-window .ibx-row:not(.active) .ibx-row-main small{color:#a6c8df}
+.message-window .ibx-row:not(.active) .ibx-av{opacity:1}
+.message-window .ibx-row.urgent:not(.active) .ibx-row-main strong{color:#ffd2d9;font-weight:700}
+
+/* Shared shell for sidebar workspaces; feature controllers keep their original page identity. */
+dialog.workspace-window{width:min(88vw,1480px);grid-template-rows:54px minmax(0,1fr);gap:12px;padding:24px 24px 20px}
+.workspace-window-head{position:relative;padding:4px 64px 8px 14px;border-bottom:1px solid #4ab8ce44}.workspace-window-head h1{color:#f0faff;font-size:27px;letter-spacing:2px;margin:0}.workspace-window-head .message-window-close{top:-10px;right:0}
+.workspace-window-body{position:relative;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#39859b #0c2536;color:#d5e9f4;padding:4px 8px 12px;color-scheme:dark}
+.workspace-window-body>.heading{padding:8px 0 16px;min-height:0}.workspace-window-body>.heading:before{display:none}.workspace-window-body>.heading h1{display:none}
+.workspace-window .workspace-window-body :is(.panel,.task-card,.project-card,.project-sidebar,.project-main-panel,.org-card,.company-intro-placeholder,.team-card,.candidate-card,.calendar-page,.hh-panel,.hh-card):not(.pl-league-page *){background:linear-gradient(130deg,#16384cf2,#0a2232f5);border-color:#4488a266;color:#deedf8;box-shadow:inset 0 1px #b6f5ff10}
+.workspace-window .workspace-window-body :is(h1,h2,h3,h4,strong,label):not(.pl-league-page *){color:#e3f2fc}
+.workspace-window .workspace-window-body :is(p,small,.muted):not(.pl-league-page *){color:#aac6d7}
+.workspace-window .workspace-window-body :is(input,select,textarea){background:#0b2334;color:#e3f3ff;border-color:#41788d}
+.workspace-window .workspace-window-body button:not(.primary):not(.active):not(.portrait):not(.title-game-button):not(.rated):not(.pl-league-page *){color:#cce5f3;border-color:#487f9855}
+.workspace-window .workspace-window-body :is(.secondary,.task-chapters button,.project-nav-list button):not(.pl-league-page *){background:#13354a;border-color:#448ca6;color:#d0eaf9}
+.workspace-window .workspace-window-body :is(button.active,.primary):not(.pl-league-page *){background:linear-gradient(120deg,#1b7193,#164158);border-color:#65def4;color:#f0fcff}
+.workspace-window .workspace-window-body :is(.tasks-page,.project-page,.org-page,.hh-page,.calendar-page){height:auto;min-height:0;max-height:none;width:100%;max-width:none;margin:0}
+.workspace-window .workspace-window-body .tasks-page{height:100%}.workspace-window .workspace-window-body .task-content{min-height:0}
+.workspace-window .workspace-window-body .project-main-panel{max-height:100%;overflow:auto}
+.workspace-window .workspace-window-body .title-lobby{height:100%;min-height:420px}.workspace-window .workspace-window-body .title-command-area{width:94%}.workspace-window[data-workspace="title"] .workspace-window-body{padding:0}
+@media(max-width:700px){dialog.workspace-window{width:auto;padding:18px 10px 12px;grid-template-rows:40px minmax(0,1fr)}.workspace-window-head{padding-left:4px}.workspace-window-head h1{font-size:20px}.workspace-window-head .message-window-close{top:-5px}.workspace-window-body{padding:0 2px 8px}.workspace-window .workspace-window-body :is(.project-layout,.org-layout,.team-grid){grid-template-columns:1fr}}
+@media(max-height:600px){dialog.workspace-window{top:80px;height:calc(100dvh - 175px);padding-top:14px;grid-template-rows:34px minmax(0,1fr)}.workspace-window-head h1{font-size:20px}.workspace-window-head .message-window-close{height:30px;width:30px;top:-4px}}
+
+/* Replace legacy white surfaces inside the shared dark workspace. */
+dialog.workspace-window .workspace-window-body :is(.cal-day,.cal-slots>div,.cal-item,.activity-card,.recruit-launch,.launch-card,.recruit-catalog-link,.company-tabs,.org-chart-panel,.org-toolbar,.org-viewport,.org-detail,.org-node,.org-node.is-unit,.org-heading,.org-segment,.org-search,.org-map-footer,.org-search-results,.org-monogram,.org-branch){background:#102e40;color:#d7eaf5;border-color:#42758b;box-shadow:none}
+dialog.workspace-window .workspace-window-body :is(.cal-day.selected,.cal-day.today,.org-node.is-selected,.org-node.is-player){background:#1b4a60;border-color:#76daec;color:#f2fbff}
+dialog.workspace-window .workspace-window-body :is(.cal-day b,.cal-empty,.org-node-copy>span,.org-detail-role,.org-detail dt,.org-detail dd,.org-unit-detail,.company-tabs button,.org-unit-tag){color:#b5d6e7}
+dialog.workspace-window .workspace-window-body :is(.cal-book button,.cal-week header button,.org-button,.org-branch){background:#184258;color:#dcf5ff;border-color:#4e92a8}
+dialog.workspace-window .workspace-window-body :is(.hh-page button[aria-current],.hh-page button[aria-selected="true"],.hh-page button.active,.company-tabs button[aria-current="page"]):not(.pl-league-page *){background:#1b607b;color:#edfbff;border-color:#60def1}
+dialog.workspace-window .workspace-window-body .heading:before{display:none}dialog.workspace-window .workspace-window-body .heading{padding-left:0}
+dialog.workspace-window .workspace-window-body .org-page{--org-ink:#d7eaf5;--org-muted:#a9c7d7;--org-line:#416e83}
+
+/* Use the available lower viewport for the modal workspace. */
+dialog.message-window{height:calc(100dvh - clamp(112px,15vh,155px) - 24px)}
+@media(max-width:700px){dialog.message-window{height:calc(100dvh - 98px)}}
+@media(max-height:600px){dialog.workspace-window{height:calc(100dvh - 96px)}}
+
+/* Recruitment dossier uses the same dark surfaces as its workspace shell. */
+dialog.workspace-window[data-workspace="interns"]{--muted:#aac6d7;--blue:#78d9f3;--line:#395c70}
+dialog.workspace-window[data-workspace="interns"] :is(.recruit-toolbar,.channel,.search,.profilehero,.listfoot,.detailfoot,.quote,.composer,.hint,.career-status,.note,.schedule-entry,.breakthrough-banner){background:#102e40;color:#d7eaf5;border-color:#416e83;box-shadow:none}
+dialog.workspace-window[data-workspace="interns"] :is(.channel.selected,.candidate.active){background:#1b455c;border-color:#69cbe2;box-shadow:inset 0 0 0 1px #69cbe222}
+dialog.workspace-window[data-workspace="interns"] :is(.channel:hover,.candidate:hover){background:#204c61}
+dialog.workspace-window[data-workspace="interns"] .candidate{color:#d7eaf5;border-color:#395c70}
+dialog.workspace-window[data-workspace="interns"] :is(.channel .iconbox,.channel:nth-child(2) .iconbox,.channel:nth-child(3) .iconbox){background:#20475c;color:#80d9ef;box-shadow:none}
+dialog.workspace-window[data-workspace="interns"] :is(.personal-quote,.availability,.section ul,.infogrid,.quote,.chatdate,.message time,.recruit-toolbar>span,.rating,.schedule-entry span){color:#b9d3e2}
+dialog.workspace-window[data-workspace="interns"] :is(.profilelinks button,.quickbuttons button,.interviewhead .soft,.interviewhead .secondary,.review .soft){background:#1b4055;color:#d8edf8;border-color:#4b8197}
+dialog.workspace-window[data-workspace="interns"] .message .bubble{background:#17394e;color:#dfedf6;border-color:#406d83;box-shadow:none}
+dialog.workspace-window[data-workspace="interns"] .message.mine .bubble{background:#205369;color:#effbff;border-color:#5aacc2}
+dialog.workspace-window[data-workspace="interns"] .chat{background:#102a3b}
+dialog.workspace-window[data-workspace="interns"] :is(.pill,.candidate .pill,.profilehero .pill){background:#24475f;color:#cce8ff;border-color:#4c7893}
+dialog.workspace-window[data-workspace="interns"] :is(.pill.gray,.candidate .pill.gray){background:#253b4b;color:#bdcdd9;border-color:#4e6575}
+dialog.workspace-window[data-workspace="interns"] :is(.pill.green,.candidate .pill.green,.candidate-source){background:#1c463f;color:#a3e0cc;border-color:#43796b}
+dialog.workspace-window[data-workspace="interns"] .pill.purple{background:#393652;color:#d8ccff;border-color:#73628c}
+dialog.workspace-window[data-workspace="interns"] :is(input,textarea)::placeholder{color:#94afc3;opacity:1}
+dialog.workspace-window[data-workspace="interns"] .workspace-window-body .rating button{color:#526f84}
+dialog.workspace-window[data-workspace="interns"] .workspace-window-body .rating button.rated{color:#f4cc79;text-shadow:0 0 8px #f4c95d55}
+dialog.workspace-window[data-workspace="interns"] :is(.panelhead,.tabs,.section,.quickarea){border-color:#395c70}
+
+/* Dark workspace surfaces, including populated projects and detail tabs. */
+dialog.workspace-window{--muted:#abc6d8;--line:#395e73;--blue:#82d7f2}
+dialog.workspace-window .workspace-window-body :is(.pool-filter-bar,.pool-empty,.project-nav-card,.project-hero,.pnc-progress-box,.project-sidebar-tip,.pdh-guidelines,.pdh-stat-box,.project-task-card,.ptc-seats-container,.ptc-seat-box,.project-culture-bar,.project-unstarted-hero,.puh-spec-item,.puh-tasks-box,.puh-task-row,.project-settled-hero,.project-lifecycle-next,.psh-growth-card,.psh-growth-item,.product-workspace-empty,.product-outcome-card,.product-outcome-metrics span,.product-launch,.launch-metrics div,.launch-feedback article,.iteration-review,.iteration-chosen,.launch-feedback-pending,.product-phase-nav,.launch-reveal-track,.ptc-staffing,.project-staffing-review,.launch-org-impact,.ptc-collab-row,.ptc-collab-locked,.project-help-text,.org-hint,.org-unit-tag,.org-unit-detail,.org-trust,.org-abilities,.org-family-grid>span,.catalog-stat-card,.catalog-subbox,.risk-box,.analytics-toolbar,.analytics-kpi-card,.analytics-brief,.analytics-milestone,.analytics-voice,.recruit-waiting,.recruit-pending,.mindset-panel,.career-status){background:#102e40;color:#d7eaf5;border-color:#416e83;box-shadow:none}
+dialog.workspace-window .workspace-window-body :is(.project-nav-card.active,.project-nav-card:hover,.ptc-seat-box:hover,.product-phase-nav button.active,.catalog-filters button.active,.analytics-scope-tabs button.active){background:#1e4d64;border-color:#65cbe1;color:#effaff}
+dialog.workspace-window .workspace-window-body :is(.ps-count,.ps-ap-tag,.pool-filter-tab em,.proj-type-tag,.proj-badge,.ptc-seq,.task-pill,.seat-tag,.puh-seq,.puh-dep-pill,.ptc-role-chips span,.ptc-impact-chips b,.ptc-collab-row>i,.project-help,.catalog-archetype,.pill,.cal-today-tag,.activity-head>b,.analytics-scope-tabs b,.analytics-kpi-top i){background:#24485e;color:#cee9fa;border-color:#49768d}
+dialog.workspace-window .workspace-window-body :is(.proj-badge.risk,.task-pill.amber,.ptc-role-chips .missing,.mindset-tag.warn,.mindset-tag.risk){background:#483b2b;color:#f5d492;border-color:#927849}
+dialog.workspace-window .workspace-window-body :is(.proj-badge.ok,.proj-badge.settled,.task-pill.green,.pill.green,.ptc-role-chips .covered,.mindset-tag.good){background:#1c463f;color:#a9e5cb;border-color:#457969}
+dialog.workspace-window .workspace-window-body :is(.proj-mini-meter,.project-meter,.org-trust>i,.mindset-bar){background:#2a495d}
+dialog.workspace-window .workspace-window-body :is(.catalog-filters button,.analytics-scope-tabs button,.product-phase-nav button,.iteration-review button,.seat-remove-btn){background:#173b50;color:#d7eaf5;border-color:#49768d}
+dialog.workspace-window .workspace-window-body :is(.project-page-wrap,.org-detail,.catalog-page,.analytics-page){color:#d7eaf5}
+dialog.workspace-window .workspace-window-body :is(.project-page-wrap,.org-detail,.catalog-page,.analytics-page) :is(p,small,li,dt,dd,label){color:#b3cfdf}
+dialog.workspace-window .workspace-window-body :is(.pnc-title,.pnc-desc,.pnc-progress-text,.pdh-title,.pdh-sub,.ptc-title,.ptc-collab-head span,.ptc-collab-row>b,.ptc-collab-locked>small,.ptc-collab-locked>span,.ptc-seat-box,.puh-task-row,.project-help,.org-unit-detail,.catalog-stat-card,.catalog-subbox,.risk-box){color:#bed7e6}
+dialog.workspace-window .workspace-window-body :is(.catalog-card,.catalog-card [style*="background"]:not(.portrait-art):not(.ability-bar-fill)){background:#123347!important;color:#c4dfec;border-color:#416e83}
+dialog.workspace-window .workspace-window-body :is(.catalog-name,.catalog-name-link,.catalog-meta,.catalog-layer-label,.catalog-stat-card span){color:#c6dfed}
+
+dialog.workspace-window .workspace-window-body :is(.battle-gate,.battle-gate-icon){background:#15354a;color:#bdd6e5;border-color:#416e83;opacity:1}
+dialog.workspace-window .workspace-window-body :is(.battle-gate-copy>span,.ptc-seats-title,.pnc-active-hint){color:#b8d9eb}
+dialog.workspace-window .project-page-wrap [style*="color"]{color:#b8d2e3!important}
+dialog.workspace-window .workspace-window-body .stage-review-banner{background:#3c3627;border-color:#96824e;color:#f0ddb0}
+
+/* The project workspace owns scrolling; the surrounding dialog stays fixed. */
+dialog.workspace-window[data-workspace="projects"] .workspace-window-body{overflow:hidden;display:flex;flex-direction:column}
+dialog.workspace-window[data-workspace="projects"] .project-page-wrap{height:100%;min-height:0;overflow:hidden;flex:1}
+dialog.workspace-window[data-workspace="projects"] .project-workspace{min-height:0;margin-bottom:0;overflow:hidden}
+dialog.workspace-window[data-workspace="projects"] .project-main-panel{min-height:0;height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#39859b #0c2536}
+dialog.workspace-window[data-workspace="projects"] .stage-review-banner{flex-shrink:0}
+@media(max-width:1080px){
+ dialog.workspace-window[data-workspace="projects"] .project-workspace{display:block;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#39859b #0c2536}
+ dialog.workspace-window[data-workspace="projects"] .project-sidebar{height:auto;overflow:visible;margin-bottom:12px}
+ dialog.workspace-window[data-workspace="projects"] .project-main-panel{height:auto;max-height:none;overflow:visible}
+}
+/* Keep project navigation compact and place review within the task sequence. */
+dialog.workspace-window[data-workspace="projects"] .project-page-wrap>.heading>div:first-child{display:none}
+dialog.workspace-window[data-workspace="projects"] .project-page-wrap>.heading{min-height:0;padding:0 0 10px;margin-bottom:0}
+dialog.workspace-window[data-workspace="projects"] .project-tasks-header{margin-top:0}
+dialog.workspace-window[data-workspace="projects"] .compact-task-grid>.battle-gate{grid-column:1/-1;margin:0;padding:12px 14px;border-radius:8px;border-width:1px;border-style:dashed;background:#102a3b;box-shadow:none;gap:12px}
+dialog.workspace-window[data-workspace="projects"] .compact-task-grid>.battle-gate .battle-gate-icon{width:26px;height:26px;flex-basis:26px;font-size:18px;background:transparent;color:#85aabe}
+dialog.workspace-window[data-workspace="projects"] .compact-task-grid>.battle-gate .battle-gate-copy>span{font-size:11px;color:#9cbdd1}
+dialog.workspace-window[data-workspace="projects"] .compact-task-grid>.battle-gate .battle-gate-copy>strong{font-size:13px;font-weight:500;color:#c2d9e7}
+dialog.workspace-window[data-workspace="projects"] .compact-task-grid>.battle-gate .battle-gate-copy>small{font-size:11px;color:#91afc3}
+dialog.workspace-window[data-workspace="projects"] .compact-task-grid>.battle-gate.is-ready{border-style:solid;border-color:#64bfd3;background:#173e51}
+
+/* Recruitment selection uses outlines and underlines rather than bright fills. */
+dialog.workspace-window[data-workspace="interns"] .workspace-window-body :is(.tabs button,.tabs button.active,.tabs button:hover,.listfilter button,.listfilter button.active,.listfilter button:hover){background:transparent;box-shadow:none;color:#b6cddd}
+dialog.workspace-window[data-workspace="interns"] .workspace-window-body .tabs button.active{color:#e6f7ff;border-bottom-color:#80ccdf}
+dialog.workspace-window[data-workspace="interns"] .workspace-window-body .listfilter button{border-radius:0;border-bottom:2px solid transparent}
+dialog.workspace-window[data-workspace="interns"] .workspace-window-body .listfilter button.active{color:#e6f7ff;border-bottom-color:#80ccdf}
+dialog.workspace-window[data-workspace="interns"] .workspace-window-body :is(.channel.selected,.channel:hover,.candidate.active,.candidate:hover){background:#102e40;box-shadow:none}
+dialog.workspace-window[data-workspace="interns"] .workspace-window-body :is(.channel.selected,.candidate.active){border-color:#70adbf;box-shadow:inset 2px 0 #70adbf}
+
+.interview-ready{display:flex;flex:1;min-height:320px;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 24px;gap:14px}
+.interview-ready .avatar.interview-ready-avatar{width:78px;height:94px;border-radius:14px;border:1px solid #6699ae;margin-bottom:4px}
+.interview-ready-label{font-size:11px;letter-spacing:2px;color:#95bfd2}
+.interview-ready h2{font-size:25px;margin:0}
+.interview-ready p{font-size:13px;line-height:1.9}
+.interview-ready small{font-size:11px;line-height:1.7;color:#9ebacf}
+.workspace-window .interview-ready .interview-start-cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:280px;min-height:54px;margin:12px 0 4px;border-radius:9px;font-size:17px;font-weight:700;border:1px solid #7bd4e8;background:linear-gradient(120deg,#23657f,#164257);color:#effaff;box-shadow:0 6px 20px #0003}
+.workspace-window .interview-ready .interview-start-cta:hover:not(:disabled){background:#286980;border-color:#b2efff}
+/* Team surface: a lighter navy layer above the dark company workspace. */
+dialog.workspace-window[data-workspace="orgchart"] .company-team-page{background:#254356;border-color:#42647a;box-shadow:none;color:#e3f2fc}
+dialog.workspace-window[data-workspace="orgchart"] .company-team-page :is(h1,h2,h3){color:#e3f2fc;text-shadow:none}
+dialog.workspace-window[data-workspace="orgchart"] .company-team-page>.heading p{color:#b9d1e0}
+/* Team cards use the company's dark palette, including legacy soft actions. */
+dialog.workspace-window[data-workspace="orgchart"] .company-team-page .team-card :is(button.soft,.growth-action-btn.soft){background:#173e55;border:1px solid #52869f;color:#e0f2ff;box-shadow:none}
+dialog.workspace-window[data-workspace="orgchart"] .company-team-page .team-card :is(button.soft,.growth-action-btn.soft):hover:not(:disabled){background:#23556d;border-color:#83cce1;color:#fff}
+dialog.workspace-window[data-workspace="orgchart"] .company-team-page .team-card button:focus-visible{outline:2px solid #83d9ed;outline-offset:2px}
+dialog.workspace-window[data-workspace="orgchart"] .company-team-page .team-card button:disabled{background:#243e4d;border-color:#496575;color:#a7bdca;opacity:1;cursor:not-allowed}
+dialog.workspace-window[data-workspace="orgchart"] .company-team-page .career-status .market-note{background:#274b61;color:#d1e8f6;border:1px solid #4d778e}
+dialog.workspace-window[data-workspace="orgchart"] .company-team-page .career-status .market-note.below{background:#493d29;color:#ffe0a0;border-color:#8d774a}
+dialog.workspace-window[data-workspace="orgchart"] .company-team-page .team-status-badge{background:#203d50;color:#daebf6;border-color:#628398;box-shadow:none}
+dialog.workspace-window[data-workspace="orgchart"] .company-team-page .team-status-badge.joined{background:#1c463f;color:#b8f0d7;border-color:#528b79}
+dialog.workspace-window[data-workspace="orgchart"] .company-team-page :is(.growth-line>span,.growth-head-row small,.growth-idle,.growth-no-mentor,.mindset-gauge>span){color:#b5cede}
+dialog.workspace-window[data-workspace="orgchart"] .company-team-page .growth-mentoring{color:#8bdcf4}
+dialog.workspace-window[data-workspace="orgchart"] .company-team-page .growth-line .score-good{color:#8cdbb2}
+
+dialog.workspace-window[data-workspace="orgchart"] .company-team-page .growth-line .score-mid{color:#8fc9ff}
+dialog.workspace-window[data-workspace="orgchart"] .company-team-page .growth-line .score-warn{color:#ffd195}
+dialog.workspace-window[data-workspace="orgchart"] .company-team-page .reassign-hint{background:#49352c;color:#ffd1af;border-color:#956e50}
+
+/* Recruitment channel board */
+dialog.workspace-window[data-workspace="interns"]{grid-template-rows:0 minmax(0,1fr);gap:0;padding:16px 19px 17px}
+dialog.workspace-window[data-workspace="interns"] .workspace-window-head{height:0;padding:0;border:0;position:static}
+dialog.workspace-window[data-workspace="interns"] .workspace-window-head h1{display:none}
+dialog.workspace-window[data-workspace="interns"] .workspace-window-head .message-window-close{top:29px;right:33px;z-index:8}
+dialog.workspace-window[data-workspace="interns"] .workspace-window-body{padding:0 4px 8px}
+dialog.workspace-window[data-workspace="interns"] .recruit-hero{min-height:154px;box-sizing:border-box;display:flex;align-items:center;padding:23px 34px;border:1px solid #43829a;border-radius:12px;background:linear-gradient(90deg,#061d30 0%,#0a2438ee 40%,#0d2436c4 100%),linear-gradient(#3a4c5a8c,#3a4c5a8c),url('assets/recruitment-desk-v1.png') center 52%/cover;box-shadow:inset 0 1px #a8eaff36,0 16px 32px #03121f45}
+dialog.workspace-window[data-workspace="interns"] .recruit-hero-copy{max-width:75%;position:relative;z-index:1}
+dialog.workspace-window[data-workspace="interns"] .recruit-hero-kicker{color:#8ccce2;font-size:10px;font-weight:800;letter-spacing:.23em}
+dialog.workspace-window[data-workspace="interns"] .recruit-hero h1{margin:6px 0 5px;color:#f1fbff;font-size:clamp(28px,3vw,42px);line-height:1.1;letter-spacing:.06em;text-shadow:0 3px 15px #00101f}
+dialog.workspace-window[data-workspace="interns"] .recruit-hero p{margin:0;color:#c7e2f0;font-size:14px;line-height:1.6;text-shadow:0 2px 8px #00101f}
+dialog.workspace-window[data-workspace="interns"] .recruit-hero-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+dialog.workspace-window[data-workspace="interns"] .recruit-hero-actions button{min-height:34px;padding:6px 12px;border:1px solid #63a8c266;border-radius:7px;background:#173b55d9;color:#edfaff;font-size:12px}
+dialog.workspace-window[data-workspace="interns"] .recruit-hero-actions button:hover{background:#24546e;border-color:#78cfeb}
+dialog.workspace-window[data-workspace="interns"] .recruit-launch{margin:14px 0 0;padding:17px 18px 13px;border-radius:12px;background:linear-gradient(120deg,#102f44,#0c2639);border:1px solid #386c85}
+dialog.workspace-window[data-workspace="interns"] .recruit-launch-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:0 4px 13px}
+dialog.workspace-window[data-workspace="interns"] .recruit-launch-head h2{position:relative;margin:0 0 4px;padding-left:16px;color:#eefaff;font-size:21px;line-height:1.2}
+dialog.workspace-window[data-workspace="interns"] .recruit-launch-head h2:before{content:"";position:absolute;left:0;top:2px;width:5px;height:22px;border-radius:3px;background:#9beeff;box-shadow:0 0 12px #67daf8}
+dialog.workspace-window[data-workspace="interns"] .recruit-launch-head p{margin:0 0 0 16px;color:#b5d0e0;font-size:13px}
+dialog.workspace-window[data-workspace="interns"] .recruit-launch-head button{white-space:nowrap;padding:8px 12px}
+dialog.workspace-window[data-workspace="interns"] .launch-grid{gap:14px;margin:0;align-items:stretch}
+dialog.workspace-window[data-workspace="interns"] .launch-card{display:flex;flex-direction:column;position:relative;isolation:isolate;overflow:hidden;min-width:0;min-height:415px;box-sizing:border-box;padding:0 16px 16px;border:1px solid #4785a2;border-radius:12px;background:linear-gradient(160deg,#153c55,#12293e 65%);color:#e5f3fd;box-shadow:inset 0 1px #d7f9ff20,0 8px 18px #0418254d}
+dialog.workspace-window[data-workspace="interns"] .launch-card.channel-social{border-color:#8d6865;background:linear-gradient(160deg,#473346,#1e293d 67%)}
+dialog.workspace-window[data-workspace="interns"] .launch-card.channel-peer{border-color:#69638e;background:linear-gradient(160deg,#303c5e,#1a2941 67%)}
+dialog.workspace-window[data-workspace="interns"] .launch-card:before{content:"";position:absolute;inset:0 0 auto;height:183px;z-index:-2;background-image:url('assets/recruitment-channels-v1.png');background-repeat:no-repeat;background-size:300% auto;background-position:0 37%}
+dialog.workspace-window[data-workspace="interns"] .launch-card.channel-social:before{background-position:50% 47%}
+dialog.workspace-window[data-workspace="interns"] .launch-card.channel-peer:before{background-position:100% 47%}
+dialog.workspace-window[data-workspace="interns"] .launch-card:after{content:"";position:absolute;inset:0 0 auto;height:206px;z-index:-1;background:linear-gradient(180deg,#081b2b05 0%,#0c27384d 42%,#112e42 94%)}
+dialog.workspace-window[data-workspace="interns"] .launch-card.channel-social:after{background:linear-gradient(180deg,#10152605,#34273b66 40%,#29283b 95%)}
+dialog.workspace-window[data-workspace="interns"] .launch-card.channel-peer:after{background:linear-gradient(180deg,#111b3005,#26354b66 40%,#202e49 95%)}
+dialog.workspace-window[data-workspace="interns"] .launch-card-head{display:flex;align-items:center;gap:11px;min-height:69px;margin-top:111px;padding-bottom:7px}
+dialog.workspace-window[data-workspace="interns"] .launch-card-icon{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:9px;background:#184e71d9;border:1px solid #82ddf66e;color:#a7efff}
+dialog.workspace-window[data-workspace="interns"] .channel-social .launch-card-icon{background:#924658bf;border-color:#f3a4ae66;color:#ffe0dd}
+dialog.workspace-window[data-workspace="interns"] .channel-peer .launch-card-icon{background:#514a8ebf;border-color:#d3c3ff66;color:#e0d9ff}
+dialog.workspace-window[data-workspace="interns"] .launch-card-icon svg{width:22px;height:22px}
+dialog.workspace-window[data-workspace="interns"] .launch-card-title{min-width:0;flex:1}
+dialog.workspace-window[data-workspace="interns"] .launch-card h3{margin:0;color:#f4fbff;font-size:20px;line-height:1.25;text-shadow:0 2px 7px #00111d}
+dialog.workspace-window[data-workspace="interns"] .launch-card-title small{display:block;margin:4px 0 0;color:#cee2ef;font-size:12px;line-height:1.35;text-shadow:0 1px 5px #00111d}
+dialog.workspace-window[data-workspace="interns"] .launch-card-status{position:absolute;right:13px;top:13px;padding:5px 9px;border:1px solid #b2eaff88;border-radius:6px;background:#0b293dbc;color:#ecfaff;font-size:11px;white-space:nowrap}
+dialog.workspace-window[data-workspace="interns"] .launch-facts{margin:0 0 12px;min-width:0}
+dialog.workspace-window[data-workspace="interns"] .launch-facts>div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;align-items:center;min-height:34px;padding:4px 0;border-bottom:1px solid #afdcf125}
+dialog.workspace-window[data-workspace="interns"] .launch-facts dt{color:#b9d0e0;font-size:13px}
+dialog.workspace-window[data-workspace="interns"] .launch-facts dd{margin:0;color:#e9f6ff;font-size:13px;font-weight:650;line-height:1.35}
+dialog.workspace-window[data-workspace="interns"] .launch-card .task-condition{margin:0 0 8px;color:#f0d7a3;font-size:11px;line-height:1.35}
+dialog.workspace-window[data-workspace="interns"] .launch-card>button{width:100%;margin:auto 0 0;min-height:40px;padding:7px 12px;border-radius:7px;font-size:13px;font-weight:750}
+dialog.workspace-window[data-workspace="interns"] .launch-card>button:disabled{opacity:1;background:#244257;border-color:#55778c;color:#adc3d1;cursor:default}
+dialog.workspace-window[data-workspace="interns"] .recruit-pending{margin:11px 0 0;padding:6px 12px;border:1px solid #668ca166;border-radius:7px;background:#17364a;color:#d9edfa}
+dialog.workspace-window[data-workspace="interns"] .recruit-pending p{margin:3px 0;color:#d9edfa;font-size:12px}
+dialog.workspace-window[data-workspace="interns"] .recruit-disclaimer{margin:11px 3px 0;color:#a9c6d8;font-size:12px}
+dialog.workspace-window[data-workspace="interns"] .recruit-toolbar{margin:14px 0;padding:10px 14px;background:#18384c;border:1px solid #47758c;color:#d3e8f5}
+dialog.workspace-window[data-workspace="interns"] .recruit-toolbar>span{color:#d3e8f5}
+dialog.workspace-window[data-workspace="interns"] .recruit-waiting{margin:8px 0;padding:12px 16px;background:#18384c;border-color:#47758c}
+@media(max-width:1100px){dialog.workspace-window[data-workspace="interns"] .launch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){dialog.workspace-window[data-workspace="interns"]{padding:14px 10px 10px}dialog.workspace-window[data-workspace="interns"] .workspace-window-head .message-window-close{top:22px;right:17px}dialog.workspace-window[data-workspace="interns"] .recruit-hero{padding:18px;min-height:145px}dialog.workspace-window[data-workspace="interns"] .recruit-hero-copy{max-width:calc(100% - 40px)}dialog.workspace-window[data-workspace="interns"] .recruit-hero h1{font-size:27px}dialog.workspace-window[data-workspace="interns"] .recruit-hero p{font-size:12px}dialog.workspace-window[data-workspace="interns"] .launch-grid{grid-template-columns:1fr}dialog.workspace-window[data-workspace="interns"] .launch-card{min-height:395px}dialog.workspace-window[data-workspace="interns"] .recruit-launch-head{flex-wrap:wrap}}
+/* 招聘界面紧凑布局：图鉴入口移到标题右侧，减少纵向高度 */
+dialog.workspace-window[data-workspace="interns"] .recruit-hero{min-height:0;padding:14px 96px 14px 28px}
+dialog.workspace-window[data-workspace="interns"] .recruit-hero-copy{max-width:none;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:center}
+dialog.workspace-window[data-workspace="interns"] .recruit-hero-copy>*{grid-column:1}
+dialog.workspace-window[data-workspace="interns"] .recruit-hero-copy>.recruit-hero-actions{grid-column:2;grid-row:1/span 3;margin:0;align-self:center}
+dialog.workspace-window[data-workspace="interns"] .recruit-hero h1{margin:3px 0 2px;font-size:clamp(24px,2.4vw,32px)}
+dialog.workspace-window[data-workspace="interns"] .recruit-hero p{font-size:13px;line-height:1.4}
+dialog.workspace-window[data-workspace="interns"] .recruit-launch{margin-top:10px;padding:12px 16px 10px}
+dialog.workspace-window[data-workspace="interns"] .recruit-launch-head{padding-bottom:9px}
+dialog.workspace-window[data-workspace="interns"] .launch-card{min-height:0;padding:0 14px 12px}
+dialog.workspace-window[data-workspace="interns"] .launch-card:before{height:112px}
+dialog.workspace-window[data-workspace="interns"] .launch-card:after{height:130px}
+dialog.workspace-window[data-workspace="interns"] .launch-card-head{margin-top:68px;min-height:56px;padding-bottom:4px}
+dialog.workspace-window[data-workspace="interns"] .launch-facts{margin-bottom:8px}
+dialog.workspace-window[data-workspace="interns"] .launch-facts>div{min-height:27px;padding:2px 0}
+dialog.workspace-window[data-workspace="interns"] .launch-card>button{min-height:36px}
+@media(max-width:700px){dialog.workspace-window[data-workspace="interns"] .recruit-hero{padding:14px 56px 14px 18px;min-height:0}dialog.workspace-window[data-workspace="interns"] .recruit-hero-copy{display:block}dialog.workspace-window[data-workspace="interns"] .recruit-hero-actions{margin-top:8px}dialog.workspace-window[data-workspace="interns"] .launch-card{min-height:0}}
+/* 无候选人时，渠道面板撑满弹窗 */
+dialog.workspace-window[data-workspace="interns"] .workspace-window-body:has(>.recruit-launch:last-child){display:flex;flex-direction:column}
+dialog.workspace-window[data-workspace="interns"] .recruit-hero{flex:none}
+dialog.workspace-window[data-workspace="interns"] .recruit-launch:last-child{flex:1;min-height:0;display:flex;flex-direction:column;margin-top:12px;padding:16px 18px 16px}
+dialog.workspace-window[data-workspace="interns"] .recruit-launch:last-child .recruit-launch-head{flex:none;padding-bottom:12px}
+dialog.workspace-window[data-workspace="interns"] .recruit-launch:last-child .launch-grid{flex:1;min-height:0;grid-auto-rows:1fr;gap:16px}
+dialog.workspace-window[data-workspace="interns"] .recruit-launch:last-child .launch-card{--art:clamp(70px,17vh,150px);padding:0 16px 16px}
+dialog.workspace-window[data-workspace="interns"] .recruit-launch:last-child .launch-card:before{height:calc(var(--art) + 62px)}
+dialog.workspace-window[data-workspace="interns"] .recruit-launch:last-child .launch-card:after{height:calc(var(--art) + 82px)}
+dialog.workspace-window[data-workspace="interns"] .recruit-launch:last-child .launch-card-head{margin-top:var(--art);min-height:62px}
+dialog.workspace-window[data-workspace="interns"] .recruit-launch:last-child .launch-facts{flex:1;display:flex;flex-direction:column;margin-bottom:10px}
+dialog.workspace-window[data-workspace="interns"] .recruit-launch:last-child .launch-facts>div{flex:1;min-height:30px}
+dialog.workspace-window[data-workspace="interns"] .recruit-launch:last-child .launch-card>button{flex:none;min-height:42px}
+/* 招募规模：人物图标 */
+dialog.workspace-window[data-workspace="interns"] .scale-dd{display:flex;align-items:center;gap:10px}
+dialog.workspace-window[data-workspace="interns"] .scale-icons{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+dialog.workspace-window[data-workspace="interns"] .scale-person{width:20px;height:20px;fill:#8fe3f7;opacity:.95;filter:drop-shadow(0 0 5px #4cc9ef88);animation:scalePop .45s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(var(--i)*55ms)}
+dialog.workspace-window[data-workspace="interns"] .channel-social .scale-person{fill:#ffb3bd;filter:drop-shadow(0 0 5px #ff7e9488)}
+dialog.workspace-window[data-workspace="interns"] .channel-peer .scale-person{fill:#cdbfff;filter:drop-shadow(0 0 5px #8f7bff88)}
+dialog.workspace-window[data-workspace="interns"] .scale-person circle{opacity:1}
+dialog.workspace-window[data-workspace="interns"] .scale-person path{opacity:.72}
+dialog.workspace-window[data-workspace="interns"] .scale-num{flex:none;margin-left:auto;padding:1px 8px;border:1px solid #8ad8ee55;border-radius:99px;background:#0b293d99;color:#dff6ff;font-size:12px;font-weight:700}
+@keyframes scalePop{from{transform:translateY(5px) scale(.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){dialog.workspace-window[data-workspace="interns"] .scale-person{animation:none}}
+dialog.workspace-window[data-workspace="orgchart"]:has(.org-chart-panel.is-fullscreen){z-index:50;inset:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:0;border-radius:0;clip-path:none;grid-template-rows:minmax(0,1fr);gap:0}
+dialog.workspace-window[data-workspace="orgchart"]:has(.org-chart-panel.is-fullscreen)>:is(.message-frame,.workspace-window-head){display:none}
+dialog.workspace-window[data-workspace="orgchart"]:has(.org-chart-panel.is-fullscreen)>.workspace-window-body{padding:0;overflow:hidden;height:100%;display:flex;flex-direction:column}
+dialog.workspace-window[data-workspace="orgchart"] .org-chart-panel.is-fullscreen{border:0;border-radius:0}
+
+/* ===== 招聘评价：星级打分交互与保存反馈 ===== */
+.rating button{cursor:pointer;transition:color .12s ease,transform .12s ease,text-shadow .12s ease}
+.rating button:hover{color:#f4c95d;text-shadow:0 0 8px #f4c95d88}
+.rating button:active{transform:scale(.78)}
+dialog.workspace-window[data-workspace="interns"] .workspace-window-body .rating button:hover{color:#ffd98a;text-shadow:0 0 8px #f4c95d88}
+/* 保存评价成功态：绿色渐变 + 成功高亮 */
+button[data-action="save-note"].saved{background:linear-gradient(135deg,#1fa56c,#17895a)!important;border-color:#66e0a8!important;color:#fff!important;box-shadow:0 0 16px #2fbf8a66!important}
+/* Top Layer 弹窗内提示浮层：确保在模态弹窗之上必定可见 */
+dialog[open] #toast{z-index:2147483600;background:#0d2b3d;border:1px solid #6fe0b0;box-shadow:0 10px 34px #000c,0 0 0 1px #6fe0b044}
+/* 入职引导期间侧边栏需保持可点，窗口层级回落到侧边栏之下。 */
+body:has(#onboarding-meeting) dialog.message-window{z-index:25}
+
+/* Rarity belongs to the character card, including inside themed workspaces. */
+dialog.workspace-window .workspace-window-body :is(.team-card,.catalog-card)[data-rarity]{border-color:var(--rarity-edge)!important;box-shadow:inset 0 4px var(--rarity-edge),0 8px 24px #07152426,0 0 12px var(--rarity-glow)}
+dialog.workspace-window .workspace-window-body .catalog-card[data-rarity]{border-color:transparent!important;box-shadow:0 10px 26px #030a1299,0 2px 6px #030a1266}
+
+/* The league owns its light preparation theme; keep its content inside the workspace. */
+.workspace-window .workspace-window-body:has(.pl-league-page){overflow:hidden;display:flex;padding:0;color-scheme:light}.workspace-window .workspace-window-body .hh-page.is-league{height:100%;min-height:0;flex:1}

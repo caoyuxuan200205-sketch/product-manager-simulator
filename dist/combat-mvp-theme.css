@@ -1,0 +1,83 @@
+/* Office HUD palette + the original TitleScreen SVG control/dock frames. */
+:root{color-scheme:dark;--hud-text:#d5eaf3;--hud-cyan:#7df4fa;--hud-line:#74d5e54a;--combat-gold:#e8cf83}
+body{background:#081925;color:var(--hud-text);font-family:Inter,'Segoe UI','Microsoft YaHei',sans-serif}
+#combat-app{max-width:1920px;padding:16px 24px;gap:10px;background:radial-gradient(ellipse at 50% 40%,#1c3c4e55,transparent 75%),#091c28}
+.battle-header{padding:8px 12px 13px;border-bottom:1px solid var(--hud-line);background:linear-gradient(115deg,#081c2bf5,#152a35eb 65%,#17262bed);box-shadow:0 5px 20px #0002;gap:20px}
+.brand-mark{width:175px;height:47px;background:none;border-radius:0;flex-shrink:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.brand-mark img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 5px #0008)}
+.battle-header h1{font-size:21px;color:#eff8ff;letter-spacing:2px}
+.battle-header p{color:#9bb9c9;font-size:10px}.eyebrow{color:#8eb9cb}
+.quiet,.main-btn{position:relative;isolation:isolate;min-height:37px;background:linear-gradient(120deg,#142f40,#102432);border:1px solid #6394a657;border-radius:5px;color:#cce5ef;font-size:12px;text-decoration:none}
+.quiet:hover:not(:disabled){background:#23495c;color:#efffff;box-shadow:0 0 12px #51f7fa25}
+.main-btn{color:#43331a;background:linear-gradient(#efd69e,#c39b58);border-color:#f1d799;min-width:125px;text-shadow:0 1px #fff4}
+.quiet:has(.title-control-frame),.main-btn:has(.title-control-frame){background:none;border:0;border-radius:0}
+.quiet:has(.title-control-frame):hover,.main-btn:has(.title-control-frame):hover{background:none;filter:brightness(1.18);box-shadow:none}
+.title-control-frame{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;pointer-events:none}
+.title-control-frame>path,.title-dock-frame>path{vector-effect:non-scaling-stroke}
+.title-edge-flow{display:none}
+.turns{padding:0 8px}.round{color:#91adbd;letter-spacing:1px}.round b{color:var(--combat-gold)}
+.turn-token{background:linear-gradient(120deg,#142c3b,#102330);border-color:#57859766;border-radius:5px;color:#a8c9d9}
+.turn-token.enemy{background:linear-gradient(120deg,#382731,#252432);border-color:#a7727770;color:#e1b4b8}
+.turn-token.active{background:linear-gradient(100deg,#176079b3,#123a4d8c);border-color:#7fecf4;color:#eaffff;box-shadow:inset 0 0 12px #42e4ff48,0 0 10px #51dffc35}
+.turn-note{color:#809eaf}
+.arena{background:#122a40 url('assets/combat-arena-v1.webp') center 45%/cover no-repeat;border:1px solid #82dfeb9c;border-radius:10px;box-shadow:inset 0 0 60px #07192588,0 0 16px #51dffc16}
+.arena:before{inset:0;z-index:-1;border:0;background:linear-gradient(180deg,#03182722,transparent 25%,transparent 80%,#04182677);pointer-events:none}
+.arena:after{content:'';position:absolute;inset:8px;transform:none;background:none;border:1px solid #8bd9e036;z-index:9;pointer-events:none;box-shadow:inset 0 0 0 1px #07192722;clip-path:polygon(0 0,12% 0,12% 1%,1% 1%,1% 18%,0 18%,0 0,100% 0,100% 18%,99% 18%,99% 1%,88% 1%,88% 0,100% 0,100% 100%,88% 100%,88% 99%,99% 99%,99% 82%,100% 82%,100% 100%,0 100%,0 82%,1% 82%,1% 99%,12% 99%,12% 100%,0 100%)}
+.arena-title{top:18px;left:23px;padding:8px 12px;background:#092130bd;border-left:2px solid #8eeaf1;backdrop-filter:blur(6px)}
+.arena-title strong{color:#e8f8ff;font-size:12px;font-weight:500}.arena-title .eyebrow{color:#a7d0df;font-size:9px}
+.arena-badge{background:#0b2334d9;border-color:#9ebba266;color:#e9d59c;top:20px;border-radius:5px}
+.center-emblem{color:#c7e8f00c;text-shadow:0 0 30px #89d7e011;font-size:84px}
+.team-caption{color:#b9e7f5;text-shadow:0 1px 5px #000;letter-spacing:2px}.team-caption.foe{color:#f0c9bc}
+.fighter-label{background:linear-gradient(120deg,#0c2738f0,#142b37ed);border:1px solid #7fc7d76b;border-radius:7px;box-shadow:0 3px 10px #0004,inset 0 1px #d5f9ff12;color:#e8f8ff;backdrop-filter:blur(10px)}
+.fighter-label strong{color:#edf9ff}.fighter-label small{color:#e0c887}.hp-text{color:#b0c8d3}.hp-track{background:#031622;border:1px solid #75bdc329;height:5px}
+.hp-track i{background:linear-gradient(90deg,#21b39c,#a1f1b6);box-shadow:0 0 7px #7afbd060}.enemy .fighter-label{border-color:#c28b8290}.enemy .hp-track i{background:linear-gradient(90deg,#cc6474,#f3b19b)}
+.fighter .sprite{filter:drop-shadow(0 8px 4px #020f2477) brightness(1.08)}
+.fighter:before{background:radial-gradient(ellipse,#72d4eb12,#45c4e622);box-shadow:0 2px 0 #66c4dc70,0 0 0 1px #87d8e260}
+.fighter.enemy:before{background:#ebba9111;box-shadow:0 2px 0 #d6a1846b,0 0 0 1px #e4b48d48}
+.fighter.active:before{background:#54dfef22;outline:2px solid #9af2f5;outline-offset:3px;box-shadow:0 0 18px #65edff7a,inset 0 0 15px #6bdced44}
+.fighter.targetable:before{outline:2px dashed #ffe0a5;box-shadow:0 0 15px #edc37c50;outline-offset:4px}
+.status-tags span{background:#132e40ed;border:1px solid #88b6c06b;color:#e8d7a2;border-radius:4px}.shield-text{color:#9fe8fa!important}
+.command-panel{position:relative;isolation:isolate;background:transparent;border:0;border-radius:0;padding:23px 28px;min-height:140px}
+.title-dock-frame{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:visible}
+.commander small{color:#89b8c9}.commander h2{color:#f1e3b9}.commander p{color:#a6c5d5}
+.skill{isolation:isolate;background:linear-gradient(130deg,#193446,#0b1e2d);border:0;border-radius:0;padding:13px;color:#e5f4fc}
+.skill:hover:not(:disabled){background:none;filter:brightness(1.2)}.skill.selected{background:#1b5b6e;box-shadow:0 0 0 1px #97eff4,inset 0 0 20px #4ad3f92b}
+.skill .title-control-frame{z-index:-1}.skill.selected .title-control-frame{filter:brightness(1.35)}
+.skill-icon{color:#ebd69d;text-shadow:0 0 10px #e8c78044}.skill strong{color:#e6f4fb}.skill small{color:#9ab9cd}.skill span.cooldown{color:#96b6c9}.skill:disabled{opacity:.45}
+.battle-feed{border-color:#62839452;color:#9ebcca}.battle-feed p{color:#b7cbd5}.battle-footer{color:#7597aa;align-items:center;padding:0 9px}.battle-footer>div{display:flex;gap:7px}
+.action-banner{background:linear-gradient(110deg,#102b3cef,#0a1a2bf5);border-color:#87d6e3aa;border-radius:5px;color:#ffe8ae;box-shadow:0 0 25px #70ddea26}
+.float-number{color:#ffe1b1;text-shadow:0 2px 4px #06111f,1px 0 #6a3d2e}.float-number.heal,.float-number.shield{color:#8affcf;text-shadow:0 2px 5px #001e25}
+.beam{background:linear-gradient(90deg,#8cf1ff,#fff0bc);box-shadow:0 0 14px #85f4ff}
+.veil{background:#03111cd1;backdrop-filter:blur(9px)}.sheet{color:#d5eaf3;background:linear-gradient(135deg,#163446f7,#091d2bf7);border:1px solid #84d6e7a1;border-radius:10px;box-shadow:0 0 0 5px #152e3cc9,0 0 30px #51dffc22,0 24px 80px #0008}
+.sheet h2{color:#eef9ff}.sheet>p{color:#a3bdcb}.help-list{color:#b1cbd8}.loadout-person{border-color:#719daa40}.loadout-person h3{color:#e0edf6}
+.loadout-list button{color:#a9c5d5;background:#102839;border-color:#537c905e;border-radius:5px}.loadout-list button.on,.setup-count button.selected{color:#efffff;background:linear-gradient(100deg,#176079b3,#123a4d8c);border-color:#7fecf4;box-shadow:inset 0 0 12px #42e4ff28}
+.loadout-hint{color:#edca8a}.xp-person{border-color:#6e9cb144}.xp-person strong{color:#eaf7ff}.xp-person p{color:#a6c6d5}.xp-bar{background:#071a29}.xp-bar i{background:linear-gradient(90deg,#5ac7d3,#e6c47e)}.result-symbol{color:#f1d795}
+@media(max-width:1100px){.brand-mark{width:135px}.command-panel{padding:17px 22px;min-height:110px}}
+@media(max-width:600px){#combat-app{padding:8px;gap:7px}.battle-header{gap:8px;padding:5px 3px 9px}.brand-mark{width:65px;height:38px}.battle-header h1{font-size:14px;letter-spacing:0}.battle-header p{display:none}.header-tools{gap:4px}.header-tools .quiet{font-size:9px;padding:7px 8px;min-height:32px}.turns{padding:0;gap:3px}.round{font-size:8px;letter-spacing:0;margin-right:3px}.turn-token{font-size:8px;padding:5px}.arena{border-radius:6px;background-size:auto 100%;background-position:center}.arena:after{inset:5px}.command-panel{min-height:0;padding:15px 14px 17px}.commander p{font-size:9px}.skill{padding:9px;min-height:63px}.skill-icon{font-size:18px}.skill strong{font-size:11px}.battle-footer{padding:0 2px}.battle-footer>span{font-size:8px;max-width:150px}.battle-footer .quiet{font-size:10px;padding:8px 10px}.main-btn{min-width:108px}.team-caption{letter-spacing:.6px}.sheet{padding:20px}.sheet h2{font-size:21px}}
+@media(max-height:600px) and (min-width:601px){#combat-app{padding:5px 12px;gap:4px}.battle-header{padding:2px 6px 5px;gap:14px}.brand-mark{width:105px;height:32px}.command-panel{min-height:0;padding:13px 20px}.skill{padding:8px;min-height:58px}.quiet,.main-btn{min-height:30px;padding:6px 12px}.arena{background-position:center 50%}.arena-title{top:10px;left:15px;padding:5px 10px}.arena-badge{top:10px}.commander p{font-size:10px}.battle-footer{font-size:9px}}
+
+.setup-count button.selected,.loadout-list button.on{outline:1px solid #91e7ed;outline-offset:1px}
+.setup-count button.selected .title-control-frame,.loadout-list button.on .title-control-frame{filter:brightness(1.4)}
+@media(max-width:600px){.command-panel{padding-top:22px}.battle-footer>div{flex-shrink:0}.battle-footer>span{max-width:135px}}
+
+/* Size the sprite by floor depth; keep labels readable and reserve their space. */
+.fighter{justify-content:flex-start;overflow:visible}
+.fighter .sprite{flex:none;height:var(--figure-height,120px);width:calc(var(--figure-height,120px) * .666667);margin-top:calc(var(--label-height,48px) + 6px);object-fit:contain}
+.fighter-label{top:0;width:100%;min-width:0;font-size:12px;line-height:1.2}
+.fighter:before{bottom:5px;width:calc(var(--figure-height,120px) * .76);height:calc(var(--figure-height,120px) * .17)}
+.fighter .status-tags{bottom:-3px;z-index:2}
+.compact-formation .arena-title,.compact-formation .arena-badge{display:none}
+.arena:not(.compact-formation) .arena-title{left:50%;transform:translateX(-50%);text-align:center}
+.arena:not(.compact-formation) .arena-badge{top:83px;left:50%;right:auto;transform:translateX(-50%)}
+.compact-formation .fighter-label{padding:4px 6px}.compact-formation .fighter-label strong{font-size:10px}.compact-formation .fighter-label small{font-size:8px}
+@media(max-width:600px){.fighter-label{padding:4px;font-size:9px;line-height:1.1}.fighter-label strong{font-size:9px}.fighter-label small{font-size:8px}.fighter-label .hp-text{font-size:8px;justify-content:center;white-space:nowrap}.fighter-label .hp-text>span:last-child{display:none}.fighter-label .hp-track{margin:2px 0;height:4px}.fighter .status-tags{font-size:7px}}
+
+/* A single health strip: name and health above the bar, no card shell. */
+.arena .fighter-label{padding:0;background:none;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;color:#f0f8ff;text-shadow:0 1px 3px #001322,0 0 5px #001322}
+.health-heading{display:flex;align-items:baseline;justify-content:space-between;gap:4px;white-space:nowrap;line-height:1.3}
+.health-heading strong{font-size:12px;font-weight:600}.health-value{font-size:10px;color:#e4f1fa;font-variant-numeric:tabular-nums}
+.arena .fighter-label .hp-track{height:6px;margin:4px 0 0;border-radius:2px;border:1px solid #bfdcea8c;background:#041521c9;box-shadow:0 1px 4px #00121f77;overflow:hidden}
+.arena .fighter-label .hp-track i{box-shadow:none}
+@media(max-width:600px){.health-heading{gap:2px}.health-heading strong{font-size:9px}.health-value{font-size:8px}.arena .fighter-label .hp-track{height:5px;margin-top:3px}}
+@media(max-height:600px) and (min-width:601px){.health-heading strong{font-size:10px}.health-value{font-size:9px}.command-panel{padding:9px 18px}.commander p{display:none}.skill{display:grid;grid-template-columns:22px 1fr;align-items:center;min-height:42px;padding:7px}.skill-icon{grid-row:1/3;font-size:17px}.skill strong{font-size:11px;margin:0}.skill small{font-size:8px}.skill span.cooldown{font-size:8px;top:4px;right:5px}}
+

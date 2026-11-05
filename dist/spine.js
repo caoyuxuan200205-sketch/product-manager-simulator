@@ -15,12 +15,12 @@
     hr: { key: 'hr', name: HR.name, title: HR.title, short: 'HR', portraitId: 110 },
     rd: { key: 'rd', name: RD.name, title: RD.title, short: '研', portraitId: 111 }
   };
-  const senderOf = m => SENDERS[m && m.from] || SENDERS.boss;
+  const senderOf = m => m?.callPerson || SENDERS[m && m.from] || SENDERS.boss;
   const START_TRUST = 60, PRAISE_TRUST = 80, CRISIS_TRUST = 25, FIRED_TRUST = 15;
   const CHECKIN_EVERY = 5;   // 每 5 个工作日一次周会同步（decision）
   const STAGE_REWARDS={
     budget:{name:'增加编制',desc:'团队日薪基准预算永久 +100'},
-    energy:{name:'管理授权',desc:'每日行动力上限永久 +1（最多 7）'},
+    energy:{name:'管理授权',desc:'个人工作效率永久 +10%（最多一次）'},
     delivery:{name:'项目资源',desc:'下一阶段主线工作量降低 10%'}
   };
 
@@ -117,7 +117,7 @@
     pushMsg(c,{from:'boss',kind:'broadcast',subject:`新产品立项 · ${name} MVP`,text:`「${name}」已经立项。先在 MVP 阶段跑通核心用户闭环，期限和验收标准已经放进项目页。`});
   }
 
-  // 玩家入职当天：HR 入职指引 + 上级目标对齐（幂等，旧档首次加载时补发一次）
+  // 玩家入职当天：HR 会议邀请 + 上级目标对齐（幂等）
   function onboard(c) {
     const s = c.spine;
     if (!s || s.onboarded) return [];
@@ -126,10 +126,10 @@
     const co = c.company || {};
     const pl = c.player || {};
     pushMsg(c, {
-      from: 'hr', kind: 'broadcast', subject: `欢迎入职 · ${co.name || '向光科技'}入职指引`,
-      text: `${pl.name || '同学'}你好，我是 ${HR.name}，${co.name || '公司'}的 HRBP，你入职后的所有人事事务都归我管。\n\n先把几件事交代清楚。\n\n一、工位与设备\n你的工位在 5F 靠窗那排，门禁卡和电脑今天下班前到我这领。\n\n二、考核口径\n试用期不看工时，看「阶段目标」。你的直属上级是产品总监 ${BOSS.name}，他会给你派主线项目，期限一放出来就没有回头路。\n\n三、招聘权限\n官网、小红书、同事推荐三个渠道都能用，但要花行动力，而且每个渠道都有冷却。用之前想清楚你要找什么样的人。\n\n四、团队预算\n日薪基准预算 ${c.dailyCap || 600} 元/天。超了我不会拦你，系统会红字提醒，但月底财务那边你自己解释。\n\n五、薪资与人事\nOffer 议价、调薪、离职都经过我。人要是想走，别自己扛着，早点来说还能想办法留。\n\n先熟悉下环境，有需要随时在消息里找我。`
+      from: 'hr', kind: 'broadcast', subject: `欢迎入职 · ${co.name || '向光科技'}入职会议邀请`,
+      text: `${pl.name || '同学'}你好，我是 ${HR.name}，${co.name || '公司'}的 HRBP。欢迎加入！\n\n我和产品总监 ${BOSS.name} 为你安排了一场入职见面会。我们会边聊边带你熟悉工作台，了解工作时间、项目交付、招聘、团队和消息决策。\n\n点击下方「参加入职会议」进入现场。会议期间暂停工作日时间；安排任务、发 Offer 不额外扣时；面试进入占时活动。这场开局会议参加一次即可，后续成长指引请查看「任务」。\n\n会后有任何薪资或人事问题，随时在消息里找我。`
     });
-    lines.push(`HR ${HR.name} 发来入职指引，请在消息页查收。`);
+    lines.push(`HR ${HR.name} 发来入职会议邀请，请在消息页查收。`);
     if ((c.day || 1) <= 2) {
       pushMsg(c, {
         from: 'boss', kind: 'broadcast', subject: '阶段一目标对齐 · AI 知识助手 V0.1',
@@ -273,7 +273,7 @@
       if(r.chosen.includes(rewardId))throw Error('这项资源已经领取。');
       r.chosen.push(rewardId);
       if(rewardId==='budget')c.dailyCap+=100;
-      if(rewardId==='energy'){c.maxAp=Math.min(7,(c.maxAp||6)+1);c.ap=Math.min(c.maxAp,c.ap+1);}
+      if(rewardId==='energy'){c.workEfficiency=1.1;}
       if(rewardId==='delivery')c.nextMainEffortMul=.9;
       if(r.chosen.length<r.rewardSlots)return {done:false,remaining:r.rewardSlots-r.chosen.length};
     }
@@ -329,11 +329,15 @@
     if (!msg || msg.kind !== 'decision' || msg.resolved !== null) throw Error('这条消息没有待回复的选项。');
     const opt = msg.options[optIndex];
     if (!opt) throw Error('无效选项。');
+    root.Tasks?.validateMeeting(c,msg,opt);
     const before = { trust: s.boss.trust, pressure: s.pressure, wellbeing: s.wellbeing };
     msg.resolved = optIndex; msg.read = true;
     const lines = applyDelta(c, opt.trust || 0, opt.pressure || 0, opt.wellbeing || 0);
     // 记录 clamp 后实际变化值，内嵌气泡下方持久化可回溯（盲选，不预显）
     msg.result = { trust: Math.round(s.boss.trust - before.trust), pressure: Math.round(s.pressure - before.pressure), wellbeing: Math.round(s.wellbeing - before.wellbeing), reply: opt.reply };
+    if(msg.from==='boss')root.Tasks?.record(c,'bossReplies',msg.id);
+    if(msg.taskMeeting==='comparison')root.Tasks?.record(c,'comparisonReplies',msg.id);
+    root.Tasks?.meetingResolved(c,msg,opt);
     s.boss.mood = moodOf(s.boss.trust);
     pushMsg(c, {
       from: 'boss', kind: 'broadcast',
@@ -363,19 +367,21 @@
   function onOfferSent(c, p) {
     if (!c.spine) return;
     ensure(c);
-    pushMsg(c, {
+    const msg=pushMsg(c, {
       from: 'hr', kind: 'note', subject: `已向 ${p.name} 发出 Offer · 日薪 ¥${p.offer?.salary || '?'}`,
-      text: `Offer 已发出，对方会在下一个工作日内回复接受、议价或拒绝。你可以继续推进其他工作，有结果我会通知你。`
+      text: p.offer?.onboarding?`首次招聘 Offer 已确认，日薪 ¥${p.offer.salary}。林悦已协助当天确认入职，招聘引导中已展示此结果。`:`Offer 已发出，对方会在下一个工作日内回复接受、议价或拒绝。你可以继续推进其他工作，有结果我会通知你。`
     });
+    if(p.offer?.onboarding)msg.read=true;
   }
   // A3a：Offer 被接受
   function onOfferAccepted(c, p) {
     if (!c.spine) return;
     ensure(c);
-    pushMsg(c, {
+    const msg=pushMsg(c, {
       from: 'hr', kind: 'note', subject: `${p.name} 已接受 Offer`,
-      text: `${p.name} 接受了你的 Offer，将于第 ${p.offer?.joinDay || '?'} 个工作日入职。日薪 ¥${p.offer?.salary || '?'}。入职前你可以继续安排其他事务。`
+      text: p.offer?.onboarding?`${p.name} 接受了你的 Offer，在首次招聘引导中完成当天入职，日薪 ¥${p.offer.salary}。接下来请分配任务并进行新人入职谈话。`:`${p.name} 接受了你的 Offer，将于第 ${p.offer?.joinDay || '?'} 个工作日入职。日薪 ¥${p.offer?.salary || '?'}。入职前你可以继续安排其他事务。`
     });
+    if(p.offer?.onboarding)msg.read=true;
   }
   // A3b：Offer 被拒绝
   function onOfferRejected(c, p, reason) {
@@ -397,6 +403,8 @@
   }
   // A1：实习生入职自我介绍（当天触发）+ B6：团队满 3 人时触发团队定位决策
   function onMemberJoined(c, p, people) {
+    root.Tasks?.joined(c,p);
+    if(Array.isArray(people))root.Office?.seatNewMember(c,people,p);
     if (!c.spine) return;
     ensure(c);
     const intros = [
@@ -404,10 +412,15 @@
       `${p.name}：你好！我是新来的 ${p.name}，${p.school} 毕业。上手可能需要一点时间，但我会尽快进入状态。`,
       `${p.name}：您好，我是 ${p.name}，以后负责 ${p.role || '产品执行'}。有什么安排尽管说，我先熟悉下项目。`
     ];
-    pushMsg(c, {
-      from: 'hr', kind: 'note', subject: `新人入职 · ${p.name}（${p.role || '实习生'}）`,
-      text: `${p.name} 今天正式入职，日薪 ¥${p.offer?.salary || '?'}。\n\n${intros[p.id % intros.length]}`
-    });
+    const meeting=root.MemberWelcome?.invite(c,p);
+    if(!meeting?.messageId){
+      const invitation=pushMsg(c, {
+        from: 'hr', kind: 'note', subject: `新人入职 · ${p.name}（${p.role || '实习生'}）`,
+        text: `${p.name} 今天正式入职，日薪 ¥${p.offer?.salary || '?'}。\n\n${intros[p.id % intros.length]}\n\n已安排新人入职会议。请与新人聊聊成长方向和工作预期，你的回应会影响士气、忠诚与能力成长。`
+      });
+      invitation.memberMeetingId=p.id;
+      if(meeting)meeting.messageId=invitation.id;
+    }
     // B6：团队满 3 人时上级问定位（只触发一次）
     if (Array.isArray(people)) {
       const cnt = people.filter(x => x.state === '已入职').length;

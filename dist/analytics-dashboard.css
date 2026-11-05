@@ -1,0 +1,94 @@
+/* Data dashboard: crisp navy panels, shared chart scale and one scroll owner. */
+dialog.workspace-window[data-workspace="analytics"]{background:radial-gradient(ellipse at 55% 0,#10416b99,transparent 45%),linear-gradient(120deg,#03182cfa,#061a2dfc);grid-template-rows:64px minmax(0,1fr);gap:10px}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-head{display:flex;align-items:center;padding-left:24px}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-head:before{content:"";position:absolute;left:8px;top:12px;bottom:14px;width:5px;background:linear-gradient(#347bff,#40e5ff);box-shadow:0 0 12px #00bfff;border-radius:2px}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-head h1{font-size:34px;letter-spacing:2px;text-shadow:0 0 18px #4086bc55}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-head h1:after{content:"DATA ANALYSIS";font-size:10px;font-weight:400;letter-spacing:5px;color:#91b8df;margin-left:24px}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body{padding:0 6px 4px;overflow-y:auto;scrollbar-color:#4bb8dc #102d4b}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-page{height:auto;min-height:100%;max-width:none;width:100%;overflow:visible;padding:0;gap:10px}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-page .panel{position:relative;border:1px solid #2374a4;border-radius:0;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px);background:linear-gradient(125deg,#0c3152,#061d34 65%,#0b2b48);box-shadow:inset 0 1px 16px #1474be12}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-toolbar{padding:9px 16px;min-height:48px;gap:14px}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .at-title{display:flex;align-items:center;gap:22px;min-width:0}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .at-title h2{font-size:20px;white-space:nowrap;margin:0;padding-left:14px;border-left:4px solid #35d4ff}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .at-title>span{font-size:13px;color:#b4cce6;line-height:1.5}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-scope-tabs{max-width:60%;flex-shrink:1}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-scope-tabs button{padding:7px 13px;background:#102c4e;border:1px solid #285582;border-radius:8px;color:#deedff;font-size:12px}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-scope-tabs button.active{background:linear-gradient(#0b426a,#092842);border-color:#65e4ff;box-shadow:inset 0 0 12px #20c4ff22;color:#fff}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-scope-tabs :is(strong,small){color:#d9e8ff;font-size:12px}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-scope-tabs b{background:transparent;font-size:12px}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .revenue-panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:none;border:0;clip-path:none;padding:0;box-shadow:none}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .revenue-panel>div{position:relative;padding:15px 16px 12px 82px;min-height:118px;border:1px solid #2474a2;background:linear-gradient(120deg,#10375b,#061f38);clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .revenue-panel>div:before{content:"▤";position:absolute;left:16px;top:16px;display:grid;place-items:center;width:46px;height:46px;border:1px solid #2874a6;border-radius:14px;background:linear-gradient(135deg,#1c5c8e,#0a2a4c);color:#80daff;font-size:29px;text-shadow:0 2px #1567bc}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .revenue-panel>div:nth-child(2):before{content:"↗"}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .revenue-panel>div:nth-child(3):before{content:"▣"}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .revenue-panel small{color:#e0ecff;font-size:16px;font-weight:600}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .revenue-panel strong{font-size:clamp(30px,2.8vw,46px);line-height:1.2;color:#65e5fb;letter-spacing:1px}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .revenue-panel>div:nth-child(2) strong{color:#ffe18a}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .revenue-panel em{font-size:1em}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .revenue-panel span{font-size:12px;color:#bcd0eb;line-height:1.6}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .revenue-panel p{position:relative;padding:8px 12px 8px 40px;border:1px solid #226b9b;border-radius:7px;background:#0a2949;color:#c5daf1;font-size:12px;line-height:1.6}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .revenue-panel p:before{content:"i";position:absolute;left:13px;top:9px;width:18px;height:18px;text-align:center;line-height:18px;border-radius:50%;background:#3d8bff;color:#06203d;font-weight:900}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-kpi{gap:10px}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-kpi-card{display:block;padding:13px 12px 12px 78px;min-height:104px}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .metric-icon{position:absolute;left:14px;top:14px;display:grid;place-items:center;width:46px;height:48px;border:1px solid #2676a9;border-radius:9px;background:linear-gradient(130deg,#164d79,#092846);color:#80d8ff}
+dialog.workspace-window[data-workspace="analytics"] .metric-icon svg{width:27px;height:27px;fill:currentColor;stroke:currentColor;stroke-width:1.5}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .kpi-label{color:#e1edff;font-size:15px;font-weight:600}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .kpi-value{color:#74e4ff;font-size:34px;line-height:1.25;font-weight:750;font-variant-numeric:tabular-nums}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .kpi-delta{font-size:12px;color:#b8cfea;line-height:1.5}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .kpi-delta.up,dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .metric-growth .kpi-value{color:#67ec7d}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .kpi-delta.down{color:#ffbd83}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .metric-pie{padding-right:66px}
+dialog.workspace-window[data-workspace="analytics"] .retention-ring{position:absolute;right:14px;top:27px;width:54px;height:54px;border-radius:50%;background:conic-gradient(#53b6ff var(--retention),#174a7a 0);mask:radial-gradient(circle,transparent 49%,#000 51%);box-shadow:0 0 14px #288af855}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-primary-grid{grid-template-columns:minmax(0,2.25fr) minmax(260px,1fr);min-height:240px;flex:1}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-chart-wrap{padding:12px 16px 8px;min-height:240px}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-chart-wrap header{align-items:center;padding-bottom:10px;border-bottom:1px solid #1c4b6c}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-chart-wrap header>div>span{display:none}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-chart-wrap h3{color:#eef6ff;font-size:19px;border-left:4px solid #39d4ff;padding-left:12px}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .chart-legend{display:flex;gap:18px;white-space:nowrap}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .chart-legend span{font-size:11px;letter-spacing:0;color:#bfd6f0;margin:0}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .chart-legend .legend-total{color:#7eaaff}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .chart-legend .legend-dau{color:#75e88a}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-chart-wrap svg{display:block;width:100%;height:auto;min-height:190px;flex:1}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-brief{padding:16px 18px;overflow:hidden;background:repeating-linear-gradient(150deg,transparent 0 36px,#12476a18 37px 38px),linear-gradient(135deg,#0b2e4f,#051a31)}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-brief>span{position:absolute;bottom:20px;right:20px;color:#5686ad;letter-spacing:3px;font-size:10px}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-brief h3{font-size:20px;margin:0 0 15px;padding-bottom:13px;border-bottom:1px solid #20516f;color:#edf5ff}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-brief h3:before{content:"▤";color:#6acaff;margin-right:10px}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-brief p{font-size:15px;color:#d1e2f8;line-height:1.9;flex:0 1 auto;padding-bottom:30px;z-index:1}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-more{border-top:1px solid #235471;color:#b8d5ec}
+dialog.workspace-window[data-workspace="analytics"] .analytics-more summary{cursor:pointer;padding:9px 4px;font-size:12px}
+dialog.workspace-window[data-workspace="analytics"] .analytics-more summary span{float:right;color:#74cce9}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-secondary-grid{height:190px;margin-top:4px;min-height:0}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-milestone{background:#103852;color:#b4e6d4;border-color:#286287}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-milestone b{color:#92d6ff}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-voice{background:#0c2941;color:#d2e4f6}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .voice-text,dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .voice-day{color:#bdd4ea}
+dialog.workspace-window[data-workspace="analytics"] button:focus-visible,dialog.workspace-window[data-workspace="analytics"] summary:focus-visible{outline:2px solid #76e6ff;outline-offset:2px}
+@media(min-width:1200px) and (min-height:850px){dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-primary-grid{min-height:290px}}
+@media(max-width:1100px){dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-kpi-card{padding-left:58px}dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .metric-icon{left:10px;width:36px;height:40px}dialog.workspace-window[data-workspace="analytics"] .retention-ring{display:none}dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .metric-pie{padding-right:10px}dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .kpi-label{font-size:13px}dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .revenue-panel>div{padding-left:62px}dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .revenue-panel>div:before{left:10px;width:38px;height:40px}}
+@media(max-width:760px){dialog.workspace-window[data-workspace="analytics"] .workspace-window-head h1{font-size:25px}dialog.workspace-window[data-workspace="analytics"] .workspace-window-head h1:after{display:none}dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-toolbar{align-items:stretch;flex-direction:column}dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-scope-tabs{max-width:100%}dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .revenue-panel{grid-template-columns:1fr}dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .revenue-panel>div{min-height:90px}dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .revenue-panel>div:last-of-type{grid-column:auto}dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-primary-grid{grid-template-columns:1fr}dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-secondary-grid{height:auto}dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-brief p{font-size:14px}dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .chart-legend{gap:8px}dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-chart-wrap h3{font-size:16px}}
+
+/* Fit the complete overview below the persistent clock and action bar. */
+dialog.workspace-window[data-workspace="analytics"]{top:108px;width:calc(100vw - 112px);max-width:1800px;height:calc(100dvh - 128px)}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-primary-grid{flex:0 0 auto;height:clamp(210px,calc(100dvh - 665px),320px);min-height:0}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-chart-wrap{min-height:0;height:100%}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-chart-wrap svg{height:0;min-height:0;flex:1}
+@media(max-height:800px) and (min-width:761px){
+dialog.workspace-window[data-workspace="analytics"]{top:98px;height:calc(100dvh - 114px);padding-top:16px;padding-bottom:14px;grid-template-rows:44px minmax(0,1fr);gap:6px}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-head h1{font-size:27px}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-page{gap:7px}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-toolbar{min-height:42px;padding:5px 12px}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .revenue-panel>div{min-height:96px;padding-top:10px;padding-bottom:8px}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .revenue-panel strong{font-size:32px}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .revenue-panel small{font-size:14px}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-kpi-card{min-height:88px;padding-top:9px;padding-bottom:8px}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .kpi-value{font-size:29px}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-primary-grid{height:190px}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-brief p{font-size:13px;line-height:1.7}
+}
+@media(max-width:760px){dialog.workspace-window[data-workspace="analytics"]{top:98px;width:auto;height:calc(100dvh - 114px)}dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-primary-grid{height:auto}dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-chart-wrap{height:235px}}
+
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .revenue-panel>div:before{display:none}
+dialog.workspace-window[data-workspace="analytics"] .revenue-metric-icon{position:absolute;left:16px;top:16px;display:grid;place-items:center;width:46px;height:46px;border:1px solid #2874a6;border-radius:14px;background:linear-gradient(135deg,#1c5c8e,#0a2a4c);color:#80daff}
+dialog.workspace-window[data-workspace="analytics"] .revenue-metric-icon svg{width:28px;height:28px;fill:#5bbcff22;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+dialog.workspace-window[data-workspace="analytics"] .workspace-window-body .analytics-brief:after{content:"";position:absolute;right:25px;bottom:20px;width:140px;height:80px;border:1px solid #2585bc22;transform:skewY(-28deg);box-shadow:-12px 12px 0 #155a8a12,-24px 24px 0 #155a8a12;background:repeating-linear-gradient(90deg,transparent 0 23px,#2585bc16 24px 25px);pointer-events:none}
+@media(max-width:1100px){dialog.workspace-window[data-workspace="analytics"] .revenue-metric-icon{left:10px;width:38px;height:40px}}

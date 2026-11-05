@@ -32,7 +32,7 @@
   position:relative;
   overflow-x:hidden;
   overflow-y:auto;
-  background:#192a3e url('assets/title_cover.jpg') center center / cover no-repeat fixed;
+  background:#192a3e url('assets/title_cover.webp') center center / cover no-repeat fixed;
   display:flex !important;
   justify-content:center !important;
   align-items:flex-start !important;
@@ -1063,3 +1063,4 @@ dialog.team-mentor-dialog,dialog.team-reassign-dialog{border:0;border-radius:18p
 .recruit-catalog-link:focus-visible{outline:2px solid #4183f5;outline-offset:2px}
 @media(max-width:800px){.heading:has(.recruit-catalog-link){flex-wrap:wrap;gap:8px}.heading:has(.recruit-catalog-link)>div:last-child{flex-wrap:wrap}}
 
+/* Compact reputation: styled in event-theme.css */

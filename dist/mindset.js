@@ -260,33 +260,24 @@
       if (m.mentorId != null) {
         const mentor = people[m.mentorId];
         if (mentor && mentor.state === '已入职') {
+          const growthBefore=root.BenefitFeedback?.capture(p),mentorBefore=root.BenefitFeedback?.capture(mentor),source=[{id:'mentor:'+mentor.id,name:mentor.name+' · 导师带教'}];
           // 导师专项技能言传身教点拨（每日传授学员 +0.5 XP）
           const mentorAbilities = mentor.archetype?.realAbilities || {};
           let topSkill = 'product', topScore = -1;
           for (const [sk, sc] of Object.entries(mentorAbilities)) {
             if (sc > topScore) { topScore = sc; topSkill = sk; }
           }
-          if (p.development && p.development.xp && p.development.caps) {
-            const cap = p.development.caps[topSkill] || 100;
-            const currentVal = p.archetype?.realAbilities?.[topSkill] || 0;
-            if (currentVal < cap) {
-              p.development.xp[topSkill] = (p.development.xp[topSkill] || 0) + 0.5;
-              const need = 8 + Math.floor(currentVal / 20);
-              if (p.development.xp[topSkill] >= need) {
-                p.development.xp[topSkill] -= need;
-                p.archetype.realAbilities[topSkill] = currentVal + 1;
-                const skillLabel = root.Project?.skills?.[topSkill] || topSkill;
-                p.development.log.unshift({ day: c.day, text: `导师带教传授（${mentor.name}指导）：${skillLabel} +1` });
-                lines.push(`【带教传授】${p.name} 在导师 ${mentor.name} 的点拨下，${skillLabel} 提升至 ${currentVal + 1} 点！`);
-              }
-            }
-          }
+          const changes=root.Project?.grow(p,{[topSkill]:1},.5,c.day,`导师带教（${mentor.name}指导）`)||[];
+          if(changes.length)lines.push(`【带教升级】${p.name} 升至 Lv.${p.development.level}：${changes.join('、')}。`);
           // 学员低士气兜底
           if (m.morale < 50) {
             m.morale = clamp(m.morale + 2, 0, 100);
           }
           // 导师为人师表增加责任感与忠诚
           mentor.mindset.loyalty = clamp((mentor.mindset.loyalty || 50) + 0.5, 0, 100);
+          root.BenefitFeedback?.growth(c,p,growthBefore,'导师带教',{mode:'daily',sources:source});
+          root.BenefitFeedback?.mindset(c,p,growthBefore,'导师关怀',source,'daily');
+          root.BenefitFeedback?.mindset(c,mentor,mentorBefore,'带教回馈',source,'daily');
         } else if (mentor && mentor.state !== '已入职') {
           m.mentorId = null;
         }
@@ -300,6 +291,8 @@
 
   // —— 玩家干预 ——
   function assignMentor(c, people, menteeId, mentorId) {
+    root.Tasks?.sync(c,people,root.state);
+    if(root.Tasks&&!root.Tasks.can(c,'mentor'))throw Error('导师结对尚未解锁：需要两位自己招聘的实习生同时在岗。');
     menteeId = Number(menteeId);
     mentorId = Number(mentorId);
     const mentee = people[menteeId];
@@ -327,6 +320,7 @@
       }
     }
 
+    const feedbackMentee=root.BenefitFeedback?.capture(mentee),feedbackMentor=root.BenefitFeedback?.capture(mentor),feedbackSource=[{id:'mentor:'+mentor.id,name:mentor.name+' · 导师结对'}];
     mentee.mindset.mentorId = mentorId;
     mentor.mindset.mentees = [...new Set([...(mentor.mindset.mentees || []), menteeId])];
 
@@ -334,7 +328,11 @@
     mentee.mindset.loyalty = clamp(mentee.mindset.loyalty + 3, 0, 100);
     mentor.mindset.loyalty = clamp(mentor.mindset.loyalty + 4, 0, 100);
     mentor.mindset.morale = clamp(mentor.mindset.morale + 3, 0, 100);
+    root.BenefitFeedback?.mindset(c,mentee,feedbackMentee,'导师结对',feedbackSource);
+    root.BenefitFeedback?.mindset(c,mentor,feedbackMentor,'导师结对',feedbackSource);
+    root.BenefitFeedback?.emit(c,mentee,[{type:'text',key:'mentor-xp',label:'实践经验',value:'+50%'}],'导师结对',feedbackSource);
 
+    root.Tasks?.record(c,'mentors',`${mentee.id}:${mentor.id}`);
     return `已为 ${mentee.name} 安排导师 ${mentor.name}（CA ${Math.round(mCA)}）！学员士气 +6，导师忠诚 +4。结对期间实践经验 +50% 加速并获每日言传身教。`;
   }
 
@@ -356,11 +354,13 @@
     if (!p || p.state !== '已入职' || !p.mindset) throw Error('只能与已入职成员谈心。');
     if (p.mindset.talkDay === c.day) throw Error(`今天已经和 ${p.name} 谈过心了。`);
     root.Career.spend(c, 1);
+    const feedbackBefore=root.BenefitFeedback?.capture(p);
     p.mindset.talkDay = c.day;
     const before = p.mindset.morale;
     p.mindset.morale = clamp(p.mindset.morale + 8, 0, 100);
     p.mindset.loyalty = clamp(p.mindset.loyalty + 3, 0, 100);
     p.mindset.slacking = false; // 谈心当天振作
+    root.BenefitFeedback?.mindset(c,p,feedbackBefore,'谈心回应');
     // 黑客松赛后休整：谈心提前唤醒（产能恢复全额）
     const wasRecovering = (p.recoveringUntil || 0) >= c.day;
     if (p.recoveringUntil) delete p.recoveringUntil;
@@ -375,6 +375,7 @@
     }
     const oneTime = (newSalary - current) * 2; // 一次性补发
     if (c.cash < oneTime) throw Error(`余额不足以支付一次性补发 ¥${oneTime}。`);
+    const feedbackBefore=root.BenefitFeedback?.capture(p);
     root.Career.spend(c, 1);
     c.cash -= oneTime;
     p.offer.salary = newSalary;
@@ -383,6 +384,7 @@
     p.mindset.morale = clamp(p.mindset.morale + 15, 0, 100);
     p.mindset.loyalty = clamp(p.mindset.loyalty + 8, 0, 100);
     p.mindset.slacking = false;
+    root.BenefitFeedback?.mindset(c,p,feedbackBefore,'加薪回应');
     return `给 ${p.name} 加薪至 ¥${newSalary}/天（一次性补发 ¥${oneTime}）：士气 ${Math.round(before)} → ${Math.round(p.mindset.morale)}（+${Math.round(p.mindset.morale - before)}）、忠诚 +8。`;
   }
 

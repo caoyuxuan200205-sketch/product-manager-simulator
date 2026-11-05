@@ -19,6 +19,8 @@
 .office-toolbar .office-floor-name{flex:none}.office-toolbar .office-soft{font-size:10px;border:0!important;background:none}
 .office-viewport{width:100%;height:100%;min-height:0;max-height:none;display:block;scrollbar-width:thin;cursor:grab;user-select:none}
 .office-viewport.dragging{cursor:grabbing}
+.office-viewport .office-background{cursor:crosshair}
+.office-viewport.dragging .office-background{cursor:grabbing}
 .office-canvas{min-width:0;margin:0 auto;line-height:0}.office-background{width:100%}
 .office-map-footer{position:absolute;bottom:18px;left:22px;right:22px;z-index:7;width:auto;border:1px solid #d7dfce;border-radius:9px;background:#fafbf4e8;box-shadow:0 4px 15px #34493208;padding:10px 14px;pointer-events:none}
 .office-map-tools{pointer-events:auto}.office-map-hint{position:absolute;bottom:70px;left:28px;z-index:3;background:#f8faf1c9;border:0;border-radius:5px;padding:5px 9px;font-size:10px;pointer-events:none}
@@ -67,8 +69,8 @@
 .office-toolbar .office-clear{padding:7px 10px;border:1px solid #dfd7c9;border-radius:6px;font-size:10px;color:#92755e;background:#fbf7ef;white-space:nowrap}.office-toolbar .office-clear:hover{background:#f0e5d8;color:#82583e}.office-toolbar .office-clear:disabled{opacity:.4;cursor:not-allowed}
 .office-player-hit{position:absolute;transform:translate(-50%,-50%);width:2.5%;height:7%;min-width:22px;min-height:34px;border:0;background:transparent!important;z-index:4;padding:0;border-radius:14px}
 .office-player-hit[hidden]{display:none}.office-player-hit:focus-visible{outline:2px solid #b59755;outline-offset:3px}
-.office-player-hit>span{position:absolute;bottom:105%;left:50%;transform:translateX(-50%);display:none;white-space:nowrap;background:#fbf7e8f5;border:1px solid #d9c998;box-shadow:0 3px 10px #29362026;border-radius:6px;padding:6px 9px;font-size:11px;font-weight:600;line-height:1.5;color:#725b2b;pointer-events:none}
-.office-player-hit small{display:block;font-size:9px;font-weight:400;color:#929073}.office-player-hit:hover>span,.office-player-hit:focus-visible>span{display:block}
+.office-player-hit>span{position:absolute;bottom:105%;left:50%;transform:translateX(-50%);display:none;white-space:nowrap;background:#fbf7e8f5;border:1px solid #d9c998;box-shadow:0 3px 10px #29362026;border-radius:6px;padding:4px 9px;font-size:11px;font-weight:600;line-height:1.5;color:#725b2b;pointer-events:none}
+.office-player-hit small{display:none}.office-player-hit:hover>span,.office-player-hit:focus-visible>span{display:block}
 .office-player-desk-anchor{width:23px;height:23px;display:grid;place-items:center;border-radius:50%;background:#fff4d6bd;border:1px solid #c6aa66;color:#8f7031;font-size:17px;line-height:1}
 .office-seat.actor-working .office-player-desk-anchor{opacity:0}.office-seat.actor-working .office-seat-label{opacity:0}.office-seat.actor-working:hover .office-player-desk-anchor,.office-seat.actor-working:focus-visible .office-player-desk-anchor,.office-seat.actor-working:hover .office-seat-label,.office-seat.actor-working:focus-visible .office-seat-label{opacity:1}
 .office-life{position:absolute;z-index:7;bottom:77px;left:27px;display:flex;align-items:center;gap:10px;padding:11px 13px;border:1px solid #d8dfcc;border-radius:9px;background:#fbfcf3f0;box-shadow:0 3px 15px #3044310a;max-width:calc(100% - 52px);line-height:1.4}
@@ -77,9 +79,19 @@
 @media(max-width:900px){.office-life{left:18px;max-width:calc(100% - 36px)}.office-life-actions{margin-left:4px}}
 @media(max-width:600px){.office-life{left:10px;right:10px;max-width:none;bottom:65px;gap:8px;padding:10px}.office-life-actions{margin-left:auto;gap:3px}.office-life-actions button{padding:6px}.office-life #office-life-status{font-size:9px}.office-life strong{font-size:10px}.office-life>div:not(.office-life-actions){max-width:56%}.office-player-hit>span{font-size:10px}}
 /* Match the floor artwork's pale mint negative space outside the image at any zoom. */
-.main:has(.office-page),.office-map-panel{background:#e5f0e8}
+.office-page{--office-scene-bg:#e4f1ea}.office-page.public-floor{--office-scene-bg:#e4f3ec}
+.main:has(.office-page),.office-map-panel{background:var(--office-scene-bg,#e4f1ea)}
+/* Keep exposed space inside the same day/night brightness filter as the floor artwork. */
+.office-viewport{background:var(--office-scene-bg,#e4f1ea)}
 /* The workday replaces the old seat legend with a restrained control console. */
-.office-map-footer{min-height:76px;padding:10px 17px;gap:19px;pointer-events:auto;border:1px solid #d8e4d1a6;border-radius:14px;background:linear-gradient(115deg,#18392fef,#23463aeb 56%,#142c28ef);color:#f3f7ef;box-shadow:0 14px 36px #172c2740,inset 0 1px #ffffff2b;backdrop-filter:blur(18px)}
+.office-map-footer{min-height:76px;padding:10px 17px;gap:19px;pointer-events:auto;border:1px solid #d8e4d166;border-radius:14px;background:linear-gradient(115deg,#18392fef,#23463aeb 56%,#142c28ef);color:#f3f7ef;box-shadow:0 14px 36px #172c2740,inset 0 1px #ffffff2b;backdrop-filter:blur(18px)}
+/* Match the title dock's two gold highlights travelling at constant speed along the perimeter. */
+.office-edge-flow{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);overflow:visible;pointer-events:none}
+.office-edge-flow rect{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;animation:office-edge-travel 18s linear -5s infinite}
+.office-edge-trail{stroke:#e6bd64;stroke-width:3;stroke-opacity:.35;stroke-dasharray:90 410 90 410;filter:drop-shadow(0 0 3px #e5bc6688)}
+.office-edge-spark{stroke:#fff0bc;stroke-width:1.8;stroke-opacity:.95;stroke-dasharray:18 482 18 482;filter:drop-shadow(0 0 2px #ffe2a3aa)}
+@keyframes office-edge-travel{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.office-edge-flow{display:none}.office-edge-flow rect{animation:none}}
 .office-map-footer .office-legend{display:none}
 .office-time{display:flex;align-items:center;gap:19px;flex:1;min-width:0;white-space:nowrap}
 .office-clock-face{display:grid;grid-template-columns:auto auto;column-gap:10px;align-items:end;flex:none}
@@ -110,3 +122,36 @@
 .office-page.restaurant-floor .office-life-actions>button:not(#office-return):not(#office-pause),.office-page.restaurant-floor .office-dev{display:none}
 .office-stairs{font-size:14px}
 .office-stairs span{font-size:10px}
+
+.office-seat.team-reserved{border-color:#70bfae;background:#234d45dd;box-shadow:0 0 0 3px #6ac1ad22;color:#b9ecdf}
+.office-seat.vacant .office-seat-label{font-size:11px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.office-seat.team-reserved:not(.selected) .office-seat-label{color:#294d42;background:#f3faf4;border:1px solid #a6beb0}
+/* Evening, lights-out and sunrise share the same office viewport in both renderers. */
+.office-page #office-viewport{filter:brightness(var(--office-brightness,1));transition:filter 1.4s linear}
+.office-night-note{position:absolute;left:50%;top:94px;transform:translateX(-50%);z-index:8;max-width:calc(100% - 36px);padding:11px 20px;border:1px solid #c5b17f50;border-radius:30px;background:#0d1b2fe8;color:#f1dec0;font-size:12px;line-height:1.6;box-shadow:0 8px 28px #0003;pointer-events:none;text-align:center;backdrop-filter:blur(12px);display:flex;align-items:center;gap:12px}
+.office-night-note button{pointer-events:auto;flex-shrink:0;padding:7px 16px;border:1px solid #e9c47a;border-radius:20px;background:linear-gradient(120deg,#f3d493,#c9a254);color:#3a2b10;font-size:12px;font-weight:700;cursor:pointer;letter-spacing:.02em}
+.office-spotlight{position:absolute;inset:0;z-index:6;pointer-events:none;background:radial-gradient(circle at var(--sx,50%) var(--sy,50%),rgba(6,14,22,0) 0px,rgba(6,14,22,0) 130px,rgba(6,14,22,.78) 340px)}
+.office-spotlight[hidden]{display:none}
+.office-night-note[hidden]{display:none}.office-page[data-time-phase="night"] .office-map-panel{background:#050b15}.office-page[data-time-phase="dawn"] .office-night-note{background:#343448e8;border-color:#ebbdb675}
+@media(max-width:650px){.office-night-note{top:76px;width:max-content;max-width:calc(100% - 26px);font-size:10px;padding:8px 12px}.office-clock-marks{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.office-page #office-viewport{transition:none}}
+.office-3d-active #office-viewport{filter:none}
+.office-seat.shift-away>.office-avatar,.office-seat.shift-away>.office-initial,.office-seat.shift-away>.office-player-desk-anchor{visibility:hidden}
+.office-seat.shift-away>.office-seat-label{opacity:.3}
+body:has(.office-page) .task-office-tracker{bottom:116px}
+.office-page[data-time-phase="night"] .office-life,.office-page[data-time-phase="dawn"] .office-life{display:none}
+@media(max-width:650px){body:has(.office-page) .task-office-tracker{top:196px;bottom:auto;max-height:130px;overflow:auto}.office-clock-actions #office-clock-pause[aria-label="处理待办并开始新一天"]{font-size:10px}}
+.office-clock-marks{position:relative;display:block;height:11px}.office-clock-marks span{position:absolute;top:0}.office-clock-marks span:first-child{left:0}.office-clock-marks span:nth-child(2){left:37.5%;transform:translateX(-50%)}.office-clock-marks span:nth-child(3){left:58.333%;transform:translateX(-50%)}.office-clock-marks span:last-child{right:0}
+
+/* Independent left-anchored drawers for the clock and character test controls. */
+.office-page .office-foldable{box-sizing:border-box}
+.office-page .office-foldable:not(.is-folded){padding-right:56px}
+.office-foldable>.office-fold-toggle{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:30px;height:34px;min-width:30px;padding:5px;border:0;border-radius:6px;background:transparent;color:#a9c5cf;cursor:pointer;z-index:1}
+.office-fold-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.office-foldable>.office-fold-toggle:hover{color:#effbff;background:transparent}
+.office-foldable>.office-fold-toggle:focus-visible{outline:2px solid #fff0bc;outline-offset:3px}
+.office-page .office-foldable.is-folded{right:auto;width:46px;min-width:46px;max-width:46px;height:46px;min-height:46px;padding:0;gap:0;overflow:visible}
+.office-page .office-foldable.is-folded>:not(.office-fold-toggle):not(.office-edge-flow){display:none!important}
+.office-foldable.is-folded>.office-fold-toggle{right:7px;border-color:transparent;background:transparent}
+.office-foldable.is-folded>.office-fold-toggle svg{transform:rotate(180deg)}
+.office-page .office-foldable.is-folding{max-width:none;min-width:0;min-height:0;overflow:hidden}

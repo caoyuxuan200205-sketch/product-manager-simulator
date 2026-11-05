@@ -1,0 +1,218 @@
+dialog.leadership-incoming{padding:0;border:0;background:transparent;box-shadow:none;width:calc(100vw - 140px);max-width:1260px;height:calc(100dvh - 250px);max-height:650px;overflow:visible;color:#eef4ef;margin:auto}
+dialog.leadership-incoming::backdrop{background:#071b2444;backdrop-filter:blur(3px)}
+#modal.event-surface.leadership-incoming{background:transparent;box-shadow:none;overflow:visible;border-radius:0;max-height:650px;color:#eef4ef}
+#modal.event-surface.leadership-incoming::backdrop{background:#071b2444;backdrop-filter:blur(3px)}
+.lc-guide.om-card .om-next{background:#e0bd63!important;border-radius:9px;color:#182133;min-width:0;min-height:42px;padding:10px 14px}
+.lc-stage{height:100%;position:relative}
+.lc-phone{position:absolute;height:100%;aspect-ratio:860/1640;right:5%;isolation:isolate;filter:drop-shadow(0 18px 30px #0007);animation:lc-enter .65s cubic-bezier(.22,1,.36,1) both}
+.lc-phone:after{content:'';position:absolute;inset:0;z-index:5;pointer-events:none;background:url('assets/iphone-18-pro-frame.webp') center/100% 100% no-repeat}
+.lc-screen{position:absolute;inset:1.5% 5.5%;border-radius:12% / 6%;background:radial-gradient(ellipse at 50% 0,#315153,#102c31 68%);display:flex;flex-direction:column;padding:23px 18px 19px;overflow:hidden;box-sizing:border-box}
+.lc-screen header{display:flex;justify-content:space-between;font-size:10px;color:#d2e3df;min-height:18px}
+.lc-call-type{display:flex;align-items:center;justify-content:center;gap:5px;color:#b4cec7;font-size:10px;margin-top:15px}
+.lc-phone svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8}
+.lc-identity{margin-top:clamp(20px,5vh,55px);text-align:center}
+.lc-halo{position:relative;width:76px;height:76px;margin:auto}
+.lc-halo:before,.lc-halo:after{content:'';position:absolute;inset:-8px;border:1px solid #d0ead044;border-radius:50%;animation:lc-ring 3.2s ease-out infinite}
+.lc-halo:after{animation-delay:1.6s}
+.lc-halo .avatar.lc-avatar{display:block;width:76px;height:76px;border:1px solid #d2e3df88;border-radius:50%;overflow:hidden;box-shadow:none}
+.lc-identity h2{font-size:28px;font-weight:400;margin:22px 0 8px;color:#f3f6eb;letter-spacing:3px}
+.lc-identity p{font-size:11px;margin:0 0 12px;color:#b4cec7}
+.lc-identity>span{font-size:11px;color:#dce8df}
+.lc-actions{margin-top:auto;padding-top:20px;text-align:center}
+.lc-actions>div{display:flex;justify-content:space-between;gap:14px}
+.lc-actions button{border:0;background:none;box-shadow:none;cursor:pointer;padding:0;color:#eef7ed;font-family:inherit}
+.lc-actions>div button{display:flex;flex-direction:column;align-items:center;gap:9px;font-size:11px;min-width:60px}
+.lc-actions i{height:60px;width:60px;display:grid;place-items:center;border-radius:50%;font-style:normal;box-shadow:inset 0 1px #fff6}
+.lc-actions i svg{width:26px;height:26px}
+.lc-decline i{background:linear-gradient(145deg,#f47577,#dc515c)}
+.lc-answer i{background:linear-gradient(145deg,#76d9a0,#37aa75);animation:lc-breathe 2.8s ease-in-out infinite}
+.lc-actions button:hover:not(:disabled) i{filter:brightness(1.15)}
+.lc-actions .lc-later{margin-top:20px;font-size:10px;color:#bdd4c9;padding:5px}
+.lc-screen footer{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:8px;color:#a2bdb1}
+.lc-screen .lc-sound{padding:4px;border:0;background:none;color:#bdd4c9;font-size:9px;cursor:pointer}
+.lc-home{height:3px;width:70px;background:#c7d6c3aa;border-radius:3px;position:absolute;bottom:7px;left:50%;transform:translateX(-50%)}
+.lc-guide.om-card{position:absolute;left:2%;top:50%;transform:translateY(-50%);width:430px;max-height:100%;padding:24px;outline:none}
+.lc-guide .om-copy{min-height:0;overflow:auto}.lc-guide .om-copy p{font-size:14px}.lc-guide .om-speaker{margin:15px 0}.lc-guide h2{font-size:21px}.lc-guide footer{padding-top:15px}
+.lc-guiding[data-guide-step="0"] .lc-identity,.lc-guiding[data-guide-step="1"] .lc-answer,.lc-guiding[data-guide-step="2"] .lc-actions{outline:2px solid #dec17b;outline-offset:7px;border-radius:10px}
+dialog.leadership-meeting{height:calc(100dvh - 240px);max-height:760px;width:calc(100vw - 100px)}
+.leadership-meeting .wm-header{min-height:74px;padding:12px 22px}.leadership-meeting .wm-body{min-height:0}.leadership-meeting .wm-conversation{overflow:auto}.leadership-meeting .wm-options em{white-space:normal}.leadership-meeting .wm-dialogue-bubble>p{font-size:16px}
+.leadership-meeting .wm-scene{display:flex;flex-direction:column;overflow:hidden}
+.leadership-meeting .wm-scene>header{position:static;flex-shrink:0}
+.leadership-meeting .wm-conversation{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+.leadership-meeting .wm-options em{display:block}
+@media(max-width:640px){.leadership-meeting .wm-body{grid-template-rows:110px minmax(0,1fr)}.leadership-meeting .wm-current-state{display:none}.leadership-meeting .wm-options button{grid-template-columns:24px 1fr}.leadership-meeting .wm-options em{grid-column:2;font-size:10px}}
+@media(max-height:520px) and (min-width:641px){.leadership-meeting .wm-header{height:48px;min-height:48px;padding:6px 12px;gap:10px}.leadership-meeting .wm-meeting-symbol,.leadership-meeting .wm-eyebrow,.leadership-meeting .wm-portrait{display:none}.leadership-meeting .wm-header h2{font-size:17px}.leadership-meeting .wm-close{margin-left:auto}.leadership-meeting .wm-body{grid-template-columns:1fr}.leadership-meeting .wm-right{padding:8px;gap:6px}.leadership-meeting .wm-scene>header{padding:6px 12px}.leadership-meeting .wm-conversation{padding:10px}.leadership-meeting .wm-footer{padding-top:5px}.leadership-meeting .wm-footer button{padding:5px 10px}}
+.lc-history-button{font-size:11px;white-space:nowrap}.lc-history{display:grid;gap:12px;max-height:55dvh;overflow:auto}.lc-history article{border:1px solid #bba26044;border-radius:10px;padding:14px}.lc-history article p{font-size:12px;line-height:1.7}
+@keyframes lc-enter{from{opacity:0;transform:translateY(24px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes lc-ring{0%{transform:scale(.96);opacity:.65}85%,100%{transform:scale(1.18);opacity:0}}
+@keyframes lc-breathe{50%{box-shadow:0 0 0 7px #62d89d13,0 0 25px #62d89d22,inset 0 1px #fff6}}
+@media(max-width:1000px){.lc-guide.om-card{width:350px;left:0}.lc-guide h2{font-size:18px}.lc-guide .om-copy p{font-size:13px}.lc-guide .om-speaker{margin:10px 0}.lc-guide .om-card footer{padding-top:10px}}
+@media(max-width:700px){dialog.leadership-incoming{width:calc(100vw - 24px);height:calc(100dvh - 190px);max-height:620px}.lc-phone{right:50%;transform:translateX(50%);animation:lc-mobile-enter .65s ease both}.lc-screen{padding:18px 14px}.lc-identity{margin-top:30px}.lc-identity h2{font-size:24px;margin-top:16px}.lc-guide.om-card{z-index:8;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(100vw - 32px);max-height:100%}.lc-guiding .lc-phone{opacity:.25}.lc-guide .om-copy p{font-size:13px}.lc-screen footer{font-size:7px}.lc-actions i{width:50px;height:50px}.lc-actions>div button{min-width:50px}.lc-actions .lc-later{margin-top:12px}dialog.leadership-meeting{width:calc(100vw - 16px);height:calc(100dvh - 170px)}.leadership-meeting .wm-header{padding:10px;min-height:62px}.leadership-meeting .wm-dialogue-bubble>p{font-size:13px}}
+@media(max-height:740px){.lc-screen{padding-top:16px}.lc-call-type{margin-top:8px}.lc-identity{margin-top:20px}.lc-halo,.lc-halo .avatar.lc-avatar{width:56px;height:56px}.lc-identity h2{font-size:22px;margin-top:13px}.lc-identity p{font-size:9px;margin-bottom:6px}.lc-actions{padding-top:10px}.lc-actions i{height:46px;width:46px}.lc-actions .lc-later{margin-top:9px}.lc-screen footer{margin-top:5px}.lc-guide .om-speaker{display:none}.lc-guide .om-card header{padding-bottom:8px}}
+@media(max-height:520px) and (min-width:701px){dialog.leadership-incoming{height:calc(100dvh - 125px);width:calc(100vw - 90px)}.lc-phone{right:15%;aspect-ratio:860/1640}.lc-screen{padding:12px 8px}.lc-call-type,.lc-identity p,.lc-screen footer,.lc-home{display:none}.lc-identity{margin-top:14px}.lc-halo,.lc-halo .avatar.lc-avatar{width:40px;height:40px}.lc-identity h2{font-size:18px;margin:8px 0}.lc-identity>span{font-size:8px}.lc-actions>div button{min-width:30px;font-size:8px}.lc-actions i{width:32px;height:32px}.lc-actions i svg{width:18px}.lc-actions .lc-later{font-size:8px;margin-top:4px}.lc-guide.om-card{width:360px;padding:15px}.lc-guide h2{font-size:17px;margin-bottom:7px}.lc-guide header{padding:5px 0 9px}.lc-guide footer{padding-top:7px}dialog.leadership-meeting{height:calc(100dvh - 125px)}}
+@keyframes lc-mobile-enter{from{opacity:0;translate:0 20px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){.lc-phone,.lc-halo:before,.lc-halo:after,.lc-answer i{animation:none!important}}
+/* Long business consequences occupy their own row, including on narrow screens. */
+.leadership-meeting .wm-options button[data-leadership="choose"]{display:grid;grid-template-columns:28px minmax(0,1fr);gap:7px 12px;align-items:start}
+.leadership-meeting .wm-options button[data-leadership="choose"]>span{grid-row:1 / 3}
+.leadership-meeting .wm-options strong{min-width:0;grid-column:2}
+.leadership-meeting .wm-options em{grid-column:2;justify-self:start;line-height:1.6;max-width:100%;box-sizing:border-box}
+.leadership-meeting .lc-good-news{margin:16px 0;padding:14px 16px;border:1px solid #c8dfd2;border-radius:14px;background:linear-gradient(120deg,#edf8f0,#fff9e9);color:#355b48;animation:lc-good-reveal .55s ease both}
+.lc-good-news b{font-size:14px}.lc-good-news p{margin:8px 0;font-size:13px;line-height:1.7}.lc-good-news small{font-size:11px;line-height:1.6}
+@keyframes lc-good-reveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.leadership-meeting .lc-good-news{animation:none}}
+
+/* C concept: wide video above the original dialogue and choices. Presentation only. */
+#modal.leadership-meeting{--event-line:#bfa36a55;--event-ink:#eee5d1;--event-muted:#a2b5c8;width:min(1280px,calc(100vw - 80px));height:calc(100dvh - 190px);max-height:850px;padding:9px;border:1px solid #dbc18a;border-radius:3px;background:repeating-linear-gradient(132deg,transparent 0 40px,#81acc704 41px 42px),linear-gradient(140deg,#102b40,#061422 65%);color:#e3eaf1;box-shadow:0 0 0 3px #142b3c,0 0 0 5px #ae9665,0 25px 80px #0009}
+#modal.leadership-meeting .wm-shell{border:1px solid #58778c88;position:relative}
+#modal.leadership-meeting .wm-header{min-height:54px;padding:8px 18px;gap:12px;background:linear-gradient(90deg,#10263b,#071725);border-color:#bfa36a55}
+#modal.leadership-meeting .wm-meeting-symbol{width:30px;height:30px;font-size:21px;border-radius:3px;color:#dfc58d;background:#d3b1690b;border-color:#c6a96c66}
+#modal.leadership-meeting .wm-header h2{font-size:15px;margin:2px 0;color:#f0e5c9}
+#modal.leadership-meeting .wm-header h2 small{font-size:11px;color:#a1b5c9}
+#modal.leadership-meeting .wm-eyebrow{color:#d4bb80;font-size:8px}
+#modal.leadership-meeting .wm-status-pills span{padding:4px 10px;color:#c5d4de;background:#0a1b29;border-color:#a98e5555}
+#modal.leadership-meeting .wm-status-pills b{font-size:14px;color:#e3c98c}
+#modal.leadership-meeting .wm-close{width:30px;height:30px;font-size:20px;color:#d7c393;border-color:#a98e5566;background:#11273a}
+#modal.leadership-meeting .wm-body{grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(135px,24vh,240px) minmax(0,1fr)}
+#modal.leadership-meeting .wm-portrait{margin:8px 12px 0;border:1px solid #a98e5555;background:linear-gradient(90deg,#071725aa,#07172522,#071725aa),url('assets/career-observatory-v1.webp') center 45%/cover}
+#modal.leadership-meeting .wm-portrait .avatar.wm-standing{height:360px;width:240px;top:0;left:50%;right:auto;bottom:auto;transform:translateX(-50%);background:transparent;mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent)}
+#modal.leadership-meeting .wm-current-state{top:10px;left:auto;right:12px;max-width:32%;font-size:10px;padding:5px 10px;background:#081827dd;border:1px solid #a98e5544;color:#c8d5e0;border-radius:3px;box-shadow:none}
+#modal.leadership-meeting .wm-current-state span{color:#d8be84}
+#modal.leadership-meeting .wm-person-caption{left:0;right:0;bottom:0;padding:30px 18px 12px;background:linear-gradient(transparent,#051320e8);color:#f2e5c7}
+#modal.leadership-meeting .wm-person-caption>span{font-size:8px;color:#b5c7d3}
+#modal.leadership-meeting .wm-person-caption b{font-size:20px;margin:4px 0;color:#ead39c;font-family:'Noto Serif SC','Songti SC',SimSun,serif}
+#modal.leadership-meeting .wm-person-caption p{font-size:11px;color:#becbd8}
+#modal.leadership-meeting .wm-right{padding:10px 16px 8px;gap:7px}
+#modal.leadership-meeting .wm-scene{border:0;border-radius:0;background:transparent;scrollbar-color:#a58e5c #102336}
+#modal.leadership-meeting .wm-scene>header{padding:4px 0 9px;background:transparent;border-color:#bfa36a44}
+#modal.leadership-meeting .wm-scene>header>div{color:#edddba;gap:10px}
+#modal.leadership-meeting .wm-scene>header b{font-family:'Noto Serif SC','Songti SC',SimSun,serif;font-size:clamp(18px,2vw,28px);font-weight:600}
+#modal.leadership-meeting .wm-scene>header i{background:#dec183;width:6px;height:6px;box-shadow:0 0 9px #e2bf7566}
+#modal.leadership-meeting .wm-scene>header span{color:#9eb2c4}
+#modal.leadership-meeting .wm-conversation{padding:10px 0 4px;display:block;scrollbar-width:thin;scrollbar-color:#a58e5c #102336}
+#modal.leadership-meeting .wm-dialogue{gap:0}
+#modal.leadership-meeting .wm-dialogue .avatar{display:none}
+#modal.leadership-meeting .wm-dialogue>div{padding:0;border:0;border-radius:0;background:transparent}
+#modal.leadership-meeting .wm-dialogue b,#modal.leadership-meeting .wm-response>b{color:#d7bf88;font-size:12px}
+#modal.leadership-meeting .wm-dialogue p,#modal.leadership-meeting .wm-response p,#modal.leadership-meeting .wm-your-reply p{color:#c5d5e1;font-size:13px;line-height:1.75;margin-top:4px}
+#modal.leadership-meeting .lc-good-news{display:flex;align-items:center;flex-wrap:wrap;gap:5px 14px;margin:9px 0;padding:8px 12px;border:1px solid #81b59e66;border-radius:3px;background:linear-gradient(100deg,#16433766,#15334122);color:#b6dcca}
+#modal.leadership-meeting .lc-good-news b{font-size:11px;color:#d7c697}
+#modal.leadership-meeting .lc-good-news p{font-size:12px;margin:0;color:#a9dfc7}
+#modal.leadership-meeting .lc-good-news small{font-size:10px;color:#aec5bf}
+#modal.leadership-meeting .wm-question{margin-top:12px}
+#modal.leadership-meeting .wm-question>small,#modal.leadership-meeting .wm-your-reply small{font-size:10px;color:#b6c6d1}
+#modal.leadership-meeting .wm-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:7px;align-items:stretch}
+#modal.leadership-meeting .lc-option-col{display:flex;flex-direction:column;gap:6px;min-width:0;height:100%}
+#modal.leadership-meeting .lc-option-col>button[data-leadership="choose"]{flex:1;width:100%;text-align:left}
+#modal.leadership-meeting .wm-options button[data-leadership="choose"]{display:grid;grid-template-columns:28px minmax(0,1fr);align-content:start;gap:8px 10px;padding:14px 12px;border:1px solid #ab945e88;border-radius:3px;background:linear-gradient(135deg,#183247,#091a2a);box-shadow:inset 0 0 0 3px #061725,inset 0 0 0 4px #66839b22;color:#e6dfcf;transition:background .18s,border-color .18s,box-shadow .18s}
+#modal.leadership-meeting .wm-options button[data-leadership="choose"]:hover,#modal.leadership-meeting .wm-options button[data-leadership="choose"]:focus-visible{background:linear-gradient(135deg,#665332,#23303a);border-color:#efd192;box-shadow:inset 0 0 0 3px #172636,0 0 14px #deb86d18}
+#modal.leadership-meeting .wm-options button[data-leadership="choose"]>span{color:#e8cd8b;border-color:#d2b47188;background:#071a2b;font-family:Georgia,serif}
+#modal.leadership-meeting .wm-options strong{color:#f0e6d3;font-size:13px;line-height:1.6}
+#modal.leadership-meeting .wm-options em{display:block;color:#a9c6d6;font-size:10px;border:0;border-top:1px solid #9a82553d;border-radius:0;padding:7px 0 0;margin-top:2px;line-height:1.65;white-space:normal}
+#modal.leadership-meeting .wm-options button.lc-delegate-btn{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:7px!important;width:100%!important;min-height:32px!important;height:32px!important;padding:0 12px!important;border:1px solid #c5a65f88!important;border-radius:4px!important;background:linear-gradient(135deg,#172d42,#0d1e2e)!important;box-shadow:inset 0 0 0 1px #071725,0 2px 8px #0006!important;color:#dfcca0!important;font-size:11px!important;font-weight:500!important;letter-spacing:.02em!important;cursor:pointer!important;clip-path:none!important;flex-shrink:0!important;grid-template-columns:none!important;white-space:nowrap!important;line-height:1!important;transition:all .18s ease}
+#modal.leadership-meeting .wm-options button.lc-delegate-btn::before,#modal.leadership-meeting .wm-options button.lc-delegate-btn::after{display:none!important}
+#modal.leadership-meeting .wm-options button.lc-delegate-btn:hover,#modal.leadership-meeting .wm-options button.lc-delegate-btn:focus-visible{border-color:#f1d496!important;background:linear-gradient(135deg,#443722,#182838)!important;color:#fff4d4!important;box-shadow:inset 0 0 0 1px #172636,0 0 14px #deb86d33!important;transform:translateY(-1px)}
+#modal.leadership-meeting .wm-options button.lc-delegate-btn>span{width:auto!important;height:auto!important;display:inline!important;border:0!important;border-radius:0!important;color:inherit!important;font:inherit!important;box-shadow:none!important;white-space:nowrap!important;background:none!important}
+#modal.leadership-meeting .wm-options button.lc-delegate-btn svg{width:14px!important;height:14px!important;fill:currentColor!important;color:#dfcca0!important;flex-shrink:0!important}
+#modal.leadership-meeting .wm-question>p{font-size:10px;line-height:1.6;margin:9px 0 0;color:#99acbd}
+#modal.leadership-meeting .wm-footer{padding-top:6px;border-color:#bfa36a44;gap:10px}
+#modal.leadership-meeting .wm-footer>span{color:#9fb4c4;font-size:10px;max-width:none}
+#modal.leadership-meeting .wm-secondary{color:#d7c295;background:#0c2031;border:1px solid #a18b5966;border-radius:3px;padding:6px 12px;font-size:11px}
+#modal.leadership-meeting .wm-primary{background:linear-gradient(120deg,#ecd59b,#b8934f)!important;border:1px solid #e2c17a!important;color:#102334!important;border-radius:3px}
+#modal.leadership-meeting .wm-your-reply,#modal.leadership-meeting .wm-response{margin:12px 0 0;padding:12px 15px;background:#142b3b;border:1px solid #9a825566;border-radius:3px;color:#c5d5e1}
+#modal.leadership-meeting .wm-effects{color:#b8d9c6;font-size:12px}
+@media(max-width:700px){#modal.leadership-meeting{width:calc(100vw - 24px);height:calc(100dvh - 160px);padding:4px}#modal.leadership-meeting .wm-header{padding:6px 9px;min-height:48px}#modal.leadership-meeting .wm-body{grid-template-rows:135px minmax(0,1fr)}#modal.leadership-meeting .wm-portrait{margin:5px 6px 0}#modal.leadership-meeting .wm-portrait .avatar.wm-standing{height:260px;width:174px;left:67%}#modal.leadership-meeting .wm-right{padding:8px;gap:5px}#modal.leadership-meeting .wm-current-state{display:none}#modal.leadership-meeting .wm-person-caption{padding:25px 10px 8px}#modal.leadership-meeting .wm-person-caption b{font-size:17px}#modal.leadership-meeting .wm-options{grid-template-columns:1fr}#modal.leadership-meeting .wm-options button{padding:11px}#modal.leadership-meeting .wm-header h2 small{font-size:10px}#modal.leadership-meeting .wm-status-pills{display:none}}
+@media(max-height:520px) and (min-width:701px){#modal.leadership-meeting{height:calc(100dvh - 130px);padding:4px}#modal.leadership-meeting .wm-header{min-height:36px;padding:4px 10px}#modal.leadership-meeting .wm-header h2{font-size:12px}#modal.leadership-meeting .wm-body{grid-template-rows:75px minmax(0,1fr)}#modal.leadership-meeting .wm-portrait{display:block}#modal.leadership-meeting .wm-portrait .avatar.wm-standing{height:200px;width:134px}#modal.leadership-meeting .wm-person-caption{padding:4px 10px}#modal.leadership-meeting .wm-person-caption>span{display:none}#modal.leadership-meeting .wm-person-caption b{font-size:14px;margin:0}#modal.leadership-meeting .wm-current-state{display:none}#modal.leadership-meeting .wm-right{padding:5px 10px}#modal.leadership-meeting .wm-scene>header b{font-size:16px}}
+
+/* Refined cinematic frame: same metal artwork as the onboarding dossier. */
+#modal.leadership-meeting{width:min(1320px,calc(100vw - 100px));height:calc(100dvh - 180px);max-height:900px;padding:23px 25px 20px;border:0;border-radius:0;background:transparent;box-shadow:none;filter:drop-shadow(0 20px 35px #0009);isolation:isolate}
+#modal.leadership-meeting .lc-cinematic-frame{position:absolute;inset:0;z-index:-1;pointer-events:none}
+#modal.leadership-meeting .lc-cinematic-frame .creation-panel-frame{z-index:0}
+#modal.leadership-meeting .wm-shell{border:0}
+#modal.leadership-meeting .wm-header{min-height:45px;padding:0 2px 10px;background:transparent;border:0}
+#modal.leadership-meeting .wm-meeting-symbol{border:0;background:none;color:#edcf8c;font-size:27px}
+#modal.leadership-meeting .wm-header h2{font-family:'Noto Serif SC','Songti SC',SimSun,serif;font-size:17px}
+#modal.leadership-meeting .wm-body{grid-template-rows:minmax(190px,37%) minmax(0,1fr)}
+#modal.leadership-meeting .wm-portrait{margin:0;border:1px solid #bfa16d88;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px)}
+#modal.leadership-meeting .lc-video-scene{width:100%;height:100%;object-fit:cover;object-position:center 44%;display:block}
+#modal.leadership-meeting .lc-has-scene>.avatar.wm-standing{display:none}
+#modal.leadership-meeting .wm-person-caption{padding:40px 22px 15px;background:linear-gradient(transparent,#061523a8);pointer-events:none}
+#modal.leadership-meeting .wm-person-caption b{font-size:23px;text-shadow:0 2px 8px #000}
+#modal.leadership-meeting .wm-person-caption p{font-size:13px;text-shadow:0 2px 5px #000}
+#modal.leadership-meeting .wm-person-caption>span{font-size:8px;letter-spacing:.2em}
+#modal.leadership-meeting .wm-current-state{background:#081827b8;border-color:#bca26c44;font-size:10px}
+#modal.leadership-meeting .wm-right{padding:13px 4px 0;gap:6px}
+#modal.leadership-meeting .wm-scene>header{padding:0 0 9px;border:0}
+#modal.leadership-meeting .wm-scene>header b{font-size:clamp(25px,2.6vw,38px);letter-spacing:.035em;color:#f5e5bd;text-shadow:0 1px 12px #e6bc4620}
+#modal.leadership-meeting .wm-scene>header i{width:9px;height:9px;border-radius:0;transform:rotate(45deg);background:#f4d284;margin:0 5px}
+#modal.leadership-meeting .wm-conversation{padding-top:3px}
+#modal.leadership-meeting .wm-dialogue-bubble{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:start;gap:18px}
+#modal.leadership-meeting .wm-dialogue b{font-family:'Noto Serif SC','Songti SC',SimSun,serif;font-size:17px;padding:2px 16px 2px 0;border-right:1px solid #bba16a55}
+#modal.leadership-meeting .wm-dialogue p{font-size:15px;line-height:1.8;margin:0;color:#d1dfeb}
+#modal.leadership-meeting .lc-good-news{padding:6px 13px;margin:9px 0 7px;background:linear-gradient(100deg,#123f3799,#072a2622);border:1px solid #70b99b77;border-radius:18px;gap:4px 12px;width:fit-content;max-width:100%;box-sizing:border-box;box-shadow:inset 0 0 10px #67c2ac0a}
+#modal.leadership-meeting .lc-good-news b{font-size:12px;color:#dfca91}
+#modal.leadership-meeting .lc-good-news p{font-size:14px;font-weight:600;color:#a0e1c4}
+#modal.leadership-meeting .lc-good-news small{font-size:10px}
+#modal.leadership-meeting .wm-question{margin-top:10px}
+#modal.leadership-meeting .wm-options{gap:12px;margin-top:7px}
+#modal.leadership-meeting .wm-options button[data-leadership="choose"]{position:relative;isolation:isolate;min-height:123px;padding:19px 20px 14px;grid-template-columns:34px minmax(0,1fr);gap:12px 14px;border:0;box-shadow:none;background:none;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px)}
+#modal.leadership-meeting .wm-options button[data-leadership="choose"]::before,#modal.leadership-meeting .wm-options button[data-leadership="choose"]::after{content:'';position:absolute;pointer-events:none;clip-path:polygon(11px 0,calc(100% - 11px) 0,100% 11px,100% calc(100% - 11px),calc(100% - 11px) 100%,11px 100%,0 calc(100% - 11px),0 11px)}
+#modal.leadership-meeting .wm-options button[data-leadership="choose"]::before{inset:0;z-index:-2;background:linear-gradient(135deg,#7295ad,#253e53 45%,#a18c5f)}
+#modal.leadership-meeting .wm-options button[data-leadership="choose"]::after{inset:2px;z-index:-1;background:linear-gradient(120deg,#152e43,#061929 65%);box-shadow:inset 0 0 0 4px #0a1a29,inset 0 0 0 5px #516c7f55}
+#modal.leadership-meeting .wm-options button[data-leadership="choose"]:hover,#modal.leadership-meeting .wm-options button[data-leadership="choose"]:focus-visible{background:none;box-shadow:none;outline:0}
+#modal.leadership-meeting .wm-options button[data-leadership="choose"]:hover::before,#modal.leadership-meeting .wm-options button[data-leadership="choose"]:focus-visible::before{background:linear-gradient(140deg,#fff0bc,#bd9855,#f1d496)}
+#modal.leadership-meeting .wm-options button[data-leadership="choose"]:hover::after,#modal.leadership-meeting .wm-options button[data-leadership="choose"]:focus-visible::after{background:linear-gradient(125deg,#705a35,#26303a);box-shadow:inset 0 0 0 4px #0c1d2c,inset 0 0 0 5px #e2c17e}
+#modal.leadership-meeting .wm-options button[data-leadership="choose"]>span{width:34px;height:34px;font-size:19px;color:#f4d990;box-shadow:0 0 0 3px #c5a65f12}
+#modal.leadership-meeting .wm-options strong{font-family:'Noto Serif SC','Songti SC',SimSun,serif;font-size:17px;line-height:1.65;color:#f4ead4;letter-spacing:.025em}
+#modal.leadership-meeting .wm-options em{font-size:11px;line-height:1.65;color:#a6cde0}
+#modal.leadership-meeting .wm-footer{padding-top:7px}
+@media(max-width:700px){#modal.leadership-meeting{width:calc(100vw - 16px);height:calc(100dvh - 155px);padding:17px 12px 13px}#modal.leadership-meeting .wm-header{min-height:49px}#modal.leadership-meeting .wm-header h2{font-size:14px}#modal.leadership-meeting .wm-body{grid-template-rows:145px minmax(0,1fr)}#modal.leadership-meeting .lc-video-scene{object-position:52% center}#modal.leadership-meeting .wm-person-caption{padding:30px 12px 8px}#modal.leadership-meeting .wm-person-caption b{font-size:18px}#modal.leadership-meeting .wm-person-caption p{font-size:10px}#modal.leadership-meeting .wm-right{padding:9px 0 0}#modal.leadership-meeting .wm-scene>header b{font-size:22px}#modal.leadership-meeting .wm-dialogue-bubble{display:block}#modal.leadership-meeting .wm-dialogue b{font-size:13px;border:0;padding:0}#modal.leadership-meeting .wm-dialogue p{font-size:13px;margin-top:4px}#modal.leadership-meeting .lc-good-news{border-radius:8px}#modal.leadership-meeting .wm-options button{min-height:100px;padding:14px;gap:8px 12px}#modal.leadership-meeting .wm-options strong{font-size:15px}}
+@media(max-height:520px) and (min-width:701px){#modal.leadership-meeting{height:calc(100dvh - 125px);padding:13px 17px 10px}#modal.leadership-meeting .wm-header{min-height:30px;padding-bottom:4px}#modal.leadership-meeting .wm-body{grid-template-rows:75px minmax(0,1fr)}#modal.leadership-meeting .wm-scene>header b{font-size:20px}#modal.leadership-meeting .wm-right{padding-top:7px}#modal.leadership-meeting .wm-options strong{font-size:13px}}
+@media(min-width:701px) and (min-height:521px){#modal.leadership-meeting{width:min(1240px,calc(100vw - 100px))}#modal.leadership-meeting .wm-body{grid-template-rows:minmax(180px,36%) minmax(0,1fr)}#modal.leadership-meeting .lc-video-scene{object-position:center 10%}#modal.leadership-meeting .wm-options button[data-leadership="choose"]{min-height:108px;padding-top:14px;padding-bottom:12px}#modal.leadership-meeting .wm-right{padding-top:8px}#modal.leadership-meeting .wm-question{margin-top:7px}}
+
+/* Quiet hierarchy: one identity, one title, one concise receipt. */
+#modal.leadership-meeting .wm-header h2,#modal.leadership-meeting .wm-header .wm-status-pills,#modal.leadership-meeting .wm-current-state,#modal.leadership-meeting .wm-person-caption>span,#modal.leadership-meeting .wm-scene>header>div>span{display:none}
+#modal.leadership-meeting .wm-header{min-height:38px;padding:0 6px 8px;gap:10px}
+#modal.leadership-meeting .wm-header .wm-close{margin-left:auto}
+#modal.leadership-meeting .wm-eyebrow{font-family:'Noto Serif SC','Songti SC',SimSun,serif;font-size:18px;letter-spacing:.08em;color:#e6c78e}
+#modal.leadership-meeting .wm-person-caption b{font-size:24px}
+#modal.leadership-meeting .wm-person-caption p{font-size:14px}
+#modal.leadership-meeting .wm-scene>header{padding-bottom:10px}
+#modal.leadership-meeting .wm-scene>header>div{gap:12px 18px}
+#modal.leadership-meeting .wm-scene>header .lc-good-news{display:flex;flex:none;margin:0 0 0 5px;padding:7px 15px;border-radius:24px;max-width:100%;font-family:inherit}
+#modal.leadership-meeting .lc-good-news p{font-size:14px;line-height:1.5}
+#modal.leadership-meeting .lc-good-news p span{display:inline;color:#e3ce8d;font-size:13px}
+#modal.leadership-meeting .wm-dialogue p{font-size:15px;line-height:1.8}
+#modal.leadership-meeting .wm-question{margin-top:10px;padding-top:10px;border-top:1px solid #9d855844}
+#modal.leadership-meeting .wm-options button[data-leadership="choose"]{min-height:108px;padding:14px 16px 12px}
+#modal.leadership-meeting .wm-options strong{font-size:16px}
+#modal.leadership-meeting .wm-options em{font-size:12px;line-height:1.6;padding-top:6px}
+#modal.leadership-meeting .wm-options em:empty{display:none}
+#modal.leadership-meeting .wm-footer{justify-content:flex-end;gap:18px}
+#modal.leadership-meeting .wm-footer>span{font-size:12px}
+#modal.leadership-meeting .lc-meeting-toast{position:absolute;z-index:20;left:50%;bottom:64px;transform:translateX(-50%);max-width:calc(100% - 60px);padding:11px 18px;background:#132f3ef5;border:1px solid #c6ab72;border-radius:8px;box-shadow:0 8px 25px #0007;color:#f1e5c9;font-size:13px;line-height:1.7;pointer-events:none;animation:lc-good-reveal .25s ease}
+@media(max-width:700px){#modal.leadership-meeting .wm-eyebrow{font-size:16px}#modal.leadership-meeting .wm-scene>header{padding-bottom:10px}#modal.leadership-meeting .wm-scene>header>div{gap:9px}#modal.leadership-meeting .wm-scene>header .lc-good-news{margin:0;padding:5px 12px}#modal.leadership-meeting .lc-good-news p,#modal.leadership-meeting .lc-good-news p span{font-size:12px}#modal.leadership-meeting .wm-person-caption b{font-size:19px}#modal.leadership-meeting .wm-person-caption p{font-size:11px}#modal.leadership-meeting .wm-dialogue p{font-size:14px}#modal.leadership-meeting .wm-options button[data-leadership="choose"]{min-height:102px;padding:12px}#modal.leadership-meeting .wm-options strong{font-size:15px}#modal.leadership-meeting .wm-options em{font-size:11px}#modal.leadership-meeting .wm-question{margin-top:10px;padding-top:8px}#modal.leadership-meeting .wm-footer>span{font-size:10px}}
+
+/* Decorative call controls only: no actions, focus targets or hit testing. */
+#modal.leadership-meeting .lc-call-ornaments{position:absolute;right:22px;bottom:19px;z-index:4;display:flex;gap:12px;pointer-events:none;user-select:none}
+#modal.leadership-meeting .lc-call-ornaments>span{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#17202ded,#0b1420ed);border:1px solid #c7d5e02b;box-shadow:0 3px 10px #0003,inset 0 1px 0 #ffffff0d}
+#modal.leadership-meeting .lc-call-ornaments>span:last-child{background:linear-gradient(145deg,#c54849,#b83238);border-color:#f2b3a55c}
+#modal.leadership-meeting .lc-call-ornaments svg{width:23px;height:23px;fill:none;stroke:#f7fafc;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#modal.leadership-meeting .lc-call-ornaments>span:nth-of-type(2) svg,#modal.leadership-meeting .lc-call-ornaments>span:last-child svg{fill:#f7fafc;stroke-width:1.2}
+@media(max-width:700px){#modal.leadership-meeting .lc-call-ornaments{right:10px;bottom:10px;gap:7px}#modal.leadership-meeting .lc-call-ornaments>span{width:30px;height:30px}#modal.leadership-meeting .lc-call-ornaments svg{width:16px;height:16px}#modal.leadership-meeting .wm-person-caption{padding-right:122px}}
+
+#modal.leadership-meeting .wm-question.lc-awaiting-dialogue{visibility:hidden;opacity:0;pointer-events:none}
+#modal.leadership-meeting .wm-question.lc-choices-ready{animation:lc-choices-appear .28s ease both}
+#modal.leadership-meeting .lc-can-skip{cursor:pointer}
+#modal.leadership-meeting .lc-can-skip:focus-visible{outline:2px solid #d8bc7f;outline-offset:4px}
+@keyframes lc-choices-appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#modal.leadership-meeting .wm-question.lc-choices-ready{animation:none}}
+
+/* Dynamic colleagues keep their own portrait, with matching ambient color around it. */
+#modal.leadership-meeting .lc-personal-scene{background:#0c1c2a}
+#modal.leadership-meeting .lc-fallback-ambient{position:absolute;inset:-25px;opacity:.5;filter:blur(22px) brightness(.65);pointer-events:none}
+#modal.leadership-meeting .lc-fallback-ambient .avatar{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;margin:0}
+#modal.leadership-meeting .lc-fallback-ambient .portrait-art{position:absolute;inset:0;width:100%;height:100%;background-size:300% 200%;background-position:var(--px) var(--py);transform:none}
+#modal.leadership-meeting .lc-personal-scene>.avatar.wm-standing{height:145%;width:auto;aspect-ratio:2/3;top:0;left:50%;transform:translateX(-50%);mask-image:linear-gradient(90deg,transparent,#000 7% 93%,transparent)}
+#modal.leadership-meeting .lc-personal-scene .wm-person-caption{background:linear-gradient(transparent,#061523d9)}
+@media(max-width:700px){#modal.leadership-meeting .lc-personal-scene>.avatar.wm-standing{height:165%;left:57%}}

@@ -1,0 +1,9 @@
+/* Office launch card and full-window host; combat styling lives in its isolated original view. */
+.cb-button{background:#193c4f;color:#e6f7ff;border:1px solid #517588;padding:8px 12px;border-radius:7px;min-height:36px}.cb-primary{background:#326b85;color:#fff;border-color:#8ad9ed}
+.cb-entry{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 18px;margin-bottom:12px;border:1px solid #7eacbd;background:linear-gradient(110deg,#143347,#254e5d);color:#e8f4fa;border-radius:10px}.cb-entry>div{display:flex;flex-direction:column;gap:6px}.cb-entry small{color:#a3dbd3}.cb-entry strong{font-size:18px}.cb-entry span{font-size:12px;color:#c9e1df}
+#formal-combat-host{position:fixed;inset:0;z-index:1000;display:block;width:100vw;height:100dvh;background:#081925}
+body.formal-combat-active #app>.layout>.sidebar,body.formal-combat-active #app>.layout>.topbar{display:none!important}
+body.formal-combat-active #app>.layout>.main{padding:0!important;overflow:hidden!important;margin:0!important}
+body.formal-combat-active{overflow:hidden!important}
+body.formal-combat-active #toast{z-index:2000;top:15%;bottom:auto;max-width:min(360px,70vw);padding:6px 10px;font-size:11px;pointer-events:none}
+@media(max-width:700px){.cb-entry{padding:12px;gap:8px}.cb-entry strong{font-size:15px}}

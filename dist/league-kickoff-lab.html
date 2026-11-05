@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>战斗测试台 · 自由选人</title><style>body{margin:0;background:#081925;color:#d5eaf3;font-family:'Microsoft YaHei',sans-serif}.lab-boot{padding:28px}</style></head>
+<body><main id="lab-root"><p class="lab-boot">正在加载正式比赛日与战斗模块…</p></main><div id="toast" role="status"></div>
+<dialog id="lab-meeting" aria-label="模拟会议占用"><h2>会议尚未结束</h2><p>游戏时钟已到 15:00。当前会议会保留，联赛备战等待会议结束后自动弹出。</p><button type="button" data-lab="end-meeting">结束会议，观察自动弹出</button></dialog>
+<script>
+(async()=>{
+ let manifest;try{const r=await fetch('game-assets.json',{cache:'no-store'});if(r.ok)manifest=await r.json();const controller=navigator.serviceWorker?.controller;if(controller&&manifest)await new Promise(resolve=>{const channel=new MessageChannel(),timer=setTimeout(resolve,2500);channel.port1.onmessage=()=>{clearTimeout(timer);channel.port1.close();resolve();};controller.postMessage({type:'PM_MANIFEST',manifest},[channel.port2]);});}catch{}
+ const url=name=>{const hash=manifest?.resources.find(r=>r.url.split('?')[0]===name)?.hash;return name+(hash?'?v='+hash:'');};
+ for(const name of ['combat.css','hackathon.css','league-matchday.css','league-kickoff-lab.css'])await new Promise((resolve,reject)=>{const el=document.createElement('link');el.rel='stylesheet';el.href=url(name);el.onload=resolve;el.onerror=()=>reject(Error('样式加载失败：'+name));document.head.append(el);});
+ for(const name of ['internPool.js','prestige.js','project.js','mindset.js','spine.js','calendar.js','orgchart.js','league.js','tasks.js','league-matchday.js','league-ui.js','combat-catalog.js','combat-schools.js','combat-health.js','combat-mana.js','combat-engine.js','league-opponents.js','career-combat.js','career.js','office-sprite-data.js','office-characters.js','game-chrome.js','career-setup.js','guidance-feedback.js','combat-view-style.js','combat-tutorial.js','combat-ui.js','league-matchday-ui.js','combat-lab-roster.js','league-kickoff-lab.js'])await new Promise((resolve,reject)=>{const el=document.createElement('script');el.src=url(name);el.onload=resolve;el.onerror=()=>reject(Error('模块加载失败：'+name));document.body.append(el);});
+})().catch(e=>{const el=document.querySelector('.lab-boot');if(el)el.textContent=e.message;});
+</script></body></html>

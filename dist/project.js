@@ -451,6 +451,7 @@
     const diagnoses={activation:{title:'首日激活偏低',detail:'用户还没有足够快地感受到产品的第一个价值。'},retention:{title:'7 日留存偏低',detail:'用户试过一次，但高频使用闭环尚未形成。'},satisfaction:{title:'满意度偏低',detail:'核心价值被感知到，但结果可靠性与体验细节仍在消耗信任。'}};
     const report={version:stage,day:c.day,quality,late,users,activation,retention,satisfaction,organizationImpact:{label:org.label,valueDelta:org.valueDelta,reliabilityDelta:org.reliabilityDelta,growthDelta:org.growthDelta},diagnosis:{id:weak,...diagnoses[weak]},feedback:[praise,focus,risk],seen:false};
     product.launches.push(report);product.latestLaunch=report;
+    root.ProductRevenue?.release(c,product);
     // 上线即解锁数据页并显示一次 NEW；不能等到下一工作日的 Analytics.tick。
     product.analyticsNewBadge=true;
     product.status=pr.kind==='main2'?'已正式上线':'MVP 已上线';
@@ -496,7 +497,7 @@
       ||c.projects.find(p=>p.kind===c.project?.kind&&p.productId===(c.project?.productId||c.product?.id))
       ||c.projects[c.projects.length-1];
     for(const p of people){
-      if(p.development)continue;
+      if(p.development){ensureLevel(p);continue;}
       const current=p.archetype?.realAbilities||p.realAbilities||{product:50,ai:50,data:50,execution:50};
       const archId=p.archetype?.id||p.archetypeId||'';
       p.development={initial:{...current},caps:{},xp:{},log:[],guidedDay:0};
@@ -523,6 +524,7 @@
         p.development.caps[k]=Math.max(current[k],cap);
         p.development.xp[k]=0;
       }
+      ensureLevel(p);
     }
   }
 
@@ -548,27 +550,79 @@
 
   const average=o=>Math.round(Object.values(o).reduce((s,v)=>s+v,0)/Object.values(o).length);
   // 任务匹配分。主干老手效应：成员每结项该主干一个节点，在该主干任务上 +8%（上限 +24%）
-  const score=(p,t)=>{
-    const base=Object.entries(t.weights).reduce((s,[k,w])=>s+((p.archetype.realAbilities[k]||0)*w),0);
+  const score=(p,t,c=root.state?.career)=>{
+    const base=Object.entries(t.weights).reduce((s,[k,w])=>s+((root.EquipmentSystem?.effectiveStat(c,p,k)??p.archetype.realAbilities[k]??0)*w),0);
     if(!t||!t.track)return base;
     const exp=Math.min(3,(p.tracks&&p.tracks[t.track])||0);
     return base*(1+0.08*exp);
   };
 
-  function grow(p,weights,amount,day,reason){
-    if(!p || !p.development) return [];
-    const d=p.development,changes=[];
-    for(const [k,w] of Object.entries(weights)){
-      d.xp[k]+=amount*w;
-      let value=p.archetype.realAbilities[k],gain=0;
-      while(value<d.caps[k]&&d.xp[k]>=8+Math.floor(value/20)){
-        d.xp[k]-=8+Math.floor(value/20);value++;gain++;
+  const LEVEL_POINTS=4,LEVEL_CURVE=2,levelThreshold=level=>level===1?8:level===2?20:level===3?35:50+(level-4)*10;
+  const finite=v=>Number.isFinite(v)?Math.max(0,v):0;
+  const growthRoom=p=>Object.keys(skills).reduce((n,k)=>n+Math.max(0,p.development.caps[k]-p.archetype.realAbilities[k]),0);
+  function ensureLevel(p){
+    const d=p.development;if(!d)return d;
+    if(d.version<2||d.version==null){
+      const a=p.archetype.realAbilities;d.initial??={...a};d.caps??={};d.xp??={};d.log??=[];
+      let gained=0,pending=0;
+      for(const k of Object.keys(skills)){
+        d.initial[k]=Number.isFinite(d.initial[k])?d.initial[k]:a[k];
+        d.caps[k]=Math.max(a[k],Number.isFinite(d.caps[k])?d.caps[k]:a[k]);
+        gained+=Math.max(0,a[k]-d.initial[k]);pending+=d.xp[k]=finite(d.xp[k]);
       }
-      p.archetype.realAbilities[k]=value;
-      if(value===d.caps[k])d.xp[k]=0;
-      if(gain)changes.push(skills[k]+' +'+gain);
+      d.level=1+Math.floor(gained/LEVEL_POINTS);d.levelXp=pending;d.totalXp=pending;d.version=2;
     }
-    if(changes.length){d.log.unshift({day,text:reason+'：'+changes.join('、')});d.log=d.log.slice(0,30);}
+    if(d.curveVersion!==LEVEL_CURVE){
+      d.curveVersion=LEVEL_CURVE;const before=d.level;
+      applyLevelUps(p);
+      if(d.level>before){d.log??=[];d.log.unshift({day:root.state?.career?.day||1,text:'升级节奏调整：已积累经验换算 Lv.'+before+' → Lv.'+d.level});d.log=d.log.slice(0,30);}
+    }
+    return d;
+  }
+  function levelStatus(p){
+    const d=ensureLevel(p),room=growthRoom(p);
+    return {level:d.level,xp:d.levelXp,threshold:levelThreshold(d.level),cap:d.level+Math.ceil(room/LEVEL_POINTS),capped:room===0};
+  }
+  function growthSnapshot(p){
+    const d=ensureLevel(p);return {abilities:{...p.archetype?.realAbilities},xp:{...d?.xp},...(d?{level:d.level,levelXp:d.levelXp,totalXp:d.totalXp}:{})};
+  }
+  function levelRows(p,before){
+    const s=levelStatus(p),d=p.development,experience=Math.max(0,d.totalXp-(before.totalXp??d.totalXp));
+    const rows=experience||s.level>before.level?[{type:'growth',key:'level',id:'level',label:'等级经验',before:before.level,after:s.level,experience,xp:s.xp,threshold:s.threshold,cap:s.cap,level:true}]:[];
+    for(const [id,label] of Object.entries(skills))if(p.archetype.realAbilities[id]>before.abilities[id])rows.push({type:'attribute',key:id,id,label,before:before.abilities[id],after:p.archetype.realAbilities[id],experience:0,cap:d.caps[id]});
+    return rows;
+  }
+  function applyLevelUps(p){
+    const d=p.development;
+    while(growthRoom(p)>0&&d.levelXp+1e-9>=levelThreshold(d.level)){
+      const need=levelThreshold(d.level),pool=Object.values(d.xp).reduce((n,v)=>n+v,0),allocated={};
+      for(let i=0;i<LEVEL_POINTS&&growthRoom(p)>0;i++){
+        const available=Object.keys(skills).filter(k=>p.archetype.realAbilities[k]<d.caps[k]);
+        const total=available.reduce((n,k)=>n+d.xp[k],0);
+        // Weighted allocation keeps focus training focused, and redirects any
+        // points left after a potential cap to other trainable abilities.
+        available.sort((a,b)=>(total?d.xp[b]/total:1/available.length)-(allocated[b]||0)/LEVEL_POINTS-((total?d.xp[a]/total:1/available.length)-(allocated[a]||0)/LEVEL_POINTS));
+        const k=available[0];p.archetype.realAbilities[k]++;allocated[k]=(allocated[k]||0)+1;
+      }
+      d.levelXp=Math.max(0,d.levelXp-need);d.level++;
+      for(const k of Object.keys(skills))d.xp[k]*=pool?Math.max(0,(pool-need)/pool):0;
+    }
+    if(!growthRoom(p)){d.levelXp=0;for(const k of Object.keys(skills))d.xp[k]=0;}
+  }
+  function grow(p,weights,amount,day,reason,feedback){
+    if(!p?.development||!Number.isFinite(amount)||amount<=0)return [];
+    const d=ensureLevel(p),changes=[],before=growthSnapshot(p),feedbackBefore=feedback&&root.BenefitFeedback?.capture(p);
+    const input=Object.entries(weights).filter(([k,w])=>skills[k]&&Number.isFinite(w)&&w>0&&p.archetype.realAbilities[k]<d.caps[k]);
+    const requested=input.reduce((n,[k,w])=>n+amount*w,0);if(!requested)return [];
+    let remaining=-d.levelXp;
+    for(let i=0;i<Math.ceil(growthRoom(p)/LEVEL_POINTS);i++)remaining+=levelThreshold(d.level+i);
+    const earned=Math.min(requested,Math.max(0,remaining));
+    for(const [k,w] of input)d.xp[k]+=amount*w*earned/requested;
+    d.levelXp+=earned;d.totalXp+=earned;
+    applyLevelUps(p);
+    for(const [k,label] of Object.entries(skills)){const gain=p.archetype.realAbilities[k]-before.abilities[k];if(gain)changes.push(label+' +'+gain);}
+    if(d.level>before.level){d.log.unshift({day,text:reason+'：Lv.'+before.level+' → Lv.'+d.level+'，'+changes.join('、')});d.log=d.log.slice(0,30);}
+    if(feedbackBefore)root.BenefitFeedback.growth(feedback.career,p,feedbackBefore,reason,feedback);
     return changes;
   }
 
@@ -707,7 +761,7 @@
     const t=task(c,id),p=people[owner];
     if(!unlocked(c,t)||['待验收','已验收'].includes(t.status))throw Error('前置任务需验收，且当前任务不能已交付。');
     if(!p||p.state!=='已入职'||p.orgEmployee)throw Error('推进席位只能安排你的直属产品团队；其他岗位请申请跨部门协作。');
-    if(activeTask(c,p.id))throw Error('该成员已有任务，请先完成验收。');
+
     ensureTaskSeats(t);
     let seat = t.seats.find(s => s.unlocked && s.assignee === null);
     if(!seat){
@@ -732,16 +786,6 @@
     if(!seat.unlocked)throw Error('该席位尚未解锁，请先解锁席位。');
 
     if(target === 'player'){
-      const already = activeTask(c, 'player');
-      if(already && already.id !== t.id) {
-        for(const s of (already.seats || [])){
-          if(s.assignee === 'player') s.assignee = null;
-        }
-        ensureTaskSeats(already);
-        if(already.seats.every(s => s.assignee === null) && already.progress === 0 && ['未开始','进行中'].includes(already.status)){
-          already.status = '未开始';
-        }
-      }
       root.Career.spend(c, 1);
       seat.assignee = 'player';
       t.status = '进行中';
@@ -753,16 +797,6 @@
     const ownerId = Number(target);
     const p = people[ownerId];
     if(!p || p.state !== '已入职' || p.orgEmployee) throw Error('推进席位只能安排你的直属产品团队；其他岗位请申请跨部门协作。');
-    const already = activeTask(c, p.id);
-    if(already && already.id !== t.id) {
-      for(const s of (already.seats || [])){
-        if(s.assignee === p.id) s.assignee = null;
-      }
-      ensureTaskSeats(already);
-      if(already.seats.every(s => s.assignee === null) && already.progress === 0 && ['未开始','进行中'].includes(already.status)){
-        already.status = '未开始';
-      }
-    }
     root.Career.spend(c, 1);
     seat.assignee = p.id;
     t.status = '进行中';
@@ -795,7 +829,6 @@
     if(!seat){
       const lockedSeat = t.seats.find(s => !s.unlocked);
       if(lockedSeat){
-        if(c.ap < 2) throw Error('解锁新席位并调入需要 2 点行动力，当前行动力不足。');
         root.Career.spend(c, 1);
         lockedSeat.unlocked = true;
         seat = lockedSeat;
@@ -888,7 +921,7 @@
   function self(c,id){
     const t=task(c,id);
     if(!unlocked(c,t)||['待验收','已验收'].includes(t.status))throw Error('当前任务不可推进。');
-    root.Career.spend(c,2);
+    if(root.WorkActivities&&!root.WorkActivities.completing)return root.WorkActivities.start(c,t.reviews?'rework':'self',{taskId:id,projectId:c.project.id,title:(t.reviews?'亲自返工 · ':'亲自写方案 · ')+t.name});
     const mix=staffing(c,root.people||[],t,true);t.staffingSnapshot=mix;
     contribute(t,25*mix.speedMul,Math.max(20,Math.min(99,85+mix.qualityDelta)),{id:'player'});
     if(t._justReady){
@@ -903,8 +936,11 @@
     const p=people[id];if(!p||p.state!=='已入职')throw Error('成员尚未入职。');
     const t=activeTask(c,id);if(!t||t.status!=='进行中')throw Error('请先为成员安排进行中的任务。');
     if(p.development.guidedDay===c.day)throw Error('今天已经指导过这位成员。');
+    if(root.WorkActivities&&!root.WorkActivities.completing)return root.WorkActivities.start(c,'guide',{personId:id,title:'专业指导 · '+p.name,actors:['player','talent:'+id]});
+    ensureLevel(p);const before=p.development.totalXp;
     root.Career.spend(c,1);p.development.guidedDay=c.day;t.guidance=Math.min(30,t.guidance+10);
-    grow(p,t.weights,8,c.day,'一对一指导');
+    grow(p,t.weights,8+(root.EquipmentSystem?.guidanceBonus(c,p)||0),c.day,'一对一指导');
+    if(before!==p.development.totalXp)root.Tasks?.record(c,'guidance',`${p.id}:${c.day}`);
   }
 
   // Office mentoring shares the same growth curve and daily guidance slot as task coaching.
@@ -914,12 +950,27 @@
     if(!p.development||!p.archetype?.realAbilities)throw Error('成员成长档案尚未准备好。');
     if(p.development.guidedDay===c.day)throw Error('今天已经指导过这位成员。');
     if(p.archetype.realAbilities[focus]>=p.development.caps[focus])throw Error('该方向已达到当前成长上限，请选择其他方向。');
-    root.Career.spend(c,1);p.development.guidedDay=c.day;
-    const changes=grow(p,{[focus]:1},8,c.day,'办公室一对一指导');
-    return {changes,experience:8,focus:skills[focus]};
+    if(root.WorkActivities&&!root.WorkActivities.completing)return root.WorkActivities.start(c,'coach',{personId:id,focus,title:'专业指导 · '+p.name,actors:['player','talent:'+id]});
+    p.development.guidedDay=c.day;
+    ensureLevel(p);const before=p.development.totalXp;
+    const changes=grow(p,{[focus]:1},8+(root.EquipmentSystem?.guidanceBonus(c,p)||0),c.day,'办公室一对一指导');
+    const experience=p.development.totalXp-before;
+    if(!p.orgEmployee)root.Tasks?.record(c,'guidance',`${p.id}:${c.day}`);
+    return {changes,experience,focus:skills[focus]};
   }
 
   const quality=t=>Math.round(t.qualityTotal/Math.max(1,t.contributed));
+
+  // Entry meetings use the existing experience curve and potential caps.
+  function orientation(c,people,id,focus,amount){
+    const p=people.find(p=>p.id===id);
+    if(!p||p.state!=='已入职')throw Error('成员尚未入职。');
+    if(!Object.prototype.hasOwnProperty.call(skills,focus)||!Number.isFinite(amount)||amount<0||amount>20)throw Error('无效的入职成长方向。');
+    ensure(c,people);
+    const before=p.archetype.realAbilities[focus],snapshot=growthSnapshot(p);
+    const changes=grow(p,{[focus]:1},amount,c.day,'新人入职会议');
+    return {skill:focus,label:skills[focus],experience:p.development.totalXp-snapshot.totalXp,before,after:p.archetype.realAbilities[focus],levelBefore:snapshot.level,levelAfter:p.development.level,changes};
+  }
 
   function advanceCollaboration(c,t,lines=[],projectName='项目'){
     ensureTaskCollaboration(t);
@@ -949,6 +1000,7 @@
         grow(people[pid],t.weights,14,c.day,'任务验收通过');
       }
     }
+    root.Tasks?.reviewed(c,people,c.project,t);
     return `验收通过：${q} 分。参与成员获得实战实践经验。`;
   }
 
@@ -964,50 +1016,25 @@
           t._overdueNotified=true;
           root.Spine?.onTaskReviewOverdue(c,pr,t);
         }
-        if(t._justReady) t._justReady=false; // reset from previous tick
-        if(t.status!=='进行中') continue;
-        const mix=staffing(c,people,t);t.staffingSnapshot=mix;
 
-        // 轮询该任务上的所有已解锁并已指派的席位
-        for(const seat of t.seats){
-          if(!seat.unlocked || seat.assignee === null) continue;
-
-          // 席位 1：PM 自己坐镇推进
-          if(seat.assignee === 'player'){
-            const work = contribute(t, 22*mix.speedMul, Math.max(20,Math.min(99,88+mix.qualityDelta)), {id:'player'});
-            lines.push(`【${pr.name}】你（PM 亲自推进）：${t.name} 已推进至 ${Math.round(t.progress/t.effort*100)}%（${mix.label}，效率 ×${mix.speedMul.toFixed(2)}）${t.status==='待验收'?'，已达交付标准！等待验收':''}。`);
-          }
-          // 席位 2：实习生推进
-          else {
-            const p = people[seat.assignee];
-            if(!p || p.state !== '已入职') continue;
-            const ability = score(p,t);
-            const slack = p.mindset && p.mindset.slacking;
-            /* 黑客松赛后休整：产能 ×0.7（谈心可提前唤醒，见 Mindset.talk） */
-            const recovering = (p.recoveringUntil || 0) >= c.day;
-            const workMul = slack ? (0.5 + Math.random() * 0.3) : 1;
-            const qPenalty = slack ? (5 + Math.floor(Math.random() * 8)) : 0;
-            const work = contribute(t, (14 + ability * 0.18) * workMul * (recovering ? 0.7 : 1) * mix.speedMul, Math.max(20, Math.min(99, ability + t.guidance + mix.qualityDelta) - qPenalty), p);
-            const hasMentor = p.mindset?.mentorId != null && people[p.mindset.mentorId]?.state === '已入职';
-            const growAmount = (4 * work / 25) * (hasMentor ? 1.5 : 1);
-            const growReason = hasMentor ? '导师带教·项目实践' : '项目实践';
-            const changes = grow(p, t.weights, growAmount, c.day, growReason);
-            lines.push(`【${pr.name}】${p.name}：${t.name} ${Math.round(t.progress/t.effort*100)}%${slack?'（今日懈怠，产出下降）':''}${recovering?'（赛后休整，产能七成）':''}${hasMentor?'（导师带教经验加速）':''}${t.status==='待验收'?'，等待你验收':''}${changes.length?'；'+changes.join('、'):''}。`);
-          }
-
-          if(t.status === '待验收') break;
-        }
-        // A6：任务首次进入待验收 → 研发秦锋催验收；B3：主线首次待验收 → 上级问上线口径
-        if(t._justReady){
-          t._justReady=false;
-          t._readySinceDay=c.day;   // 记录进入待验收的那天，A7 用
-          root.Spine?.onTaskReview(c,pr,t);
-          if(catalog[pr.kind]?.required) root.Spine?.onMainFirstReview(c,pr);
-        }
       }
       if(c.day>=pr.dueDay)lines.push(`【${pr.name}】期限已到，逾期结项奖励减少 ${Math.round((catalog[pr.kind]?.latePenalty??.25)*100)}%。${catalog[pr.kind]?.required?'上级要求继续交付；完成支线不能替代主线。':''}`);
     }
     return lines;
+  }
+
+  function advanceWork(c,people,pr,t,actor,minutes){
+    if(t.status!=='进行中'||!unlocked(c,t)||minutes<=0)return;
+    const mix=staffing(c,people,t);t.staffingSnapshot=mix;
+    if(actor==='player')contribute(t,25*minutes/90*mix.speedMul,Math.max(20,Math.min(99,88+mix.qualityDelta)),{id:'player'});
+    else {
+      const p=people[Number(actor.replace('talent:',''))];if(!p||p.state!=='已入职')return;
+      const ability=score(p,t,c),boost=root.EquipmentSystem?.workBonus(c,p,t,minutes,pr.id)||{speed:0,quality:0,xp:0},slack=p.mindset?.slacking, recovering=(p.recoveringUntil||0)>=c.day;
+      const work=contribute(t,(14+ability*.18)*minutes/180*(slack?.65:1)*(recovering?.7:1)*mix.speedMul*(1+boost.speed/100),Math.max(20,Math.min(99,ability+t.guidance+mix.qualityDelta+boost.quality)-(slack?8:0)),p);
+      const sources=[...(boost.sources||[])];if(p.mindset?.mentorId!=null)sources.push({id:'mentor:'+p.mindset.mentorId,name:'导师带教 · 实践经验 +50%'});
+      grow(p,t.weights,4*work/25*(p.mindset?.mentorId!=null?1.5:1)*(1+boost.xp/100),c.day,'项目实践',{career:c,mode:'work',minutes,sources});
+    }
+    if(t._justReady){for(const id of t.participants||[])if(id!=='player')root.BenefitFeedback?.flushWork(c,people,'talent:'+id);t._justReady=false;t._readySinceDay=c.day;root.Spine?.onTaskReview(c,pr,t);if(catalog[pr.kind]?.required)root.Spine?.onMainFirstReview(c,pr);}
   }
 
   function finish(c,people){
@@ -1016,6 +1043,7 @@
     const spec=catalog[pr.kind],reward=Math.round((spec.base+q*spec.rate)*(late?(1-(spec.latePenalty??.25)):1));
     const participants=[...new Set(pr.tasks.flatMap(t=>t.participants))].filter(id => id !== 'player' && people[id]);
     participants.forEach(id=>grow(people[id],{product:.25,ai:.25,data:.25,execution:.25},16,c.day,'项目复盘'));
+    root.EquipmentSystem?.onProjectFinish(c,pr,people);
     pr.staffingSummary=staffingSummary(c,people,pr);pr.settled=true;pr.reward=reward;pr.quality=q;pr.finishDay=c.day;c.cash+=reward;
     const ownerProduct=(c.products||[]).find(p=>p.id===pr.productId)||c.product;
     if(spec.required&&ownerProduct&&(pr.kind==='main'||pr.kind==='main2'))pr.launch=productRelease(c,pr,q,late,ownerProduct);
@@ -1042,11 +1070,12 @@
     if(prestigeResult?.applied&&prestigeResult.amount)eventLines.push(prestigeResult.line);
     c.events.unshift({day:c.day,lines:eventLines});
     if(spec.required)root.Spine?.onMainFinished(c,people,pr);
+    root.Tasks?.sync(c,people,root.state);
     return `项目结项，质量 ${q} 分，到账 ¥${reward}。${prestigeResult?.applied&&prestigeResult.amount?` 行业声望 +${prestigeResult.amount}。`:''}`;
   }
 
-  root.Project={
-    catalog,skills,JOB_FAMILIES,COLLABORATION_EFFECTS,TASK_STAFFING,PRODUCT_CHOICES,ITERATION_OPTIONS,ensure,average,score,jobFamilyOf,staffingRequirements,collaborationRows,requestCollaboration,escalateCollaboration,advanceCollaboration,staffing,staffingSummary,start,startRequired,createProduct,chooseIteration,findProject,projectsForProduct,productSettled,canCreateProduct,unlocked,activeTask,
-    assign,assignSeat,unassignSeat,unlockSeat,reassign,unassign,self,guide,coach,review,tick,finish,quality,task
+  root.Project={advanceWork,
+    catalog,tree,lockReason,skills,JOB_FAMILIES,COLLABORATION_EFFECTS,TASK_STAFFING,PRODUCT_CHOICES,ITERATION_OPTIONS,ensure,average,score,jobFamilyOf,staffingRequirements,collaborationRows,requestCollaboration,escalateCollaboration,advanceCollaboration,staffing,staffingSummary,start,startRequired,createProduct,chooseIteration,findProject,projectsForProduct,productSettled,canCreateProduct,unlocked,activeTask,
+    ensureTaskSeats,assign,assignSeat,unassignSeat,unlockSeat,reassign,unassign,self,guide,coach,orientation,review,tick,finish,quality,task,grow,ensureLevel,levelStatus,levelThreshold,growthSnapshot,levelRows
   };
 })(window);

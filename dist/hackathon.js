@@ -25,13 +25,13 @@
   const METRICS={insight:'用户价值',delivery:'可用交付',stability:'技术可靠',novelty:'差异化',pitch:'路演表达'};
   const DEPARTMENTS=[{id:'growth',name:'增长体验团队',style:'验证优先',strong:'insight',weak:'novelty'}, {id:'platform',name:'AI 与工程平台团队',style:'稳定交付',strong:'stability',weak:'pitch'}, {id:'creative',name:'内容创新团队',style:'大胆探索',strong:'novelty',weak:'stability'}];
   function ensure(c){c.hackathon??={edition:0,history:[],active:null,nextDay:1};const h=c.hackathon;if(h.active?.phase==='done')h.active=h.history.find(m=>m.id===h.active.id)||h.active;return h;}
-  function invite(c){const h=ensure(c);if(h.invited||!c.spine||!root.Spine)return;h.invited=true;const m=root.Spine.pushMsg(c,{from:'hr',subject:'部门创新邀请赛 · 你的第一张入场券',text:'本届四个部门将用同一命题完成 48 小时模拟黑客松。请带上你的团队，在赛事中心安排分工、亲自指挥开发，最后用作品和用户证据完成路演。报名消耗 2 点行动力，每五个工作日可参加新一届。'});m.hackathon=true;}
+  function invite(c){const h=ensure(c);if(h.invited||!c.spine||!root.Spine||root.Tasks&&!root.Tasks.can(c,'hackathon'))return;h.invited=true;const m=root.Spine.pushMsg(c,{from:'hr',subject:'部门创新邀请赛 · 你的第一张入场券',text:'本届四个部门将用同一命题完成 48 小时模拟黑客松。请带上你的团队，在赛事中心安排分工、亲自指挥开发，最后用作品和用户证据完成路演。报名不额外扣时，每五个工作日可参加新一届。'});m.hackathon=true;}
   function coreAbilities(p){
     const base=p.realAbilities||p.archetype?.realAbilities||root.InternPool?.ARCHETYPES?.[p.archetypeId]?.realAbilities||{};
     return Object.fromEntries(['product','ai','data','execution'].map(key=>[key,clamp(Number.isFinite(base[key])?base[key]:50,20,99)]));
   }
   // Keep the manager's four core ratings in sync with the player profile.
-  function playerAbilities(c){return {product:76,ai:c.player?.traitTitle==='技术共鸣'?84:74,data:75,execution:78};}
+  function playerAbilities(c){return {...(c.player?.archetype?.realAbilities||{product:76,ai:c.player?.traitTitle==='技术共鸣'?84:74,data:75,execution:78})};}
   function roster(c,people){return [{id:'player',name:c.player?.name||'你',isPlayer:true,abilities:playerAbilities(c)},...people.filter(p=>p.state==='已入职').map(p=>({id:String(p.id),name:p.name,portraitId:p.portraitId,abilities:coreAbilities(p)}))];}
   function ability(p,role){return Object.entries(ROLES[role].weights).reduce((v,[key,w])=>v+(p.abilities[key]??50)*w,0);}
   const TEAM_INFO={platform:{tier:'夺冠热门',level:3,motto:'每一个精彩演示，背后都有稳定的工程。',about:'以技术应用和执行能力为选人重点，阵容深度最高。擅长工程验证与稳定交付。'},growth:{tier:'有力竞争者',level:2,motto:'先理解用户，再决定写哪一行代码。',about:'重视产品判断、分析与用户证据，在偏重用户价值的命题中尤其有竞争力。'},creative:{tier:'潜力挑战者',level:1,motto:'找到别人没讲过的那个故事。',about:'善于寻找差异化切口。整体阵容更年轻，需要靠选题与临场决策挑战强队。'}};
@@ -73,14 +73,17 @@
   function active(c){return ensure(c).active;}
   function busy(c){const m=active(c);return !!m&&!['done','abandoned'].includes(m.phase);}
   function start(c,people,input){
-    const h=ensure(c);if(busy(c))throw Error('先完成当前邀请赛。');if(c.day<h.nextDay)throw Error(`下一届邀请赛在第 ${h.nextDay} 个工作日开放。`);if(c.ap<2)throw Error('参赛需要 2 点行动力。');
+    if(root.CareerCombat?.busy(c))throw Error('请先完成正式角色比赛或退赛。');
+    root.Tasks?.sync(c,people,root.state);
+    if(root.Tasks&&!root.Tasks.can(c,'hackathon'))throw Error('创新邀请赛尚未解锁：先完成第一版 MVP 上线。');
+    const h=ensure(c);if(busy(c))throw Error('先完成当前邀请赛。');if(c.day<h.nextDay)throw Error(`下一届邀请赛在第 ${h.nextDay} 个工作日开放。`);
     const d=input||draft(c,people),theme=THEMES.find(t=>t.id===d.theme);if(!theme||!TACTICS[d.tactic]||!SCOPES[d.scope]||!PACES[d.pace])throw Error('请完整选择赛题与战术。');
     const available=roster(c,people);for(const role of Object.keys(ROLES))if(!available.some(p=>p.id===String(d.assignments?.[role])))throw Error('有岗位成员已不在职，请重新安排阵容。');
     const ids=new Set(Object.values(d.assignments).map(String));if(ids.size>5)throw Error('最多五人参赛。');
     const name=String(d.name||theme.suggest).trim().slice(0,18);if(name.length<2)throw Error('产品名称至少需要两个字。');
     const edition=h.edition+1,id=`hack_${edition}_${c.day}`;
     const m={id,edition,day:c.day,phase:'live',hour:0,theme:theme.id,name,assignments:{...d.assignments},team:available.filter(p=>ids.has(p.id)).map(p=>({...p,fatigue:0})),tactic:d.tactic,scope:d.scope,pace:d.pace,work:0,stats:{insight:12,stability:32,novelty:SCOPES[d.scope].novelty,pitch:10},logs:[],decisions:[],pending:null,preview:{step:0,choice:0},revealed:0,rivals:rivalEntries(c,people,edition,theme.id)};
-    c.ap-=2;h.edition=edition;h.nextDay=c.day+5;h.active=m;h.draft=null;log(m,`开赛！${m.name} 的第一行代码，即将诞生。`);return m;
+    h.edition=edition;h.nextDay=c.day+5;h.active=m;h.draft=null;log(m,`开赛！${m.name} 的第一行代码，即将诞生。`);return m;
   }
   function log(m,text){m.logs.unshift({hour:m.hour,text});m.logs=m.logs.slice(0,60);}
   function rolePower(m,role){const p=m.team.find(p=>p.id===String(m.assignments[role]));if(!p)return 0;const count=Object.values(m.assignments).filter(id=>String(id)===p.id).length;return ability(p,role)/(1+Math.max(0,count-1)*.38)*(1-p.fatigue*.004);}
@@ -242,6 +245,7 @@
       }
     }
     h.history.unshift(m);
+    root.Tasks?.record(c,'matches',m.id);root.Tasks?.sync(c,people||root.people,root.state);
     if(c.spine&&root.Spine){const msg=root.Spine.pushMsg(c,{from:'hr',subject:`部门创新邀请赛 · ${m.name} 荣誉归档`,text:`第 ${m.result.rank} 名，终审 ${m.result.score} 分，奖金 ¥${m.result.prize} 已入账。${recovery.length?`参赛队员赛后休整：${recovery.join('、')}。休整期间项目产能七成，一对一谈心可让他们提前归队。`:''}作品与关键决策已保存在赛事中心；可以转为正式项目继续打磨。`});msg.hackathon=true;}
     return m;
   }
