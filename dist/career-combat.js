@@ -57,25 +57,52 @@
   if(!s||!Array.isArray(ids)||ids.length!==l.schoolChoices.length||new Set(ids).size!==ids.length||ids.some(id=>!s.skills.includes(id)))throw Error('请选择当前可习得数量的本系技能。');
   l.schoolChoices=[...ids];return learn(c,people,ref);
  }
+ function gearCombat(c,people,ref){
+  if(!c||ref.startsWith('npc:')||!root.EquipmentSystem?.combatProfile)return {stats:{product:0,ai:0,data:0,execution:0},effectiveAbilities:null,tool:null,accessory:null,maxHpBonus:0,maxMpBonus:0,startShield:0,teamFocus:false,turnMpBonus:0,xpMul:1,burnoutMod:0};
+  return root.EquipmentSystem.combatProfile(c,people,ref);
+ }
+ function combatForm(c,people,ref){
+  const normal={id:'normal',label:'状态正常',desc:'士气与精力平稳，正常发挥',mpRatio:1,turnMpDelta:0,startFocus:0,focusTurns:0,teamShield:0};
+  if(!c||ref.startsWith('npc:'))return normal;
+  if(ref==='player'){
+   if(!c.spine)return normal;
+   const w=Math.round(c.spine.wellbeing??70),pr=Math.round(c.spine.pressure??20);
+   if(w>=75&&pr<=35)return {id:'peak',label:'从容指挥',desc:`幸福 ${w} · 压力 ${pr}（全队开局 +5 盾，自身回蓝 +1）`,mpRatio:1,turnMpDelta:1,startFocus:0,focusTurns:0,teamShield:5};
+   if(pr>=75||w<=35)return {id:'fatigued',label:'焦虑过载',desc:`幸福 ${w} · 压力 ${pr}（开局蓝量 85%，每回合回蓝 -1）`,mpRatio:.85,turnMpDelta:-1,startFocus:0,focusTurns:0,teamShield:0};
+   return {...normal,desc:`幸福 ${w} · 压力 ${pr}（正常发挥）`};
+  }
+  const p=member(c,people,ref);if(!p?.mindset)return normal;
+  const m=Math.round(p.mindset.morale??60),b=Math.round(p.mindset.burnout??0),slack=!!p.mindset.slacking;
+  if(m>=75&&b<35&&!slack)return {id:'peak',label:'状态火热',desc:`士气 ${m} · 疲惫 ${b}（开局强化 +15% 持续 2 回合，回蓝 +1）`,mpRatio:1,turnMpDelta:1,startFocus:.15,focusTurns:2,teamShield:0};
+  if(b>=65||m<40||slack)return {id:'fatigued',label:'身心透支',desc:`士气 ${m} · 疲惫 ${b}${slack?' · 分心':''}（开局蓝量 80%，每回合回蓝 -1）`,mpRatio:.8,turnMpDelta:-1,startFocus:0,focusTurns:0,teamShield:0};
+  return {...normal,desc:`士气 ${m} · 疲惫 ${b}（正常发挥）`};
+ }
  function vitality(c,people,ref){
   const p=member(c,people,ref),pool=profile(ref,p,c);if(!p)throw Error('人物档案不存在。');
   const level=p.development?root.Project.levelStatus(p).level:p.level??1;
-  return Health.calculate({ref,profile:pool.id,portraitId:p.portraitId,level});
+  const base=Health.calculate({ref,profile:pool.id,portraitId:p.portraitId,level});
+  const gearBonus=ref.startsWith('npc:')?0:(gearCombat(c,people,ref).maxHpBonus||0);
+  return gearBonus?{...base,gearBonus,maxHp:Math.min(10000,base.maxHp+gearBonus)}:base;
  }
  function mana(c,people,ref){
   const p=member(c,people,ref),pool=profile(ref,p,c);if(!p)throw Error('人物档案不存在。');
-  return Mana.calculate({ref,profile:pool.id,portraitId:p.portraitId,level:p.development?root.Project.levelStatus(p).level:p.level??1});
+  const base=Mana.calculate({ref,profile:pool.id,portraitId:p.portraitId,level:p.development?root.Project.levelStatus(p).level:p.level??1});
+  const gearBonus=ref.startsWith('npc:')?0:(gearCombat(c,people,ref).maxMpBonus||0);
+  return gearBonus?{...base,gearBonus,maxMp:Math.min(240,base.maxMp+gearBonus)}:base;
  }
  function snapshot(c,people,ref,npc=false){
   const h=ensure(c),p=member(c,people,ref),pool=profile(ref,p,c);if(!p||!pool)throw Error('人物档案不存在。');
-  let abilities,skills,level=null;
+  let abilities,baseAbilities=null,gearSummary=null,form=null,skills,level=null;
   if(npc){
    const primary=Catalog.skills[pool.skills[4]].stat;
    h.npcAbilities[ref]??={product:72,ai:72,data:72,execution:76,...(keys.includes(primary)?{[primary]:82}:{})};
    abilities=h.npcAbilities[ref];skills=['strike',pool.skills[4],pool.skills[5],pool.skills[6]];level=p.development?root.Project.levelStatus(p).level:p.level??null;
-  }else{const l=learn(c,people,ref);abilities=p.archetype.realAbilities;skills=l.equipped;level=root.Project.levelStatus(p).level;}
+  }else{
+   const l=learn(c,people,ref);baseAbilities=clone(p.archetype.realAbilities);gearSummary=gearCombat(c,people,ref);form=combatForm(c,people,ref);
+   abilities=gearSummary.effectiveAbilities?clone(gearSummary.effectiveAbilities):baseAbilities;skills=l.equipped;level=root.Project.levelStatus(p).level;
+  }
   const health=vitality(c,people,ref),resource=mana(c,people,ref);
-  return {ref,name:p.name||'你',portraitId:p.portraitId,gender:p.gender,appearanceId:p.appearanceId,role:pool.role,profile:pool.id,...(pool.school?{school:pool.school}:{}),abilities:clone(abilities),skills:[...skills],level,health,maxHp:health.maxHp,mana:resource,maxMp:resource.maxMp};
+  return {ref,name:p.name||'你',portraitId:p.portraitId,gender:p.gender,appearanceId:p.appearanceId,role:pool.role,profile:pool.id,...(pool.school?{school:pool.school}:{}),abilities:clone(abilities),...(baseAbilities?{baseAbilities,gearSummary,combatForm:form}:{}),skills:[...skills],level,health,maxHp:health.maxHp,mana:resource,maxMp:resource.maxMp};
  }
  function roster(c,people){ensure(c);return ['player',...people.filter(p=>p.state==='已入职'&&!p.orgEmployee).map(p=>'talent:'+p.id)].map(ref=>({ref,person:member(c,people,ref)}));}
  function unlocked(c){return !root.Tasks||root.Tasks.can(c,'hackathon');}
@@ -105,7 +132,17 @@
    enemies=refs.map((_,i)=>snapshot(c,people,'npc:'+npcKeys[(index+i)%npcKeys.length],true));
    extra={...extra,opponent:key,name:root.OrgChart.NPCS[key].name+' · 部门切磋'};
   }
-  const allies=refs.map(ref=>snapshot(c,people,ref));
+  const allies=refs.map(ref=>snapshot(c,people,ref)),teamFull=allies.length===3,teamShield=allies[0]?.combatForm?.teamShield||0,hasTeamFocus=teamFull&&allies.some(a=>a.gearSummary?.teamFocus);
+  for(const f of allies){
+   const gear=f.gearSummary||{},form=f.combatForm||{};
+   const startShield=(gear.startShield||0)+teamShield,gearFocus=hasTeamFocus?.15:0,startFocus=Math.max(form.startFocus||0,gearFocus);
+   const startFocusTurns=(form.startFocus||0)>=gearFocus&&form.focusTurns?form.focusTurns:(gearFocus?1:0);
+   const startMp=Math.max(1,Math.round(f.maxMp*(form.mpRatio??1))),turnMpDelta=(gear.turnMpBonus||0)+(form.turnMpDelta||0);
+   if(startShield>0)f.startShield=startShield;
+   if(startFocus>0){f.startFocus=startFocus;f.startFocusTurns=startFocusTurns;}
+   if(startMp!==f.maxMp)f.startMp=startMp;
+   if(turnMpDelta!==0)f.turnMpDelta=turnMpDelta;
+  }
   const m=E.create(allies,enemies,{...extra,id:'combat_'+(h.seq+1)+'_'+c.day,day:c.day});
   h.seq++;h.active=m;h.draft={...h.draft,members:refs.slice(1),opponent:opponent||h.draft.opponent};root.Career.clockPause(c);return m;
  }
@@ -163,15 +200,79 @@
   for(const f of m.fighters.filter(f=>f.side==='ally')){
    const p=member(draft,draftPeople,f.ref);if(!p)throw Error('参赛人物档案缺失，未发放奖励。');
    const learning=learn(draft,draftPeople,f.ref),known=new Set(learning.learned),before=root.Project.growthSnapshot(p),progressBefore=root.Project.levelStatus(p),healthBefore=vitality(draft,draftPeople,f.ref),manaBefore=mana(draft,draftPeople,f.ref);
+   const xpMul=f.gearSummary?.xpMul||gearCombat(draft,draftPeople,f.ref).xpMul||1,memberXp=forfeited?0:Math.ceil(xp*xpMul);
    // Equal shared-growth weights avoid throwing experience away when one trained attribute is capped.
    const trainable=keys.filter(key=>p.archetype.realAbilities[key]<p.development.caps[key]);
-   if(!forfeited){root.Project.grow(p,Object.fromEntries(trainable.map(key=>[key,1/trainable.length])),xp,c.day,'正式赛事完赛');learning.matches++;learn(draft,draftPeople,f.ref);}
-   rows.push({ref:f.ref,name:f.name,before,after:root.Project.growthSnapshot(p),progress:{before:progressBefore,after:root.Project.levelStatus(p)},health:{before:healthBefore,after:vitality(draft,draftPeople,f.ref)},mana:{before:manaBefore,after:mana(draft,draftPeople,f.ref)},rows:root.Project.levelRows(p,before),learned:learning.learned.filter(id=>!known.has(id))});
+   if(!forfeited){root.Project.grow(p,Object.fromEntries(trainable.map(key=>[key,1/trainable.length])),memberXp,c.day,'正式赛事完赛');learning.matches++;learn(draft,draftPeople,f.ref);}
+   rows.push({ref:f.ref,name:f.name,before,after:root.Project.growthSnapshot(p),progress:{before:progressBefore,after:root.Project.levelStatus(p)},health:{before:healthBefore,after:vitality(draft,draftPeople,f.ref)},mana:{before:manaBefore,after:mana(draft,draftPeople,f.ref)},rows:root.Project.levelRows(p,before),learned:learning.learned.filter(id=>!known.has(id)),...(xpMul>1?{gearXpBonus:memberXp-xp}:{})});
   }
-  const cash=forfeited?0:m.result==='win'?180:m.result==='draw'?100:60;
+  let cash=0;
+  if(!forfeited){
+   if(m.kind==='league'){
+    const oppClub=root.League?.club?.(c,m.opponent),tier=oppClub?.tier||'';
+    const defeated=new Set([...(m.knockoutRefs||[]),...m.fighters.filter(p=>p.hp<=0).map(p=>p.ref)]);
+    const allyDown=m.fighters.filter(p=>p.side==='ally'&&defeated.has(p.ref)).length,enemyDown=m.fighters.filter(p=>p.side==='enemy'&&defeated.has(p.ref)).length;
+    if(m.result==='win')cash=300+(tier==='争冠集团'?120:tier==='欧战竞争者'?80:40)+(allyDown===0?60:0);
+    else cash=(m.result==='draw'?160:120)+enemyDown*40;
+   }else cash=m.result==='win'?180:m.result==='draw'?100:60;
+  }
   Object.assign(c.player,draft.player);for(const f of m.fighters.filter(f=>f.side==='ally'&&f.ref!=='player')){const original=member(c,people,f.ref);Object.assign(original,member(draft,draftPeople,f.ref));}
   h.learning=draft.combat.learning;if(m.kind==='league')c.league=draft.league;c.cash=draft.cash+cash;
-  m.receipt={id:m.id,cash,xp,rows,...(leagueResult?{league:leagueResult}:{})};h.receipts[m.id]=true;m.settled=true;
+  let prestigeGain=0,seasonPrestigeGain=0;const workplaceBuffs=[];
+  if(!forfeited){
+   const oppClub=m.kind==='league'?root.League?.club?.(c,m.opponent):null;
+   const pRes=root.Prestige?.fromCombat?.(c,m,oppClub);if(pRes?.applied)prestigeGain=pRes.amount;
+   if(m.kind==='league'&&leagueResult?.seasonFinished&&leagueResult.seasonSummary){
+    const sRes=root.Prestige?.fromLeagueSeason?.(c,leagueResult.seasonSummary);
+    if(sRes?.applied){seasonPrestigeGain=sRes.amount;leagueResult.seasonSummary.prestige=sRes.amount;}
+   }
+   for(const f of m.fighters.filter(f=>f.side==='ally'&&f.ref!=='player')){
+    const original=member(c,people,f.ref);if(!original?.mindset)continue;
+    const bMod=f.gearSummary?.burnoutMod??gearCombat(c,people,f.ref).burnoutMod??0,burnoutAdd=Math.max(2,6+bMod);
+    original.mindset.burnout=Math.max(0,Math.min(100,(original.mindset.burnout||0)+burnoutAdd));
+    if(m.kind==='league'&&m.result==='win'){
+     original.mindset.morale=Math.max(0,Math.min(100,(original.mindset.morale??60)+6));
+     original.mindset.loyalty=Math.max(0,Math.min(100,(original.mindset.loyalty??50)+2));
+    }
+    const r=rows.find(x=>x.ref===f.ref);if(r)r.burnoutDelta=burnoutAdd;
+   }
+   if(m.kind==='league'&&m.result==='win'){
+    if(c.spine){
+     c.spine.wellbeing=Math.max(0,Math.min(100,(c.spine.wellbeing??70)+4));
+     c.spine.pressure=Math.max(0,Math.min(100,(c.spine.pressure??20)-3));
+    }
+    workplaceBuffs.push({kind:'morale',label:'全队士气高涨',detail:'出战实习生士气 +6、忠诚 +2；队长幸福感 +4、压力 −3'});
+    const activeTasks=(c.projects||[]).filter(pr=>!pr.settled).flatMap(pr=>(pr.tasks||[]).filter(t=>t.status==='进行中')).slice(0,2);
+    let boostedTasks=0;
+    for(const t of activeTasks){
+     const work=Math.min(10,Math.max(0,(t.effort||0)-(t.progress||0)));
+     if(work>0){t.progress+=work;t.contributed=(t.contributed||0)+work;t.qualityTotal=(t.qualityTotal||0)+work*88;if(t.progress>=t.effort)t.status='待验收';boostedTasks++;}
+    }
+    if(boostedTasks>0)workplaceBuffs.push({kind:'project',label:'以赛促研冲刺',detail:`${boostedTasks} 项进行中研发任务进度 +10（高品质推进）`});
+    const launched=[...(c.products||[]),c.product,c.project].filter(p=>p?.latestLaunch);
+    const latestProd=launched.at(-1);
+    if(latestProd){
+     latestProd.workplaceEffects??=[];
+     latestProd.workplaceEffects.push({id:'league_win_'+m.id,source:'league',conversion:.4,untilDay:c.day+1});
+     root.ProductRevenue?.release?.(c,latestProd);
+     workplaceBuffs.push({kind:'product',label:'赛事口碑外溢',detail:`「${latestProd.name||'线上产品'}」付费转化率 +0.4%（持续 2 日）`});
+    }
+   }else if(m.kind==='department'&&m.result==='win'){
+    const npcRef='npc:'+m.opponent,npcName=root.OrgChart?.NPCS?.[m.opponent]?.name||'部门同事';
+    if(c.office?.social?.relationships){
+     const rel=c.office.social.relationships[npcRef]??={affection:20,trust:45,lastGreetingDay:null,completedDays:{},history:[]};
+     rel.affection=Math.min(100,(rel.affection??20)+3);
+     if(npcRef==='npc:boss'&&c.spine?.boss)c.spine.boss.trust=Math.min(100,(c.spine.boss.trust??60)+3);
+     else rel.trust=Math.min(100,(rel.trust??45)+3);
+    }
+    let collabBoosted=0;
+    for(const pr of (c.projects||[]).filter(p=>!p.settled))for(const t of pr.tasks||[])for(const entry of Object.values(t.collaboration||{})){
+     if(entry?.status==='协调中'){entry.readyDay=Math.max(c.day,(entry.readyDay||c.day)-1);if(entry.readyDay<=c.day)entry.status='已确认';collabBoosted++;}
+    }
+    workplaceBuffs.push({kind:'social',label:'跨部门协作默契',detail:`与 ${npcName} 好感 +3、信任 +3`+(collabBoosted?`；${collabBoosted} 项协作提前 1 天到位`:'')});
+   }
+  }
+  m.receipt={id:m.id,cash,xp,prestige:prestigeGain,...(seasonPrestigeGain?{seasonPrestige:seasonPrestigeGain}:{}),...(workplaceBuffs.length?{workplaceBuffs}:{}),rows,...(leagueResult?{league:leagueResult}:{})};h.receipts[m.id]=true;m.settled=true;
   h.history.unshift(m);h.history=h.history.slice(0,60);
   if(!forfeited)root.Tasks?.record(c,'matches',m.id);root.Tasks?.sync(c,people,root.state);
   return m.receipt;
@@ -185,5 +286,5 @@
   }
   m.phase='abandoned';m.result=null;for(const f of m.fighters)f.statuses={};
  }
- const api={ensure,active,busy,roster,member,profile,learn,equip,chooseSchool,chooseSchoolSkills,start,act,settle,abandon,unlocked,vitality,mana,leagueSummary,leagueLineup,leagueScouting};root.CareerCombat=api;if(typeof module!=='undefined')module.exports=api;
+ const api={ensure,active,busy,roster,member,profile,learn,equip,chooseSchool,chooseSchoolSkills,start,act,settle,abandon,unlocked,vitality,mana,gearCombat,combatForm,leagueSummary,leagueLineup,leagueScouting};root.CareerCombat=api;if(typeof module!=='undefined')module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

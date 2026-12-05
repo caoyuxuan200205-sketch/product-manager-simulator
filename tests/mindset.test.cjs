@@ -97,7 +97,7 @@ test('镀金党秋招违约：达阈值后跑路，占用任务被释放', () =>
   assert.ok(p.leaveReason && p.leaveReason.length, '记录离职原因');
 });
 
-test('谈心/加薪干预：提升士气忠诚，加薪改日薪扣现金并受行动力约束', () => {
+test('谈心/加薪干预：提升士气忠诚，加薪改日薪并扣除现金', () => {
   const { people, c } = setup();
   const p = join(c, people, byArch(people, 'rebel_geek'));
   p.mindset.morale = 30; p.mindset.loyalty = 30; c.ap = 6;
@@ -113,7 +113,7 @@ test('谈心/加薪干预：提升士气忠诚，加薪改日薪扣现金并受�
   assert.equal(c.cash, cash0 - 100, '一次性补发 (50×2) 扣现金');
   assert.match(raiseLine, /士气/, '加薪反馈含士气变化');
   assert.throws(() => Mindset.raise(c, p, sal0), /需为/, '新日薪须高于当前');
-  c.ap = 0; assert.throws(() => Mindset.raise(c, p, p.offer.salary + 10), /行动力不足/, '无行动力不能加薪');
+  c.ap = 0; const cash1=c.cash;Mindset.raise(c,p,p.offer.salary+10);assert.equal(c.cash,cash1-20,'当前玩法不消耗行动力，仍扣除实际补发费用');
 });
 
 test('存档迁移：缺 mindset 的旧档成员被 ensure 补齐并随存档往返', () => {

@@ -42,10 +42,13 @@
    if(['product','ai','data','execution'].some(k=>!Number.isFinite(f.abilities[k])||f.abilities[k]<0||f.abilities[k]>100))throw Error('人物能力数据无效。');
    const health=f.health||Health.calculate(f),maxHp=f.maxHp??health.maxHp;
    if(!Number.isInteger(maxHp)||maxHp<1||maxHp>10000)throw Error('生命上限数据无效。');
-   Object.assign(f,{hp:maxHp,maxHp,health,shield:0,statuses:{},turn:0,ready:{},recoveryUses:0});
+   const initShield=Number.isFinite(f.startShield)&&f.startShield>0?Math.min(shieldLimit({effectVersion:2},{maxHp}),q(f.startShield)):0;
+   const initStatuses=f.startFocus>0?{focus:{value:Number(f.startFocus),expires:f.startFocusTurns||1}}:{};
+   Object.assign(f,{hp:maxHp,maxHp,health,shield:initShield,statuses:initStatuses,turn:0,ready:{},recoveryUses:0});
    const mana=f.mana||Mana.calculate(f),maxMp=f.maxMp??mana.maxMp;
    if(!Number.isInteger(maxMp)||maxMp<1||maxMp>240)throw Error('蓝量上限数据无效。');
-   Object.assign(f,{mana,maxMp,mp:maxMp,manaTurn:0});
+   const initMp=Number.isInteger(f.startMp)?Math.max(1,Math.min(maxMp,f.startMp)):maxMp;
+   Object.assign(f,{mana,maxMp,mp:initMp,manaTurn:0});
   }
   const order=[];for(let i=0;i<Math.max(allies.length,enemies.length);i++){if(allies[i])order.push(allies[i].ref);if(enemies[i])order.push(enemies[i].ref);}
   const skillBook=Object.fromEntries([...new Set(fighters.flatMap(f=>f.skills))].map(id=>[id,clone(SKILLS[id])]));

@@ -132,7 +132,8 @@
     if(!layer||!session)return;
     const serial=++loadSerial,activeLayer=layer,requests=new Map();loadStates={};ready=false;
     for(const [key,s]of Object.entries(sessions())){
-      const id=s.current,m=material(id,s.category),src=source(id,s.category,s.pod),target=layer.querySelector(selector(key));
+      const id=s.current,m=material(id,s.category),original=source(id,s.category,s.pod),target=layer.querySelector(selector(key));
+      const src=root.OfficeUI?.artForStyle?.(original)??original;
       target.setAttribute('visibility','hidden');loadStates[key]={ready:!src||loaded.has(src),message:`正在加载${m.name}…`};
       const done=()=>{
         if(serial!==loadSerial||layer!==activeLayer||sessions()[key]?.current!==id)return;
@@ -209,5 +210,5 @@
       root.toast?.(`装修已应用${root.officePreview?'（仅本次预览）':''}`);trigger?.focus({preventScroll:true});
     }
   }
-  root.OfficeDecor={MATERIALS,CARPETS,DESK_STYLES,CATEGORIES,FLOOR_PATH,CARPET_PASSAGE_PATH,DESK_PATH,PODS,DESK_ATLAS,source,saved,Preview,mount,unmount,action,close,isOpen};
+  root.OfficeDecor={MATERIALS,CARPETS,DESK_STYLES,CATEGORIES,FLOOR_PATH,CARPET_PASSAGE_PATH,DESK_PATH,PODS,DESK_ATLAS,source,saved,Preview,mount,unmount,action,close,isOpen,refreshStyle:paint};
 })(typeof window!=='undefined'?window:globalThis);

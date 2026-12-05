@@ -5,6 +5,13 @@
   const keys=['product','ai','data','execution'];
   const levelMul=[1,1.2,1.35,1.5];
   const validPerson=(people,ref)=>/^talent:\d+$/.test(ref||'')&&people?.[Number(ref.slice(7))]?.state==='已入职'&&!people[Number(ref.slice(7))].orgEmployee?people[Number(ref.slice(7))]:null;
+  const validActor=(c,people,ref)=>ref==='player'?c?.player||null:validPerson(people,ref);
+  function actorRef(c,p){
+    if(typeof p==='string')return p;
+    if(!p)return null;
+    if(p===c?.player||p.isPlayer||p.archetype?.id==='player')return 'player';
+    return p.id!=null?'talent:'+p.id:null;
+  }
   const time=c=>root.Career?.clock(c).minute??540;
   function ensure(c){
     if(!c)return null;
@@ -56,17 +63,18 @@
   function instance(c,uid){return ensure(c).equipmentInstances.find(x=>x.uid===Number(uid))||null;}
   function equipped(c,ref){const s=ensure(c),l=s.loadouts[ref]||{};return [l.toolUid,l.accessoryUid].map(uid=>uid?instance(c,uid):null).filter(Boolean);}
   function equip(c,people,ref,uid){
-    if(!validPerson(people,ref))throw Error('请选择已入职的直属实习生。');
+    const person=validActor(c,people,ref);
+    if(!person)throw Error('请选择已入职的直属实习生。');
     const s=ensure(c),entry=instance(c,uid),def=C.get(entry?.definitionId);
     if(!entry||!def||def.kind!=='equipment')throw Error('装备不存在。');
     if(entry.ownerRef&&entry.ownerRef!==ref)throw Error('这件装备正在由其他实习生使用。');
     const loadout=s.loadouts[ref]??={toolUid:null,accessoryUid:null},field=def.slot==='tool'?'toolUid':'accessoryUid';
     if(loadout[field]===entry.uid)return entry;
-    const person=validPerson(people,ref),before=root.BenefitFeedback?.loadoutSnapshot(c,person);
+    const before=ref==='player'?null:root.BenefitFeedback?.loadoutSnapshot(c,person);
     const old=instance(c,loadout[field]);if(old)old.ownerRef=null;
-    loadout[field]=entry.uid;entry.ownerRef=ref;root.BenefitFeedback?.loadout(c,person,before,def,'装备生效','已装备');root.persistCareer?.();return entry;
+    loadout[field]=entry.uid;entry.ownerRef=ref;if(ref!=='player')root.BenefitFeedback?.loadout(c,person,before,def,'装备生效','已装备');root.persistCareer?.();return entry;
   }
-  function unequip(c,ref,slot){const s=ensure(c),l=s.loadouts[ref],field=slot==='tool'?'toolUid':slot==='accessory'?'accessoryUid':null;if(!field||!l?.[field])return false;const old=instance(c,l[field]),p=validPerson(root.people,ref),before=root.BenefitFeedback?.loadoutSnapshot(c,p);if(old)old.ownerRef=null;l[field]=null;root.BenefitFeedback?.loadout(c,p,before,C.get(old?.definitionId),'装备卸下','已卸下');root.persistCareer?.();return true;}
+  function unequip(c,ref,slot){const s=ensure(c),l=s.loadouts[ref],field=slot==='tool'?'toolUid':slot==='accessory'?'accessoryUid':null;if(!field||!l?.[field])return false;const old=instance(c,l[field]),p=ref==='player'?null:validPerson(root.people,ref),before=p?root.BenefitFeedback?.loadoutSnapshot(c,p):null;if(old)old.ownerRef=null;l[field]=null;if(p)root.BenefitFeedback?.loadout(c,p,before,C.get(old?.definitionId),'装备卸下','已卸下');root.persistCareer?.();return true;}
   function upgrade(c,people,uid,itemId,focus,feedbackRef){
     const s=ensure(c),entry=instance(c,uid),def=C.get(entry?.definitionId),material=C.get(itemId);
     if(!entry||!def||def.kind!=='equipment'||material?.mode!=='upgrade'||available(c,itemId)<1)throw Error('强化材料或装备不可用。');
@@ -74,18 +82,37 @@
     else if(material.imprint){if(material.slot&&material.slot!==def.slot)throw Error('刻印与装备栏位不匹配。');if(material.imprint==='ability'&&!keys.includes(focus))throw Error('请选择有效的能力方向。');}
     else throw Error('无效的强化材料。');
     if(c.cash-material.fee<reserve(c,people))throw Error('强化后不足以预留下一工作日支出。');
-    const person=validPerson(people,entry.ownerRef||feedbackRef),before=root.BenefitFeedback?.loadoutSnapshot(c,person);
+    const targetRef=entry.ownerRef||feedbackRef,person=targetRef==='player'?null:validPerson(people,targetRef),before=person?root.BenefitFeedback?.loadoutSnapshot(c,person):null;
     s.itemStacks[itemId]--;c.cash-=material.fee;
     if(material.level)entry.level=material.level;else {entry.imprintId=itemId;entry.imprintFocus=material.imprint==='ability'?focus:null;}
-    root.BenefitFeedback?.loadout(c,person,before,def,material.level?'装备强化':'刻印生效',material.level?'+'+entry.level:'已刻印');
+    if(person)root.BenefitFeedback?.loadout(c,person,before,def,material.level?'装备强化':'刻印生效',material.level?'+'+entry.level:'已刻印');
     root.persistCareer?.();return entry;
   }
   function rounded(value,level){return Math.round(value*(levelMul[level]||1));}
-  function stats(c,p){const ref='talent:'+p.id,out={product:0,ai:0,data:0,execution:0};if(!c)return out;
+  function stats(c,p){const ref=actorRef(c,p),out={product:0,ai:0,data:0,execution:0};if(!c||!ref)return out;
     for(const entry of equipped(c,ref)){const def=C.get(entry.definitionId);if(!def)continue;for(const k of keys)out[k]+=rounded(def.stats[k]||0,entry.level);if(entry.imprintId==='M401'&&keys.includes(entry.imprintFocus))out[entry.imprintFocus]+=2;}
     for(const k of keys)out[k]=Math.min(12,out[k]);return out;
   }
-  function effectiveStat(c,p,k){return clamp((p.archetype?.realAbilities?.[k]||0)+(stats(c,p)[k]||0),0,100);}
+  function effectiveStat(c,p,k){const base=p?.archetype?.realAbilities?.[k]??p?.realAbilities?.[k]??0;return clamp(base+(stats(c,p)[k]||0),0,100);}
+  function combatProfile(c,people,ref){
+    const actor=validActor(c,people,ref),empty={stats:{product:0,ai:0,data:0,execution:0},effectiveAbilities:null,tool:null,accessory:null,maxHpBonus:0,maxMpBonus:0,startShield:0,teamFocus:false,turnMpBonus:0,xpMul:1,burnoutMod:0};
+    if(!c||!actor)return empty;
+    const base=actor.archetype?.realAbilities||actor.realAbilities||{product:76,ai:actor.traitTitle==='技术共鸣'?84:74,data:75,execution:78};
+    const gearStats=stats(c,ref),effectiveAbilities=Object.fromEntries(keys.map(k=>[k,clamp((base[k]||0)+(gearStats[k]||0),0,100)]));
+    const items=equipped(c,ref),slotSummary=entry=>{if(!entry)return null;const d=C.get(entry.definitionId);return d?{uid:entry.uid,id:d.id,name:d.name,slot:d.slot,tier:d.tier,level:entry.level,imprintId:entry.imprintId||null,imprintFocus:entry.imprintFocus||null,icon:d.icon}:null;};
+    const toolEntry=items.find(e=>C.get(e.definitionId)?.slot==='tool')||null,accEntry=items.find(e=>C.get(e.definitionId)?.slot==='accessory')||null;
+    const tool=slotSummary(toolEntry),accessory=slotSummary(accEntry);
+    const maxMpBonus=tool?rounded([0,2,4,6,8][tool.tier]||0,tool.level):0;
+    const maxHpBonus=accessory?rounded([0,4,8,12,16][accessory.tier]||0,accessory.level):0;
+    const startShield=accessory?([0,4,6,9,12][accessory.tier]||0):0;
+    const teamFocus=items.some(e=>e.imprintId==='M402');
+    const turnMpBonus=items.some(e=>e.imprintId==='M403')?1:0;
+    const xpMul=items.some(e=>e.imprintId==='M404')?1.2:1;
+    const hasFatigueGear=items.some(e=>e.imprintId==='M403'||(C.get(e.definitionId)?.effects||[]).some(ef=>ef.type==='fatigue'&&ef.value<0));
+    const hasResilience=ensure(c).resilience?.[ref]?.untilDay>=c.day;
+    const burnoutMod=(hasFatigueGear?-3:0)+(hasResilience?-1:0);
+    return {stats:gearStats,effectiveAbilities,tool,accessory,maxHpBonus,maxMpBonus,startShield,teamFocus,turnMpBonus,xpMul,burnoutMod};
+  }
   function match(effect,t,team=false,worked=0,urgent=false){
     if(effect.when==='primary')return (t?.weights?.[effect.skill]||0)>=.5;
     if(effect.when==='related')return effect.skill.some(k=>(t?.weights?.[k]||0)>=.4);
@@ -95,7 +122,7 @@
     if(effect.when==='urgent')return urgent;
     return true;
   }
-  function bonus(c,p,type,t=null,options={}){if(!c)return 0;let n=0;for(const entry of equipped(c,'talent:'+p.id)){
+  function bonus(c,p,type,t=null,options={}){const ref=actorRef(c,p);if(!c||!ref)return 0;let n=0;for(const entry of equipped(c,ref)){
     const def=C.get(entry.definitionId);for(const e of def?.effects||[])if(e.type===type&&match(e,t,options.team,options.worked,options.urgent))n+=e.value>0?rounded(e.value,entry.level):e.value;
     if(entry.imprintId==='M402'&&type==='quality'&&options.team)n++;
     if(entry.imprintId==='M403'&&type==='overtime')n+=2;
@@ -110,10 +137,25 @@
     if(c&&changed)root.BenefitFeedback?.mindset(c,p,before,reason||def.name||'状态变化',list||[root.BenefitFeedback.source(def)],category);
     return changed;
   }
+  function changePlayerMindset(c,def){
+    if(!c?.spine)return false;let changed=false;
+    if(def.burnout){const old=c.spine.pressure??20;c.spine.pressure=clamp(old+def.burnout,0,100);if(c.spine.pressure!==old)changed=true;}
+    if(def.morale){const old=c.spine.wellbeing??70;c.spine.wellbeing=clamp(old+def.morale,0,100);if(c.spine.wellbeing!==old)changed=true;}
+    return changed;
+  }
   function use(c,people,id,ref,opts={}){
-    const s=ensure(c),def=C.get(id),p=validPerson(people,ref);
+    const s=ensure(c),def=C.get(id),p=validActor(c,people,ref);
     if(!p||def?.kind!=='item'||def.mode==='upgrade'||available(c,id)<1)throw Error('道具或使用对象不可用。');
     const daily=dayUse(s,c),used=daily[ref]??={};
+    if(ref==='player'){
+      if(def.mode!=='instant'||!['recovery','morale','resilience'].includes(def.family))throw Error('该道具仅适用于直属实习生。');
+      if(used[def.family])throw Error('今天已经使用过同类状态补给。');
+      if(def.id==='I404'){
+        if(s.resilience[ref]?.untilDay>=c.day)throw Error('韧性周计划仍在生效。');
+        changePlayerMindset(c,def);s.resilience[ref]={untilDay:c.day+2};
+      }else if(!changePlayerMindset(c,def))throw Error('目标当前状态已满，无需使用。');
+      used[def.family]=true;s.itemStacks[id]--;root.persistCareer?.();return {definition:def,person:p,armed:false};
+    }
     if(def.mode==='instant'){
       if(['recovery','morale'].includes(def.family)&&used[def.family])throw Error('这位实习生今天已经使用过同类道具。');
       if(def.family==='training'){
@@ -192,5 +234,7 @@
     if(s.workedMinutes.day===previous)for(const p of people||[]){const ref='talent:'+p.id;if(!validPerson(people,ref)||!s.workedMinutes.byRef[ref])continue;const morale=clamp(bonus(c,p,'morningMorale'),0,3);if(morale)changeMindset(p,{morale},c,'次日士气恢复',equipped(c,ref).map(e=>C.get(e.definitionId)).filter(d=>d.effects.some(e=>e.type==='morningMorale')).map(d=>root.BenefitFeedback?.source(d)),'daily');}
     s.workedMinutes={day:c.day,byRef:{}};s.dailyUse={day:c.day,byRef:{}};
   }
-  root.EquipmentSystem={ensure,tier,shopOpen,shopKey,weeklyOffers,reserve,available,buy,instance,equipped,equip,unequip,upgrade,stats,effectiveStat,bonus,use,guidanceBonus,workBonus,overtimeBonus,commitOvertime,fatigue,onProjectFinish,onNewDay,validPerson};
+  const api={ensure,tier,shopOpen,shopKey,weeklyOffers,reserve,available,buy,instance,equipped,equip,unequip,upgrade,stats,effectiveStat,combatProfile,bonus,use,guidanceBonus,workBonus,overtimeBonus,commitOvertime,fatigue,onProjectFinish,onNewDay,validPerson,validActor};
+  root.EquipmentSystem=api;
+  if(typeof module!=='undefined')module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

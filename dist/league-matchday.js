@@ -1,7 +1,7 @@
 /* Persisted workday schedule for the existing official league; never simulates results. */
 (function(root){
  'use strict';
- const VERSION=1,INTERVAL=5,KICKOFF=15*60;
+ const VERSION=1,INTERVAL=3,KICKOFF=15*60;
  const unlocked=c=>!!c&&!!root.League&&(!root.Tasks||root.Tasks.can(c,'hackathon'));
  function assignDays(l){for(let i=0;i<30;i++)if(l.matchdays.days[i]!=null)for(const f of l.rounds[i]||[])if(f.status==='scheduled'){f.scheduledDay=l.matchdays.days[i];f.scheduledMinute=l.matchdays.kickoffMinute;}}
  function ensure(c){
@@ -31,7 +31,7 @@
  function date(c,n){return n==null?'已完成':root.Calendar?root.Calendar.format(c,n):'第 '+n+' 个工作日';}
  function sync(c,{notify=true}={}){
   const x=ensure(c),p=peek(c);if(!x||!p?.due||p.live||!notify||x.notices[p.fixtureId]||!c.spine||!root.Spine?.pushMsg)return p;
-  const msg=root.Spine.pushMsg(c,{from:'hr',kind:'note',subject:`联赛比赛日 · ${time(c)} · 第 ${p.round} 轮 vs ${p.opponent.name}`,text:`今天轮到你的队伍出战产品创新超级联赛第 ${p.round} 轮，${p.home?'主场迎战':'客场挑战'}${p.opponent.name}。开赛时间：${date(c,p.day)} ${time(c)}。\n\n游戏时钟到点后会暂停日常并自动进入本轮备战。确认本人及最多两位已入职队友，再开始正式战斗；会议或其他比赛中会延后至结束后弹出。对手按既定赛程确定。\n\n也可从办公室、日程或赛事页提前准备阵容；到点前不能开打。同一轮自动弹出一次，关闭后可手动继续。未出战保留待补赛，不自动判负；补赛后下轮至少间隔 5 个工作日。`});
+  const msg=root.Spine.pushMsg(c,{from:'hr',kind:'note',subject:`联赛比赛日 · ${time(c)} · 第 ${p.round} 轮 vs ${p.opponent.name}`,text:`今天轮到你的队伍出战产品创新超级联赛第 ${p.round} 轮，${p.home?'主场迎战':'客场挑战'}${p.opponent.name}。开赛时间：${date(c,p.day)} ${time(c)}。\n\n游戏时钟到点后会暂停日常并自动进入本轮备战。确认本人及最多两位已入职队友，再开始正式战斗；会议或其他比赛中会延后至结束后弹出。对手按既定赛程确定。\n\n也可从办公室、日程或赛事页提前准备阵容；到点前不能开打。同一轮自动弹出一次，关闭后可手动继续。未出战保留待补赛，不自动判负；补赛后下轮至少间隔 3 个工作日。`});
   msg.leagueMatch={season:p.season,round:p.round,fixtureId:p.fixtureId};
   // Delivered into the archive, without joining the automatic office-dialog queue.
   msg.officeNotice={day:c.day,minute:540,shown:true};x.notices[p.fixtureId]={day:c.day,messageId:msg.id};return p;

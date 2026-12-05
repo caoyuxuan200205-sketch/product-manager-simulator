@@ -543,12 +543,15 @@ function recruitmentChannels(){
   const waiting=c.campaigns.length?`<section class="recruit-waiting" role="status"><span class="wait-icon">${I('clock')}</span><div><strong>等待简历反馈中</strong>${c.campaigns.map(x=>`<p>${Career.CHANNELS[x.channel].name} · ${x.ids.length} 份简历处理中 · 第 ${x.due} 个工作日反馈（还需 ${Math.max(0,x.due-c.day)} 天）</p>`).join('')}<small>点击「结束当天」推进时间，简历到达后会自动出现在候选人列表。</small></div></section>`:'';
   if(!expanded)return `<div class="recruit-toolbar"><span>${c.campaigns.length?'本轮招募已发起，正在等待渠道反馈':`本轮 ${active.length} 位候选人仅今天有效；进入下一天后，未发 Offer 的人选将离场。`}</span>${button(active.length?'发起新一轮招聘':'选择招聘渠道','career-show-channels','primary recruit-cta','plus')}</div>`+waiting;
   const descriptions={
-    hr:{summary:'获知度高，简历质量稳定',quality:'中等偏高',salary:'期望上浮约 20%',icon:'building'},
-    social:{summary:'流量大，人选风格多样',quality:'创意型人才较多',salary:'期望下调约 15%',icon:'chat'},
-    peer:{summary:'内部信任度高，附推荐人反馈',quality:'普遍较高',salary:'正常，附背景反馈',icon:'people'}
+    hr:{summary:'获知度高，简历质量稳定',salary:'期望上浮约 20%',icon:'building'},
+    social:{summary:'流量大，人选风格多样',salary:'期望下调约 15%',icon:'chat'},
+    peer:{summary:'内部信任度高，附推荐人反馈',salary:'正常，附背景反馈',icon:'people'}
   };
   return `<section class="recruit-launch"><div class="recruit-launch-head"><div><h2>选择下一轮招募渠道</h2><p>${active.length?`发起新一轮后，当前 ${active.length} 位未进入 Offer 流程的候选人会离场。`:c.campaigns.length?'本轮简历正在送达，暂时不能开启下一轮。':'比较各渠道的人数、反馈速度与薪资倾向，再决定从哪里开始。'}</p></div>${hasRecruitment?button('收起渠道','career-hide-channels','secondary'):''}</div><div class="launch-grid">${Object.entries(Career.CHANNELS).map(([id,r])=>{
     const remaining=Career.available(c,people,id).length,ready=c.channelReady[id]||0;
+    const odds=Career.recruitOdds(c,id,people);
+    const rates=Object.entries(odds.weights).map(([rarity,basisPoints])=>
+      `${InternPool.RARITIES[rarity].label} ${basisPoints/100}%`).join(' · ');
     const locked=window.Tasks&&!Tasks.can(c,id);
     const unavailable=locked||c.campaigns.length||ready>c.day||remaining===0;
     const reason=c.campaigns.length?'等待本轮结果':remaining===0?'暂无可招募人选':ready>c.day?`第 ${ready} 天可再招募`:'开始本轮';
@@ -559,11 +562,13 @@ function recruitmentChannels(){
       <div class="launch-card-head"><span class="launch-card-icon">${I(info.icon)}</span><span class="launch-card-title"><h3>${esc(r.name)}</h3><small>${info.summary}</small></span><b class="launch-card-status">${status}</b></div>
       <dl class="launch-facts">
         <div><dt>招募规模</dt><dd class="scale-dd" aria-label="约 ${r.count} 人" title="约 ${r.count} 人"><span class="scale-icons" aria-hidden="true">${Array.from({length:r.count},(_,i)=>`<svg class="scale-person" viewBox="0 0 24 24" style="--i:${i}"><circle cx="12" cy="7.2" r="4.1"/><path d="M3.8 21.2c.5-5 3.6-8 8.2-8s7.7 3 8.2 8z"/></svg>`).join('')}</span><b class="scale-num">${r.count}</b></dd></div>
-        <div><dt>简历质量</dt><dd>${info.quality}</dd></div>
+        <div><dt>单份简历概率</dt><dd data-recruit-odds="${id}">${rates}</dd></div>
+        <div><dt>行业声望</dt><dd>${odds.prestige}${odds.prestige<100?` · 距紫卡解锁还差 ${100-odds.prestige}`:''}</dd></div>
         <div><dt>薪资倾向</dt><dd>${info.salary}</dd></div>
         <div><dt>反馈时间</dt><dd>${r.delay===0?'立即':`${r.delay} 天后`}</dd></div>
         <div><dt>冷却时间</dt><dd>${r.cooldown} 天 · 本局剩余 ${remaining} 人</dd></div>
       </dl>
+      ${odds.firstWebsite?'<p class="task-condition">首轮官网固定 1 张红卡，其余简历按上方概率抽取。</p>':''}
       ${locked?`<p class="task-condition">解锁进度 · ${details}</p>`:''}
       ${locked?`<button class="secondary" data-task-action="open" data-task-id="${id==='peer'?'M09':'M12'}">查看解锁条件</button>`:`<button class="${unavailable?'secondary':'primary'}" data-action="career-recruit" data-channel-id="${id}" ${unavailable?'disabled':''}>${reason}</button>`}
     </article>`;

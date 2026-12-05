@@ -8,9 +8,15 @@ const fs = require('node:fs'), path = require('node:path'), vm = require('node:v
 
 global.window = global;
 global.addEventListener = () => {};
-global.document = { addEventListener() {}, getElementById() { return null; } };
+global.document = { addEventListener() {}, getElementById() { return null; }, querySelector() { return null; }, querySelectorAll() { return []; } };
+// Meeting presentation needs browser APIs; keep its timer from holding the unit process open.
+global.matchMedia=()=>({matches:true,addEventListener(){},removeEventListener(){}});
+global.MutationObserver=class { observe(){} disconnect(){} };
+global.CareerSetup={panelFrame:()=>''};
+const nativeInterval=global.setInterval;
+global.setInterval=(...args)=>nativeInterval(...args).unref();
 const Pool = require('../dist/internPool.js');
-require('../dist/battle.js'); require('../dist/project.js'); require('../dist/mindset.js'); require('../dist/spine.js');
+require('../dist/meeting-ui.js'); require('../dist/battle.js'); require('../dist/project.js'); require('../dist/mindset.js'); require('../dist/spine.js');
 const Career = require('../dist/career.js'); global.Career = Career;
 const Mindset = global.Mindset, Project = global.Project;
 
@@ -130,7 +136,7 @@ test('项目列表以用户创建的产品为单元，不再展示旧 catalog �
   const html = projectsPage();
   assert.match(html, /我的产品/);
   assert.match(html, />测试产品</);
-  assert.match(html, /测试产品 · MVP 内测/,'右侧标题应使用用户项目名 + 当前阶段');
+  assert.match(html, /aria-label="项目阶段"[\s\S]*?MVP 内测/,'右侧阶段条展示当前产品的阶段');
   assert.ok(!html.includes('AI 知识助手 V0.1'),'右侧不得残留旧固定主线标题');
   assert.equal((html.match(/class="project-nav-card/g)||[]).length,1,'一个用户产品只渲染一张一级项目卡');
   assert.ok(!html.includes('用户反馈专项'),'不再把预置支线当作未接取项目展示');
@@ -179,8 +185,9 @@ test('第二项前置任务验收通过后立即弹出需求评审入口', () =>
   handleProjectAction('project-review',{taskId:pr.tasks[0].id});
   assert.equal(modalMarkup,'','只完成第一项时不弹评审');
   handleProjectAction('project-review',{taskId:pr.tasks[1].id});
-  assert.match(modalMarkup,/研发需求评审现在开始/);
-  assert.match(modalMarkup,/data-action="project-open-battle"/,'弹窗可直接进入评审');
+  assert.match(modalMarkup,/REQUIREMENT REVIEW · 研发需求评审/);
+  assert.match(modalMarkup,/wm-portrait/,'入口使用共用人物会议界面');
+  assert.match(modalMarkup,/data-meeting="battle-next"/,'弹窗可直接进入评审');
   assert.equal(pr.battle.invited,true,'同一阶段只自动提示一次');
 });
 
@@ -237,8 +244,8 @@ test('项目推进页压缩为阶段概览与当前任务操作', () => {
   const { c, pr }=setup();
   const html=projectsPage();
   assert.match(html,/class="project-main-panel compact-project-panel panel"/);
-  assert.match(html,/class="project-hero compact-project-hero/);
-  assert.match(html,/class="project-compact-progress"/);
+  assert.match(html,/class="product-phase-nav"/);
+  assert.match(html,/class="project-sidebar-column"[\s\S]*?class="project-quick-actions"/);
   assert.match(html,/任务 <span>0\//);
   assert.ok(!html.includes('流水线多任务并行说明'),'删除重复的底部说明');
   assert.ok(!html.includes('能力侧重：'),'任务名称旁不再堆叠能力说明');

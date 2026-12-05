@@ -1,0 +1,98 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const runtime = process.env.PLAYWRIGHT_MODULE || 'C:/Users/24203/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright';
+const { chromium } = require(runtime);
+const base = process.env.OFFICE_TEST_URL || 'http://127.0.0.1:8765/dist/office-3d.html?scene=study';
+const screenshotDir = path.resolve(__dirname, '../.shots');
+fs.mkdirSync(screenshotDir, { recursive: true });
+(async () => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--enable-unsafe-swiftshader'] });
+  try {
+    const page = await browser.newPage({ viewport: { width: 1500, height: 1000 }, deviceScaleFactor: 1 });
+    const errors = [], failed = [];
+    page.on('pageerror', e => errors.push(e.message));
+    page.on('response', r => { if (r.status() >= 400) failed.push(`${r.status()} ${r.url()}`); });
+    await page.addInitScript(() => { localStorage.setItem('pm-simulator-career-3d-test', 'untouched'); });
+    await page.goto(base);
+    await page.waitForFunction(() => window.Office3DStudy?.snapshot().ready, { timeout: 20000 });
+    assert.equal((await page.evaluate(() => Office3DStudy.snapshot())).validation.ok, true);
+    await page.evaluate(() => Office3DStudy.advance(14));
+    const seated = await page.evaluate(() => Office3DStudy.snapshot().actors);
+    assert.ok(seated.every(a => a.state === 'working'), 'both actors reach their seats');
+    assert.ok(seated.every(a => a.chairVisible), 'chairs stay visible while actors are seated');
+    await page.screenshot({ path: path.join(screenshotDir, 'office-3d-desktop.png') });
+    await page.locator('#demo').click();
+    const phases = new Set();
+    for (let i = 0; i < 100; i++) {
+      await page.evaluate(() => Office3DStudy.advance(.5));
+      const s = await page.evaluate(() => Office3DStudy.snapshot());
+      s.actors.forEach(a => phases.add(a.state));
+      assert.ok(s.actors.every(a => a.chairVisible), 'chairs remain visible throughout sitting and standing transitions');
+      const blocked = await page.evaluate(() => {
+        const s = Office3DStudy.snapshot();
+        return s.actors.filter(a => ['moving', 'coffee', 'glass', 'deskBack', 'waiting'].includes(a.state) && !Office3DLayout.walkable(a.position, s.layout));
+      });
+      assert.deepEqual(blocked, [], 'walking actors must stay clear of furniture and walls');
+      if (s.actors.some(a => a.state === 'glass')) await page.screenshot({ path: path.join(screenshotDir, 'office-3d-glass.png') });
+    }
+    assert.ok(phases.has('glass'), 'demonstration reaches behind the glass');
+    assert.ok(phases.has('deskBack'), 'demonstration passes behind the desk');
+    assert.ok(phases.has('coffee'), 'demonstration reaches coffee counter');
+    assert.ok(phases.has('working'), 'demonstration returns to a seat');
+    const before = await page.evaluate(() => Office3DStudy.snapshot().layout);
+    await page.locator('#mode-edit').click();
+    await page.locator('#rotate').click();
+    assert.equal((await page.evaluate(() => Office3DStudy.snapshot())).draft[0].rotation, 1);
+    await page.keyboard.press('Escape');
+    assert.deepEqual(await page.evaluate(() => Office3DStudy.snapshot().layout), before, 'cancel preserves applied layout');
+    await page.locator('#mode-edit').click();
+    const source = await page.evaluate(() => Office3DStudy.project(-2.65, .91, -.05));
+    const target = await page.evaluate(() => Office3DStudy.project(-3.15, .91, .7));
+    await page.mouse.move(source.x, source.y); await page.mouse.down(); await page.mouse.move(target.x, target.y, { steps: 12 }); await page.mouse.up();
+    let draft = await page.evaluate(() => Office3DStudy.snapshot());
+    assert.equal(draft.selected, 'A01');
+    assert.notEqual(draft.draft[0].x, before[0].x, 'pointer drag changes layout');
+    assert.equal(draft.validation.ok, true, draft.validation.reason);
+    // Overlap is visible and cannot be committed.
+    for (let i = 0; i < 12; i++) await page.keyboard.press('ArrowRight');
+    assert.equal(await page.locator('#apply').isDisabled(), true);
+    await page.screenshot({ path: path.join(screenshotDir, 'office-3d-invalid.png') });
+    await page.locator('#cancel').click();
+    await page.locator('#mode-edit').click();
+    await page.keyboard.press('ArrowLeft');
+    await page.locator('#rotate').click(); await page.locator('#rotate').click();
+    draft = await page.evaluate(() => Office3DStudy.snapshot());
+    assert.equal(draft.validation.ok, true, draft.validation.reason);
+    await page.screenshot({ path: path.join(screenshotDir, 'office-3d-edit.png') });
+    await page.locator('#apply').click();
+    const saved = await page.evaluate(() => Office3DStudy.snapshot().layout);
+    await page.reload(); await page.waitForFunction(() => window.Office3DStudy?.snapshot().ready);
+    assert.deepEqual(await page.evaluate(() => Office3DStudy.snapshot().layout), saved);
+    await page.evaluate(() => Office3DStudy.advance(14));
+    const rotatedSeated = await page.evaluate(() => Office3DStudy.snapshot().actors);
+    assert.ok(rotatedSeated.every(a => a.state === 'working' && a.chairVisible), 'chairs stay visible after workstation rotation');
+    await page.screenshot({ path: path.join(screenshotDir, 'office-3d-rotated-seated.png') });
+    assert.equal(await page.evaluate(() => localStorage.getItem('pm-simulator-career-3d-test')), 'untouched');
+    const rotation = await page.evaluate(() => Office3DStudy.snapshot().camera.rotation);
+    await page.locator('#zoom-in').click();
+    assert.ok((await page.evaluate(() => Office3DStudy.snapshot())).camera.zoom > 1);
+    await page.mouse.move(650, 500); await page.mouse.down({ button: 'right' }); await page.mouse.move(700, 550); await page.mouse.up({ button: 'right' });
+    const newRotation = await page.evaluate(() => Office3DStudy.snapshot().camera.rotation);
+    newRotation.forEach((r, i) => assert.ok(Math.abs(r - rotation[i]) < 1e-9, 'camera orientation stays fixed'));
+    await page.locator('#fit').click(); await page.locator('#reset').click();
+    assert.deepEqual(await page.evaluate(() => Office3DStudy.snapshot().layout), before);
+    await page.locator('#reset').click();
+    assert.deepEqual(await page.evaluate(() => Office3DStudy.snapshot().layout), saved, 'reset can be undone');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(300);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'mobile has no horizontal overflow');
+    await page.screenshot({ path: path.join(screenshotDir, 'office-3d-mobile.png'), fullPage: true });
+    // Recover malformed persisted data without touching game progress.
+    await page.evaluate(() => localStorage.setItem(Office3DStudy.snapshot().storageKey, '{broken'));
+    await page.reload(); await page.waitForFunction(() => window.Office3DStudy?.snapshot().ready);
+    assert.deepEqual(await page.evaluate(() => Office3DStudy.snapshot().layout), before);
+    assert.deepEqual(errors, []); assert.deepEqual(failed, []);
+    console.log(JSON.stringify({ ok: true, phases: [...phases], checks: ['WebGL rendering', 'atlas loading', 'routes and seating', 'glass passage', 'pointer drag', 'blocked placement', 'rotation', 'cancel', 'save/reload', 'game-save isolation', 'fixed camera', 'undo reset', 'mobile', 'malformed storage'], screenshots: screenshotDir }));
+  } finally { await browser.close(); }
+})().catch(error => { console.error(error); process.exit(1); });

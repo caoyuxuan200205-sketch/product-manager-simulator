@@ -1,5 +1,18 @@
 const test=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
 const dist=path.join(__dirname,'../dist');
+function webpInfo(src){
+  const b=fs.readFileSync(path.join(dist,src));
+  assert.equal(b.toString('ascii',8,12),'WEBP',src);
+  switch(b.toString('ascii',12,16)){
+    case 'VP8X':return [1+b.readUIntLE(24,3),1+b.readUIntLE(27,3),!!(b[20]&16)];
+    case 'VP8 ':return [b.readUInt16LE(26)&16383,b.readUInt16LE(28)&16383,false];
+    case 'VP8L':{
+      const bits=b.readUInt32LE(21);
+      return [(bits&16383)+1,((bits>>>14)&16383)+1,!!(bits&0x10000000)];
+    }
+    default:throw Error('Unknown WebP encoding: '+src);
+  }
+}
 function boot(){
   const images=[],nodes=[];let persisted=0;
   const element=()=>({attrs:{},dataset:{},children:[],isConnected:true,hidden:false,classList:{toggle(){}},
@@ -90,11 +103,13 @@ test('跨楼或离页后图像回调被丢弃，非3F没有材质图层',()=>{
   D.unmount();images[0].onerror();assert.equal(D.isOpen(),false);
 });
 test('两个入口都加载装修样式与脚本，保持 UI/退出生命周期接线',()=>{
-  for(const file of ['index.html','office-mvp.html']){
-    const html=fs.readFileSync(path.join(dist,file),'utf8');
-    assert.equal((html.match(/src="office-decor.js/g)||[]).length,1);assert.equal((html.match(/href="office-decor.css/g)||[]).length,1);
-    assert.ok(html.indexOf('office-decor.js')<html.indexOf('office-ui.js'));assert.match(html,/office-ui.js\?v=2.4.0/);assert.match(html,/app.js\?v=\d+\.\d+\.\d+/);
-    assert.match(html,/office-decor.js\?v=1.4.2/);assert.match(html,/office-decor.css\?v=1.4.0/);
+  const manifest=JSON.parse(fs.readFileSync(path.join(dist,'game-entry.json'),'utf8'));
+  const preview=fs.readFileSync(path.join(dist,'office-mvp.html'),'utf8');
+  for(const entries of [[...manifest.styles,...manifest.scripts],Array.from(preview.matchAll(/(?:src|href)="([^"]+)"/g),m=>m[1])]){
+    const files=entries.map(src=>src.split('?')[0]);
+    for(const name of ['office-decor.js','office-decor.css','office-ui.js','app.js'])
+      assert.equal(files.filter(file=>file===name).length,1,name);
+    assert.ok(files.indexOf('office-decor.js')<files.indexOf('office-ui.js'));
   }
   const ui=fs.readFileSync(path.join(dist,'office-ui.js'),'utf8');assert.match(ui,/OfficeDecor\?\.mount/);assert.match(ui,/OfficeDecor\?\.action/);assert.match(ui,/OfficeDecor.close\(true\)/);
   assert.match(fs.readFileSync(path.join(dist,'app.js'),'utf8'),/OfficeDecor\?\.unmount/);
@@ -103,7 +118,8 @@ test('正式纹理尺寸与原背景一致，遮罩限制在电梯厅原图坐�
   const {D}=boot();
   const paths=new Set([...D.MATERIALS,...D.CARPETS,...D.DESK_STYLES,{src:D.DESK_ATLAS}].flatMap(m=>[m.src,m.atlas]).filter(Boolean));
   for(const src of paths){
-    const b=fs.readFileSync(path.join(dist,src));assert.equal(b.toString('ascii',1,4),'PNG');assert.equal(b.readUInt32BE(16),1536);assert.equal(b.readUInt32BE(20),1024);
+    assert.deepEqual(webpInfo(src).slice(0,2),[1536,1024]);
+    assert.deepEqual(webpInfo('assets/office/pixel/'+path.basename(src)),[1536,1024,true]);
   }
   const points=[...D.FLOOR_PATH.matchAll(/(\d+),(\d+)/g)].map(m=>[+m[1],+m[2]]);
   assert.ok(points.length>5);for(const [x,y]of points){assert.ok(x>=570&&x<=975);assert.ok(y>=150&&y<=245);}
@@ -258,7 +274,7 @@ test('面板展示新增桌椅，三种新图集可同时加载后一次确认',
   const {D,c,images,shell,persisted}=boot(),host=shell();D.mount(c,3,host);D.action('open');D.action('pod',{pod:'A'});
   assert.match(host.children[0].innerHTML,/北欧奶油桌椅/);assert.match(host.children[0].innerHTML,/曜石科技桌椅/);assert.match(host.children[0].innerHTML,/暖灰行政桌椅/);
   for(const [pod,style]of [['A','nordic'],['B','tech'],['C','taupe']]){D.action('pod',{pod});D.action('select',{material:style});}
-  assert.equal(images.length,3);assert.deepEqual(images.map(i=>i.src),['assets/office/decor/desks-nordic-cream-transparent-v2.png','assets/office/decor/desks-obsidian-tech-transparent-v2.png','assets/office/decor/desks-warm-taupe-transparent-v2.png']);
+  assert.equal(images.length,3);assert.deepEqual(images.map(i=>i.src),['assets/office/decor/desks-nordic-cream-transparent-v2.webp','assets/office/decor/desks-obsidian-tech-transparent-v2.webp','assets/office/decor/desks-warm-taupe-transparent-v2.webp']);
   D.action('confirm');assert.equal(persisted(),0);images.forEach(i=>i.onload());D.action('confirm');assert.equal(persisted(),1);
   assert.equal(D.saved(c,3,'desk','A'),'nordic');assert.equal(D.saved(c,3,'desk','B'),'tech');assert.equal(D.saved(c,3,'desk','C'),'taupe');
 });
@@ -307,6 +323,6 @@ test('工作区地毯真实存档往返且恢复原样不影响其他装修',()=
   const p=new D.Preview(restored,3,'carpet');p.begin();p.select('office-gray');p.confirm();assert.equal(D.saved(restored,3,'carpet'),'office-gray');assert.equal(D.saved(restored),'terrazzo');assert.equal(D.saved(restored,3,'desk','G'),'taupe');
 });
 test('四套替换桌椅均使用带 Alpha 的透明图层',()=>{
-  const {D}=boot();for(const id of ['walnut','nordic','tech','taupe']){const src=D.source(id,'desk','D'),png=fs.readFileSync(path.join(dist,src));
-    assert.match(src,/transparent-v2/);assert.equal(png.toString('ascii',1,4),'PNG');assert.equal(png.readUInt32BE(16),1536);assert.equal(png.readUInt32BE(20),1024);assert.equal(png[25],6,'PNG color type must be RGBA');}
+  const {D}=boot();for(const id of ['walnut','nordic','tech','taupe']){const src=D.source(id,'desk','D');
+    assert.match(src,/transparent-v2/);assert.deepEqual(webpInfo(src),[1536,1024,true]);}
 });

@@ -22,6 +22,8 @@ global.document = {
 };
 global.location = { protocol: 'http:' };
 global.requestAnimationFrame = fn => fn();
+// This suite exercises profiles; the real title screen is mounted in browser tests.
+global.TitleScreen = {render:()=>'',stopCarousel(){},startCarousel(){}};
 
 const Pool = require('../dist/internPool.js');
 global.InternPool = Pool;
@@ -75,6 +77,8 @@ test('实习生图鉴卡片不显示冗余的“全屏档案 ↗”按钮，直�
   assert.ok(!html.includes('全屏档案 ↗'), '卡片头部和底部不应出现多余的「全屏档案 ↗」文本按钮');
   assert.ok(html.includes('class="catalog-name-link" data-action="open-intern-fullscreen"'), '姓名具备直接点击进入全屏档案的链接入口');
   assert.ok(html.includes('class="catalog-portrait-wrap" data-action="open-intern-fullscreen"'), '头像外层保留自然点击入口');
+  assert.match(html,/class="catalog-card" data-rarity="(?:gold|purple|red|white)"/);
+  assert.match(html,/aria-label="稀有度：(金卡|紫卡|红卡|白卡)"/);
 });
 
 test('CSS 样式表中包含图鉴姓名与头像直接点击进入全屏档案的样式', () => {
@@ -101,6 +105,8 @@ test('从图鉴点击进入全屏人员档案，无活跃生涯存档时依然�
   const profileHtml = LeagueUI.page(global.state.career, 'league-person');
   assert.ok(profileHtml.includes('fm-fullscreen-page'), '生成全屏人员档案根节点');
   assert.ok(profileHtml.includes(testIntern.name), '展示对应实习生姓名');
+  assert.ok(profileHtml.includes(`class="fm-person-hero" data-rarity="${Pool.rarityOf(testIntern).id}"`));
+  assert.ok(profileHtml.includes(`aria-label="稀有度：${Pool.rarityOf(testIntern).label}"`));
   assert.ok(profileHtml.includes('核心心智 (FM基准)'), '纯数值展示 6 维 FM 心智');
   assert.ok(profileHtml.includes('fm-person-traits') || profileHtml.includes('行为偏好与习惯特质'), '展示职场习惯特质');
 
@@ -116,7 +122,9 @@ test('战术人物详情支持玩家本人，并可返回战术页', () => {
   simulateClick({ action: 'open-intern-fullscreen', id: 'player_manager' });
   assert.equal(global.state.leaguePersonId, 'player_manager');
   assert.equal(global.state.previousPage, 'tactics');
-  assert.match(LeagueUI.page(null, 'league-person'), /fm-fullscreen-page/);
+  const markup=LeagueUI.page(null,'league-person');
+  assert.match(markup, /fm-fullscreen-page/);
+  assert.doesNotMatch(markup,/talent-rarity-badge/,'玩家本人不使用实习生稀有度');
   simulateClick({ action: 'hack-league-back' });
   assert.equal(global.state.page, 'tactics');
   assert.equal(global.state.fullscreenPersonId, undefined);
@@ -135,6 +143,6 @@ test('所有候选人进入详情后沿用列表相同的图集和裁切坐标�
   assert.ok(zhao);
   simulateClick({action:'open-intern-fullscreen',id:zhao.id});
   const html=LeagueUI.page(global.state.career,'league-person');
-  assert.match(portraitStyle(html),/portraits_16\.png.*--px:50%;--py:0%/);
+  assert.match(portraitStyle(html),/portraits_16\.webp.*--px:50%;--py:0%/);
   simulateClick({action:'hack-league-back'});
 });

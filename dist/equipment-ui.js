@@ -14,7 +14,7 @@
     {label:'02 / 03 · 浏览货架',title:'先看类型，再看价格与库存',body:'装备能给实习生带来持续加成；道具在使用时发挥作用；强化道具能升级已有装备。每件商品还标出了段位、效果、价格和本周剩余数量。',note:'随着产品和团队的发展，后续货架会出现更高段位的商品。'},
     {label:'03 / 03 · 购买之后',title:'按自己的需要决定要不要买',body:'买下的装备与道具会进入公司库存。之后点击实习生，在「装备与道具」里为他装备或使用；强化装备还需支付对应服务费。',note:'现在可以只看看，不买也能继续游戏。'}
   ];
-  const person=ref=>root.Office?.roster(owner,root.people||[]).find(m=>m.ref===ref&&m.kind==='intern');
+  const person=ref=>root.Office?.roster(owner,root.people||[]).find(m=>m.ref===ref&&(m.kind==='intern'||m.ref==='player'));
   const iconArt=definition=>`<img class="equipment-item-art" src="${E(definition.icon)}" alt="">`;
   const S=()=>root.EquipmentSystem;
   const stat=(label,value,extra=0)=>{
@@ -23,9 +23,9 @@
   };
   function profile(member){
     const abilities=member.person?.archetype?.realAbilities||{},extra=S()?.stats(owner,member.person)||{};
-    const portrait=root.avatar?root.avatar({...member.person,isPlayer:false},'equipment-avatar'):`<span class="equipment-avatar-fallback">${E(member.name.slice(-2))}</span>`;
+    const portrait=root.avatar?root.avatar({...member.person,isPlayer:member.ref==='player'},'equipment-avatar'):`<span class="equipment-avatar-fallback">${E(member.name.slice(-2))}</span>`;
     const seat=root.Office.locate(owner,member.ref);
-    return `<aside class="equipment-profile" data-benefit-ref="${E(member.ref)}"><div class="equipment-person">${portrait}<div><h2>${E(member.name)}</h2><p>${E(member.role)}${seat?' · '+E(seat.replace(':','F / ')):''}</p><span>实习生</span></div></div><div class="equipment-divider"></div><h3>基础能力 <small>青色为装备加成</small></h3>${stat('产品',abilities.product,extra.product)}${stat('AI',abilities.ai,extra.ai)}${stat('数据',abilities.data,extra.data)}${stat('执行',abilities.execution,extra.execution)}<div class="equipment-divider"></div><p class="equipment-profile-note">装备提高工作时的有效能力；基础能力通过实践与指导永久成长。</p></aside>`;
+    return `<aside class="equipment-profile" data-benefit-ref="${E(member.ref)}"><div class="equipment-person">${portrait}<div><h2>${E(member.name)}</h2><p>${E(member.role)}${seat?' · '+E(seat.replace(':','F / ')):''}</p><span>${member.ref==='player'?'产品负责人':'实习生'}</span></div></div><div class="equipment-divider"></div><h3>基础能力 <small>青色为装备加成</small></h3>${stat('产品',abilities.product,extra.product)}${stat('AI',abilities.ai,extra.ai)}${stat('数据',abilities.data,extra.data)}${stat('执行',abilities.execution,extra.execution)}<div class="equipment-divider"></div><p class="equipment-profile-note">装备提高工作与赛事中的有效能力；基础能力通过实践与指导永久成长。</p></aside>`;
   }
   const gearName=entry=>root.EquipmentCatalog.get(entry.definitionId);
   function slot(label,key,entry){const def=entry&&gearName(entry);return `<div class="equipment-slot">${def?`<div class="equipment-slot-icon">${iconArt(def)}</div><div class="equipment-slot-copy"><small>${label} · ${['','入门','成长','专业','旗舰'][def.tier]} · +${entry.level}</small><strong>${E(def.name)}</strong><p>${E(def.description)}</p><button type="button" data-equipment="unequip" data-equipment-slot="${key}">卸下</button></div>`:`<div class="equipment-slot-icon">${icon(key)}</div><div><small>${label}</small><strong>空置栏位</strong><p>从下方库存选择装备</p></div>`}</div>`;}

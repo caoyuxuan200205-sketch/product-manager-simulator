@@ -223,6 +223,53 @@
     });
   }
 
+  /* ==================== 联赛与部门赛事 ==================== */
+  function fromCombat(c,m,opponentClub){
+    if(!c||!m||m.decision?.kind==='forfeit')return {applied:false,reason:'forfeit'};
+    if(m.kind==='league'){
+      const tier=opponentClub?.tier||'',oppName=opponentClub?.name||'对手俱乐部';
+      let amount=1;
+      if(m.result==='win')amount=tier==='争冠集团'?8:tier==='欧战竞争者'?6:5;
+      else{
+        const enemyKOs=(m.knockoutRefs||[]).some(ref=>m.fighters?.some(f=>f.ref===ref&&f.side==='enemy'));
+        const enemyTotalHp=(m.fighters||[]).filter(f=>f.side==='enemy').reduce((n,f)=>n+(f.maxHp||100),0);
+        const tough=enemyKOs||(m.damageStats?.ally?.dealt||0)>=enemyTotalHp*0.6;
+        amount=tough?2:1;
+      }
+      return add(c,{
+        id:`league_match:${m.leagueSeason||1}:${m.leagueRound||1}:${m.fixtureId||m.id}`,
+        amount,
+        day:c.day,
+        source:'league',
+        reason:`超级联赛 S${m.leagueSeason||1} 第 ${m.leagueRound||1} 轮${m.result==='win'?'战胜':'激战'}「${oppName}」`
+      });
+    }
+    if(m.result!=='win')return {applied:false,reason:'non-win'};
+    const npcName=root.OrgChart?.NPCS?.[m.opponent]?.name||m.name||'部门同事';
+    return add(c,{
+      id:`dept_win:${m.opponent||'unknown'}`,
+      amount:3,
+      day:c.day,
+      source:'combat',
+      reason:`部门切磋首次战胜 ${npcName}`
+    });
+  }
+  function fromLeagueSeason(c,summary){
+    if(!c||!summary)return {applied:false,reason:'invalid'};
+    const completed=summary.reward?.completed??30;
+    if(completed<=0)return {applied:false,reason:'no-participation'};
+    const rank=summary.rank||16;
+    const base=rank===1?60:rank<=3?40:rank<=8?25:rank<=12?15:8;
+    const amount=Math.max(1,Math.round(base*completed/30));
+    return add(c,{
+      id:`league_season:${summary.season||1}`,
+      amount,
+      day:c.day,
+      source:'league',
+      reason:`产品创新超级联赛 S${summary.season||1} 最终排名第 ${rank} 名`
+    });
+  }
+
   /* ==================== 年度结算（M2 落地，M1 预留 API） ==================== */
   function fromAnnualChampion(c,year){
     return add(c,{id:`contest:annual:${year}:champion`,amount:50,day:c.day,source:'contest',reason:`${year} 年度向光奖总冠军`});
@@ -261,9 +308,10 @@
     MAX:Infinity,
     RANKS,MILESTONE_POINTS,CONTEST_POINTS,HACKATHON_POINTS,VERSION_DECAY,HOT_BONUS,LEGACY_SCALE,
     ensure,rankOf,add,injectOrigin,
-    fromLaunch,fromMilestone,fromContest,
+    fromLaunch,fromMilestone,fromContest,fromCombat,fromLeagueSeason,
     fromAnnualChampion,fromContestStreak,fromAnnualNomination,
     summary,formatShort,companyOf
   };
-  if(typeof module!=='undefined')module.exports=api;else root.Prestige=api;
+  root.Prestige=api;
+  if(typeof module!=='undefined')module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

@@ -1,0 +1,46 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'C:/Users/24203/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const out=path.resolve(__dirname,'../.shots/office-3d-public');fs.mkdirSync(out,{recursive:true});
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--enable-unsafe-swiftshader']});
+ try{
+  const page=await browser.newPage({viewport:{width:1600,height:1100}}),errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')console.log(m.text());});
+  await page.goto('http://127.0.0.1:8765/dist/office-mvp.html?v=public-1');
+  await page.evaluate(()=>{state.career.spine.messages=[];officePreview=false;setStoredActiveSlot(1);persistCareer();});
+  await page.locator('[data-office="floor"][data-floor="1"]').click();
+  await page.locator('[data-office="renderer"]').click();
+  const ready=async(f)=>page.waitForFunction(f=>Office3DGame.current?.floor===f&&Office3DGame.current?.api,f);
+  const floor=async(f)=>{await page.locator(`[data-office="floor"][data-floor="${f}"]`).click();await ready(f);};
+  await ready(1);assert.equal(await page.locator('canvas[aria-label="1F 大堂 3D 场景"]').count(),1);
+  assert.equal(await page.locator('#office-actor-layer').count(),0);
+  await page.evaluate(()=>{window.sharedWorld=Office3DGame.world;sharedWorld.auto=false;});
+  await page.screenshot({path:path.join(out,'lobby.png')});
+  assert.equal(await page.evaluate(()=>{const api=Office3DGame.current.api;render();return Office3DGame.current.api===api;}),true);
+  await page.evaluate(()=>Office3DGame.current.api.advance(110));
+  await floor(3);assert.equal(await page.evaluate(()=>Office3DGame.world===sharedWorld),true);
+  await page.evaluate(()=>Office3DGame.current.api.advance(30));
+  await floor(1);await ready(1);await floor(2);
+  assert.equal(await page.locator('canvas[aria-label="2F 餐厅 3D 场景"]').count(),1);
+  await page.screenshot({path:path.join(out,'dining-empty.png')});
+  await page.locator('[data-travel="eat"]').click();
+  await page.evaluate(()=>{for(let i=0;i<3000&&Office3DGame.world.status('player').state!=='eating';i++)Office3DGame.current.api.advance(.1);});
+  assert.equal(await page.evaluate(()=>Office3DGame.world.status('player').state),'eating');
+  await page.locator('[aria-label="查看楼内成员"]').selectOption('player');
+  await page.waitForFunction(()=>Office3DGame.current.api.selection().highlight);
+  await page.locator('#office-clock-pause').click();
+  const meal=await page.evaluate(()=>{persistCareer();return Office3DGame.world.journeys.get('player').snapshot();});
+  await page.screenshot({path:path.join(out,'dining-seated.png')});
+  await page.evaluate(()=>Office3DGame.current.api.advance(10));assert.deepEqual(await page.evaluate(()=>Office3DGame.world.journeys.get('player').snapshot()),meal);
+  await page.locator('[data-office="renderer"]').click();assert.equal(await page.evaluate(()=>OfficeActor.snapshot().phase),'eating');
+  await page.locator('[data-office="renderer"]').click();await ready(2);assert.equal(await page.evaluate(()=>Office3DGame.world.status('player').state),'eating');
+  await page.goto('http://127.0.0.1:8765/dist/index.html?v=public-1');await page.evaluate(()=>{restoreActiveCareerSession();render();});
+  await page.locator('[data-office="floor"][data-floor="2"]').click();await page.locator('[data-office="renderer"]').click();await ready(2);
+  assert.equal(await page.evaluate(()=>Office3DGame.world.status('player').state),'eating');
+  await page.locator('[data-travel="locate"]').click();await page.locator('[data-travel="return"]').click();await page.locator('#office-clock-pause').click();
+  await page.evaluate(()=>{for(let i=0;i<3000&&Office3DGame.world.status('player').floor!==3;i++)Office3DGame.current.api.advance(.1);});
+  await ready(3);await page.evaluate(()=>Office3DGame.current.api.advance(30));assert.equal(await page.evaluate(()=>Office3DGame.world.status('player').state),'working');
+  await floor(1);await page.setViewportSize({width:390,height:844});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  await page.screenshot({path:path.join(out,'mobile-lobby.png'),fullPage:true});assert.deepEqual(errors,[]);
+  console.log(JSON.stringify({ok:true,checks:['1F/2F stay in 3D','switching from public floor','same world and redraw','meal seating','pause','2D/3D handoff','meal save/reload','follow return to office','mobile'],out}));
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exit(1);});

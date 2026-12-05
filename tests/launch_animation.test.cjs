@@ -3,7 +3,7 @@ const fs=require('node:fs'),vm=require('node:vm');
 test('上线数字逐项增长、精确落定，取消后停止后续动画',()=>{
   const source=fs.readFileSync(require('node:path').join(__dirname,'../dist/project-ui.js'),'utf8');
   const timers=[],frames=[],cards=Array.from({length:4},()=>({classList:{add(){},remove(){}},number:{textContent:'0'},querySelector(){return this.number;}}));
-  const context={state:{},window:{},setTimeout:fn=>timers.push(fn),requestAnimationFrame:fn=>frames.push(fn),document:{getElementById:()=>({open:true}),querySelector:s=>s.startsWith('[data-launch-metric')?cards[Number(s.match(/"(\d)"/)[1])]:s.includes('track')?{style:{}}:{}}};
+  const context={state:{},window:{},setTimeout:fn=>timers.push(fn),requestAnimationFrame:fn=>frames.push(fn),document:{getElementById:()=>({open:true}),querySelector:s=>s.startsWith('[data-launch-metric')?cards[Number(s.match(/"(\d)"/)[1])]:s.startsWith('[data-launch-visual')?null:s.includes('track')?{style:{}}:{}}};
   vm.createContext(context);
   vm.runInContext(source.slice(source.indexOf('function launchRevealKey'),source.indexOf('function openProductLaunch')),context);
   context.openProductLaunch=()=>{};

@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict');
+const {chromium}=require('C:/Users/24203/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+(async()=>{const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});try{
+const page=await browser.newPage({viewport:{width:1672,height:941},serviceWorkers:'block'}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.route('**/*',r=>r.abort());await require('./local-game-route.cjs')(page);
+await page.goto('http://127.0.0.1:8765/dist/index.html');await page.locator('[data-action="start-game"]').click({timeout:90000});
+await page.locator('[data-action="setup-next"]').click();await page.locator('[data-action="setup-confirm"]').click();await page.locator('[data-onboarding="skip"]').click();
+await page.evaluate(()=>{OfficeMessages.close();const c=state.career;c.day=7;Project.createProduct(c,people,{name:'444',category:'work',audience:'sales',job:'followup',scope:'focus'});const p={...c.product,id:'visual',name:'444',latestLaunch:{day:1,version:'V1.0 正式上线',users:250,retention:57,satisfaction:76},dailyStats:[250,300,334,371,410,445,489].map((totalUsers,i)=>({day:i+1,totalUsers,dau:[88,109,122,134,143,149,155][i],newUsers:i===6?41:30,retention7d:57,satisfaction:76})),milestones:{},voices:[{day:7,text:'核心流程很顺畅',sentiment:'positive'},{day:6,text:'期待更多功能',sentiment:'neutral'}],voiceEvents:[]};c.products=[p];c.product=p;state.page='analytics';render();});
+await page.screenshot({path:'outputs/analytics-dashboard-desktop.png'});
+const inspect=()=>page.evaluate(()=>{const root=document.querySelector('[data-workspace="analytics"]'),body=root.querySelector('.workspace-window-body'),chart=root.querySelector('.analytics-chart-wrap');return {body:body.getBoundingClientRect().toJSON(),chart:chart.getBoundingClientRect().toJSON(),width:body.clientWidth,scrollWidth:body.scrollWidth,kpi:getComputedStyle(root.querySelector('.kpi-value')).color,scrollOwners:[...root.querySelectorAll('*')].filter(e=>getComputedStyle(e).overflowY==='auto'&&e.scrollHeight>e.clientHeight+2).map(e=>e.className)}});
+const desktop=await inspect();assert.ok(desktop.chart.bottom<=desktop.body.bottom,'full trend chart fits desktop');console.log('desktop',JSON.stringify(desktop));assert.equal(await page.locator('.metric-icon svg').count(),4);
+assert.equal(await page.locator('.analytics-chart-wrap circle').count(),14);assert.match(await page.locator('.analytics-chart-wrap svg').getAttribute('aria-label'),/共用/);
+await page.locator('.analytics-more summary').click();await page.locator('.analytics-voices').scrollIntoViewIfNeeded();assert.equal(await page.locator('.analytics-voice').count(),2);
+await page.locator('.analytics-more summary').click();await page.locator('.analytics-scope-tabs button').nth(1).click();assert.match(await page.locator('.at-title').innerText(),/444/);
+for(const size of [{width:1280,height:720},{width:390,height:844}]){await page.setViewportSize(size);await page.screenshot({path:`outputs/analytics-dashboard-${size.width}.png`});const m=await inspect();console.log(size.width,JSON.stringify(m));assert.ok(m.scrollWidth<=m.width+2,'no horizontal overflow');}
+assert.deepEqual(errors,[]);console.log('PASS analytics dashboard, scope switch, details and responsive layout');
+}finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});

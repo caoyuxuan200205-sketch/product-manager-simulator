@@ -107,3 +107,49 @@
 @media(max-width:600px){.cb-prep-match-actions{gap:4px}.cb-prep .cb-prep-match-actions .cb-button{font-size:9px;padding:4px 6px}}
 /* Short phones keep the existing skill configuration entry inside each card. */
 @media(max-width:600px) and (max-height:700px){.cb-prep .cb-prep-figure{min-height:58px}}
+/* Workplace equipment & combat form integration. */
+.cb-prep-identity p{display:flex;align-items:center;justify-content:space-between;gap:4px;white-space:nowrap;overflow:hidden}
+.cb-prep-role-text{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.cb-prep-gear-inline{flex:none;border:1px solid #9dc4e866;background:#13365899;color:#dff0ff;border-radius:4px;padding:0 5px;font-size:inherit;line-height:1.25;cursor:pointer;max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cb-prep-gear-inline:hover{background:#23517ccc;border-color:#d4ebff}
+.cb-prep-gear-inline.is-peak,.cb-form-badge.is-peak{border-color:#efd38c99;background:#594a1f99;color:#ffe8a6}
+.cb-prep-gear-inline.is-fatigued,.cb-form-badge.is-fatigued{border-color:#e49b8b99;background:#5d2b2b99;color:#ffd0c4}
+.cb-form-tag{font-style:normal;font-size:8px;font-weight:500;margin-left:5px;padding:1px 4px;border-radius:3px;background:#193a5a99;color:#cde5ff;vertical-align:1px}
+.cb-form-tag.is-peak{background:#594a1faa;color:#ffe6a3}
+.cb-form-tag.is-fatigued{background:#5d2b2baa;color:#ffd1c6}
+.cb-overview-links{display:flex;align-items:center;gap:8px}
+@media(max-width:600px),(max-height:450px){.cb-prep-gear-inline{padding:0 3px;max-width:52%}.cb-form-tag{display:none}}
+.cb-gear-sheet{width:min(880px,100%)}
+.cb-gear-members{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.cb-gear-members>button{display:flex;align-items:center;gap:7px;padding:6px 12px;border-radius:6px;border:1px solid #7ea6c255;background:#112e44aa;color:#cbe2f2;cursor:pointer;font-size:12px}
+.cb-gear-members>button.active{border-color:#e8cf8f;background:#234966;color:#fff}
+.cb-gear-members small{font-size:10px;padding:1px 5px;border-radius:3px;background:#193b56;color:#a8cce4}
+.cb-gear-members small.is-peak{background:#594a1faa;color:#ffe6a3}
+.cb-gear-members small.is-fatigued{background:#5d2b2baa;color:#ffd1c6}
+.cb-gear-status{border:1px solid #82acc84d;background:#13314799;border-radius:8px;padding:10px 12px;margin-bottom:12px}
+.cb-gear-status>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.cb-gear-status strong{font-size:14px;color:#eff7ff}
+.cb-gear-status small{font-size:11px;color:#9dc0d8}
+.cb-gear-status>p{font-size:11px;color:#b8d5e9;margin:5px 0 8px}
+.cb-form-badge{display:inline-block;padding:1px 6px;border-radius:4px;font-size:11px;border:1px solid #86b2d066;background:#1a3f5c;color:#d6ecff}
+.cb-gear-stats{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11px;color:#9ec0d8;border-top:1px solid #7da5c033;padding-top:7px}
+.cb-gear-stats b{color:#eaf6ff;margin-left:3px}
+.cb-gear-stats em{font-style:normal;color:#9be4c4;margin-left:2px}
+.cb-gear-columns{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px}
+.cb-gear-section h3{font-size:13px;color:#dfeefb;margin:0 0 7px}
+.cb-gear-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.cb-gear-slot{border:1px solid #87b1cd55;background:#14334a88;border-radius:7px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}
+.cb-gear-slot.empty{border-style:dashed;opacity:.8}
+.cb-gear-slot small{font-size:10px;color:#93b8d1}
+.cb-gear-slot strong{font-size:13px;color:#f2f8ff}
+.cb-gear-slot span{font-size:10px;color:#b4d2e7;line-height:1.4}
+.cb-gear-inv-list,.cb-gear-supply-list{display:flex;flex-direction:column;gap:7px}
+.cb-gear-inv-item,.cb-gear-supply{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #7ea6c144;background:#10293d88;border-radius:7px;padding:7px 10px}
+.cb-gear-inv-item.is-mine{border-color:#d8c18488;background:#263f5299}
+.cb-gear-inv-item strong,.cb-gear-supply strong{display:block;font-size:12px;color:#edf6ff}
+.cb-gear-inv-item small,.cb-gear-supply em{font-style:normal;font-size:10px;color:#e7cf91;margin-left:4px}
+.cb-gear-supply em.muted{color:#9abbd3}
+.cb-gear-inv-item span,.cb-gear-supply span{display:block;font-size:10px;color:#9abbd3;margin-top:2px;line-height:1.35}
+.cb-gear-btn{flex:none;min-height:28px;padding:4px 10px;font-size:11px;border-radius:5px}
+.cb-gear-hint,.cb-gear-empty{font-size:11px;color:#95b7cf;margin:0 0 8px;line-height:1.45}
+@media(max-width:700px){.cb-gear-columns,.cb-gear-slots{grid-template-columns:minmax(0,1fr)}}

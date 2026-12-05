@@ -27,6 +27,31 @@
   }
   function ensureRarities(people) {for(const person of people||[])ensureRarity(person);}
 
+  function recruitmentAbilities(person, rarity, prestige) {
+    const keys = ['product', 'ai', 'data', 'execution'];
+    const original = person.archetype?.realAbilities || ARCHETYPES[person.archetypeId]?.realAbilities || {};
+    const values = keys.map(key => Number.isFinite(original[key]) ? original[key] : 50);
+    const early = prestige < 100;
+    const ranges = {white:[48,59], red:[60,74], purple:[75,84], gold:[85,early?87:94]};
+    const [min, max] = ranges[rarity];
+    const target = randomInt(min, max);
+    const ceiling = early ? (rarity === 'gold' ? 90 : 80) : 99;
+    const average = values.reduce((sum, value) => sum + value, 0) / keys.length;
+    const adjusted = values.map(value => clamp(Math.round(value - average + target), 20, ceiling));
+    let remaining = target * keys.length - adjusted.reduce((sum, value) => sum + value, 0);
+    // Clipping a specialty can shift the mean. Redistribute the difference within the caps.
+    while (remaining !== 0) {
+      const step = Math.sign(remaining);
+      for (let index = 0; index < adjusted.length && remaining !== 0; index++) {
+        const next = adjusted[index] + step;
+        if (next < 20 || next > ceiling) continue;
+        adjusted[index] = next;
+        remaining -= step;
+      }
+    }
+    return Object.fromEntries(keys.map((key, index) => [key, adjusted[index]]));
+  }
+
   const ARCHETYPES = {
     packaging_master: {
       id: 'packaging_master',
@@ -2015,6 +2040,7 @@
 
   // 挂载到全局 window.InternPool (支持浏览器与 Node.js 测试环境)
   const InternPoolExport = {
+    recruitmentAbilities,
     RARITIES,
     rarityOf,
     ensureRarity,

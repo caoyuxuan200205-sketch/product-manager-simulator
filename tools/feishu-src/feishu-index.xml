@@ -1,0 +1,49 @@
+<title>运营</title>
+<callout emoji="📁" background-color="light-blue" border-color="blue">
+<p>本目录收录《燃烧吧！产品经理》的运营动作、发布节奏与可直接复制的素材。每个渠道一篇文档。</p>
+</callout>
+<h1>渠道总览</h1>
+<table>
+<thead>
+<tr>
+<th><p>渠道</p></th>
+<th><p>定位</p></th>
+<th><p>状态</p></th>
+<th><p>优先级</p></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><b>小红书</b></p></td>
+<td><p>内容种草 + 开发者人设，不做网页版拉新</p></td>
+<td><p>方案与首发图文已完成，待发布</p></td>
+<td><p>高</p></td>
+</tr>
+<tr>
+<td><p><b>TapTap</b></p></td>
+<td><p>独立游戏主阵地，商店文案已就绪（见 docs/taptap-store-copy.md）</p></td>
+<td><p>文案完成，待上架</p></td>
+<td><p>高</p></td>
+</tr>
+<tr>
+<td><p><b>微信小程序</b></p></td>
+<td><p>承接转化的最短链路</p></td>
+<td><p>未启动，是当前瓶颈</p></td>
+<td><p><b>最高（阻塞项）</b></p></td>
+</tr>
+</tbody>
+</table>
+<h1>文档索引</h1>
+<ul>
+<li><p><cite type="doc" doc-id="IOpTdHD2CoO2AUxdKZgcDWJlnlh"/>——完整策略、六大内容支柱、30 天节奏、指标阈值，以及可直接复制的首发图文（含 8 张图卡）</p></li>
+</ul>
+<h1>当前核心判断</h1>
+<p>小红书的冷启动目标是<b>「验证题材共鸣 + 攒独立开发者人设资产」</b>，不是给网页版拉新。站内不能放外链，而游戏是 45.4MB 资源包 + 网页加载，用户从刷到到玩上要走五步、等十几秒，转化率低到不值得优化。</p>
+<p>所以：<b>内容负责种草，转化交给微信小程序 + TapTap。</b></p>
+<h1>待办</h1>
+<checkbox done="false">用 4G 手机实测公网版首屏到可操作的加载时长（所有决策的前提）</checkbox>
+<checkbox done="false">若加载 &gt; 15 秒，把游戏装进微信小程序并排进两周内</checkbox>
+<checkbox done="false">注册小红书账号并按「独立开发者」人设装修主页</checkbox>
+<checkbox done="false">发布首发图文：8 张图卡 + 文案（记得勾选 AIGC 标识）</checkbox>
+<checkbox done="false">制作「打工人技能图鉴」4 张图卡（在吗？/ 已读不回 / PPT 造车 / 画大饼）</checkbox>
+<checkbox done="false">TapTap 上架，同步商店文案与开发者日志</checkbox>

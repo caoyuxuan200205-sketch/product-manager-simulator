@@ -22,8 +22,19 @@
   }
   // Buffer resolution follows the on-screen size (CSS width × devicePixelRatio) so sprites are
   // drawn near native detail instead of being minified into a 1536×1024 buffer and stretched back.
-  // MAX_RATIO caps memory; PAD is the scratch margin around each sprite in map units.
-  const MAX_RATIO=3,PAD=24;
+  // MAX_RATIO caps memory and per-frame pixel fill cost; PAD is the scratch margin around each sprite in map units.
+  const MAX_RATIO=2,PAD=24;
+  // Cache currently useful poses. A floor can contain 28 different atlases × multiple walking frames.
+  const pixelPoses=new Map(),PIXEL_POSE_LIMIT=512;
+  const INDOOR_PHASES=new Set(['closingMensRoom','usingMensRoom','openingMensExit','closingWomensRoom','usingWomensRoom','openingWomensExit']);
+  const ELEVATOR_HIDDEN_PHASES=new Set(['boardingWorkElevator','arrivingWorkElevator','boardingDiningElevator','arrivingDiningElevator','boardingReturnElevator','arrivingReturnElevator']);
+  let domCache=null;
+  const setStylePos=(el,left,top)=>{
+    if(el._pmL!==left){el._pmL=left;el.style.left=left;}
+    if(el._pmT!==top){el._pmT=top;el.style.top=top;}
+  };
+  const pct2=v=>(Math.round(v*100)/100)+'%';
+  let bufferDpr=1;
   let interactionSession=null;
   let effects=[],effectId=0;
   const effectNodes=new Map();
@@ -123,18 +134,77 @@
     mensRoom:{x:1208,path:'M 1208,165 L 1244,184 L 1244,279 L 1208,260 Z'},
     womensRoom:{x:1301,path:'M 1301,218 L 1340,240 L 1340,337 L 1301,316 Z'}
   };
-  function markup(){
+  function markup(art=FLOOR_ART){
     const doors=Object.entries(ROOM_DOORS).map(([id,door])=>`<clipPath id="office-${id}-door-clip"><path d="${door.path}"/></clipPath>`).join('');
-    const leaves=Object.entries(ROOM_DOORS).map(([id,door])=>`<g id="office-${id}-door" visibility="hidden"><path d="${door.path}" fill="#222b2c"/><g class="office-door-leaf"><image href="${FLOOR_ART}" x="0" y="0" width="1536" height="1024" clip-path="url(#office-${id}-door-clip)"/></g></g>`).join('');
+    const leaves=Object.entries(ROOM_DOORS).map(([id,door])=>`<g id="office-${id}-door" visibility="hidden"><path d="${door.path}" fill="#222b2c"/><g class="office-door-leaf"><image href="${art}" x="0" y="0" width="1536" height="1024" clip-path="url(#office-${id}-door-clip)"/></g></g>`).join('');
     return `<svg class="office-restroom-doors" viewBox="0 0 1536 1024" aria-hidden="true"><defs>${doors}</defs>${leaves}</svg><canvas class="office-actor-layer" id="office-actor-layer" width="1536" height="1024" aria-hidden="true"></canvas><div class="office-actor-hits" id="office-actor-hits"><button type="button" class="office-player-hit" id="office-player-hit" data-office="actor-select" data-ref="player" hidden aria-label="查看我的位置"></button></div>`;
   }
   function controls(){return '<div class="office-life" id="office-life" aria-label="办公室人物日常"><span class="office-life-dot"></span><div><select id="office-life-person" aria-label="查看人物活动"></select><span id="office-life-status" role="status"></span></div><div class="office-life-actions"><button type="button" data-office="actor-water" id="office-water">去接水</button><button type="button" data-office="actor-eat" id="office-eat">去 2F 吃饭</button><button type="button" data-office="actor-meeting" id="office-meeting">去开会</button><button type="button" data-office="actor-lounge" id="office-lounge">去休息</button><button type="button" data-office="actor-printer" id="office-printer">去打印</button><button type="button" data-office="actor-reception" id="office-reception">去前台</button><button type="button" data-office="actor-mensRoom" id="office-mensRoom">男洗手间</button><button type="button" data-office="actor-womensRoom" id="office-womensRoom">女洗手间</button><button type="button" data-office="actor-return" id="office-return">回工位</button><button type="button" data-office="actor-pause" id="office-pause" aria-label="暂停当前人物活动">Ⅱ</button><div class="office-dev"><button type="button" data-office="actor-dev" id="office-dev-toggle" aria-label="开发者选项" title="开发者选项">⚙</button><div class="office-dev-menu" id="office-dev-menu" hidden><button type="button" data-office="actor-dev-water">全体接水</button><button type="button" data-office="actor-dev-eat">全体吃饭</button><button type="button" data-office="actor-dev-stroll">全体闲逛</button><button type="button" data-office="actor-dev-return">全体回工位</button>'+ (root.officePreview?'<button type="button" data-office="actor-dev-lab">行为测试面板</button>':'') +'</div></div></div></div>';}
+  function imageEntry(src){
+    if(images.has(src))return images.get(src);
+    const entry={image:new Image(),failed:false};images.set(src,entry);
+    entry.image.onload=()=>{statusKey='';};entry.image.onerror=()=>{entry.failed=true;statusKey='';};entry.image.src=src;
+    return entry;
+  }
   function loadImages(){
     if(!floorImage){floorImage=new Image();floorImage.onload=()=>{statusKey='';};floorImage.src=FLOOR_ART;}
-    for(const a of actors.values())if(!images.has(a.source.src)){
-      const entry={image:new Image(),failed:false};images.set(a.source.src,entry);
-      entry.image.onload=()=>{statusKey='';};entry.image.onerror=()=>{entry.failed=true;statusKey='';};entry.image.src=a.source.src;
+    for(const a of actors.values())imageEntry(a.source.src);
+  }
+  const voxelAtlas={src:'assets/office/pixel/voxel-actors.webp'};
+  const teamAtlases=['m','f'].map(code=>[0,1].map(page=>({src:`assets/office/pixel/voxel-team-${code}${page}.webp`})));
+  const playerHeads=[[3,1,8,6,4,10],[5,1,8,3,7,10]];
+  const colleagueHeads=new Map([[109,0],[116,2],[94,0],[120,11],[111,7]]);
+  // Fixed colleagues predate appearance IDs. Match these portrait hairstyles to the longer-haired sheets.
+  const longHairPortraits=new Set([94,112,113,123,125,127,128,133,134,135,178,179]);
+  const glassesPortraits=new Set([109,111,116,124,127,129,131,133,135,137]);
+  const walkSteps=[0,1,2,1];
+  function voxelLook(actor){
+    const person=actor.member.person||{};
+    const player=actor.member.ref==='player';
+    const id=player?Math.max(0,Number(person.appearanceId?.split('-')[1]||1)-1):Number(person.portraitId||0);
+    const key=[actor.source.src,person.gender,id].join(':');
+    if(actor.voxelLook?.key===key)return actor.voxelLook;
+    const female=person.gender==='女'||person.appearanceId?.startsWith('female-')||
+      (actor.member.kind==='colleague'&&longHairPortraits.has(person.portraitId));
+    const model=female?1+id%2:0;
+    const glasses=actor.member.kind==='colleague'?glassesPortraits.has(id):id%4===0||id%7===2;
+    // Sample a small patch of the existing standing pose once per character.
+    // Similar light, cool and warm outfits can share the same generated artwork.
+    const frame=actor.source.frames[1],sample=root.document.createElement('canvas');
+    sample.width=8;sample.height=8;
+    const sc=sample.getContext('2d',{willReadFrequently:true});
+    sc.drawImage(images.get(actor.source.src).image,frame.sx+frame.sw*.29,frame.sy+frame.sh*.34,frame.sw*.40,frame.sh*.20,0,0,8,8);
+    const data=sc.getImageData(0,0,8,8).data;
+    let r=0,g=0,b=0,n=0;
+    for(let i=0;i<data.length;i+=4)if(data[i+3]>190){
+      r+=data[i];g+=data[i+1];b+=data[i+2];n++;
     }
+    let suit=id%4;
+    if(n){
+      const light=(.21*r+.72*g+.07*b)/n;
+      if(light>155)suit=2;
+      else if(b-r>8*n)suit=1;
+      else if(r-b>18*n||g-b>12*n)suit=0;
+      else suit=light<80?3:1;
+    }
+    const head=player?(playerHeads[Number(female)][id]??3):
+      (actor.member.kind==='colleague'?colleagueHeads.get(id):undefined)??id%14;
+    const atlas=head<12?teamAtlases[Number(female)][Math.floor(head/6)]:voxelAtlas;
+    const slot=head<12?head%6:model*2+Number(glasses);
+    actor.voxelLook={key,model,atlas,slot,suit};
+    return actor.voxelLook;
+  }
+  function voxelFrame(look,index,height){
+    const {model,slot,suit}=look;
+    let pose,flip;
+    if(index<16){
+      pose=(index>=8?3:0)+walkSteps[index%4];flip=index<4||index>=12;
+    }else if(index<20){
+      pose=[6,7,8,8][index-16];flip=index===18;
+    }else{
+      pose=[9,9,10,11][index-20];flip=index===20||(index>=22&&(model===0?index===23:index===22));
+    }
+    return {sx:(slot*3+pose%3)*120,sy:(suit*4+Math.floor(pose/3))*160,sw:120,sh:160,anchorX:60,height,flip};
   }
   const ready=a=>{const i=images.get(a.source.src);return !!(i&&!i.failed&&i.image.complete&&i.image.naturalWidth&&floorImage?.complete&&floorImage.naturalWidth);};
   function stateFrame(a,s){
@@ -144,28 +214,36 @@
     return s.direction*4+(s.remaining?Math.floor(s.time/155)%4:1);
   }
   function clip(ctx,poly){ctx.globalCompositeOperation='destination-out';ctx.beginPath();poly.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.fillStyle='#000';ctx.fill();}
-  function occlude(a,s,ctx){
+  function occludePolys(a,s){
     if(s.floor===2){
       const seat=a.routine.diningSeat;
       if(s.phase==='eating'&&seat?.face<2){
         // Far-side diners sit behind the top and apron; near-side diners remain
         // in front. The meal is drawn separately and is never erased here.
         const [left,back,right,front]=seat.table;
-        ctx.save();clip(ctx,[left,back,right,[right[0],right[1]+7],[front[0],front[1]+7],[left[0],left[1]+7]]);ctx.restore();
+        return [[left,back,right,[right[0],right[1]+7],[front[0],front[1]+7],[left[0],left[1]+7]]];
       }
-      return;
+      return null;
     }
+    let polys=null;
     const [u,v]=W.iso(s.position);
     for(const pod of MAP.pods){
       const t=pod.table;
       if(u>t.u0-70&&u<t.u1-10&&v>t.v0-18&&v<t.v1+18){
         const corners=[[t.u0,t.v0],[t.u0,t.v1],[t.u1,t.v1],[t.u1,t.v0]].map(p=>{const [x,y]=W.screen(p);return [x,y-W.DESK_TOP_RISE];});
         const lower=W.screen([t.u1,t.v0]),upper=W.screen([t.u1,t.v1]);
-        ctx.save();clip(ctx,[corners[0],corners[1],corners[2],[upper[0],upper[1]-9],[lower[0],lower[1]-9],corners[3]]);ctx.restore();
+        (polys||=[]).push([corners[0],corners[1],corners[2],[upper[0],upper[1]-9],[lower[0],lower[1]-9],corners[3]]);
       }
     }
     const seat=a.routine.getSeat();
-    if(s.phase==='working'&&seat&&!seat.back){const x=seat.x*15.36,y=seat.y*10.24;ctx.save();clip(ctx,[[x-7,y-4],[x+8,y-8],[x+12,y+12],[x-4,y+18]]);ctx.restore();}
+    if(s.phase==='working'&&seat&&!seat.back){const x=seat.x*15.36,y=seat.y*10.24;(polys||=[]).push([[x-7,y-4],[x+8,y-8],[x+12,y+12],[x-4,y+18]]);}
+    return polys;
+  }
+  function applyOcclude(polys,ctx){
+    if(!polys)return;
+    ctx.save();
+    for(const poly of polys)clip(ctx,poly);
+    ctx.restore();
   }
   function diningMotion(s){
     const cycle=(s.elapsed%3200)/3200;
@@ -194,14 +272,38 @@
     if(lift>.05&&lift<.95){context.fillStyle='#f2e2be';context.beginPath();context.ellipse(tip[0],tip[1],1.4,1,0,0,Math.PI*2);context.fill();}
     context.restore();
   }
+  function rebuildDomCache(){
+    if(!host){domCache=null;return;}
+    const hitsHost=host.querySelector('#office-actor-hits');
+    const hitMap=new Map();
+    if(hitsHost)for(const el of hitsHost.querySelectorAll('[data-office="actor-select"]'))hitMap.set(el.dataset.ref,el);
+    const doors={};
+    for(const id of Object.keys(ROOM_DOORS)){
+      const group=host.querySelector('#office-'+id+'-door');
+      if(group)doors[id]={group,leaf:group.querySelector('.office-door-leaf'),open:-1};
+    }
+    domCache={
+      hitsHost,
+      hitMap,
+      seats:[...host.querySelectorAll('.office-seat')],
+      doors,
+      bubblePlayer:host.querySelector('#office-conversation-player'),
+      bubbleTarget:host.querySelector('#office-conversation-target'),
+      emote:host.querySelector('#office-intimacy-emote'),
+      viewport:host.querySelector('#office-viewport'),
+      canvasWrap:host.querySelector('.office-canvas')
+    };
+  }
   function syncControls(){
     const picker=host.querySelector('#office-life-person');
     picker.innerHTML=[...actors.values()].map(a=>'<option value="'+E(a.member.ref)+'">'+E(a.member.name)+(a.member.ref==='player'?'（我）':'')+'</option>').join('');picker.value=selected;
     picker.onchange=()=>select(picker.value);
-    host.querySelector('#office-actor-hits').innerHTML=[...actors.values()].map(a=>'<button type="button" class="office-player-hit" '+(a.member.ref==='player'?'id="office-player-hit"':'')+' data-office="actor-select" data-ref="'+E(a.member.ref)+'" hidden aria-label="'+E(a.member.name)+'"></button>').join('');
-    for(const id of ['player','target']){const bubble=root.document.createElement('div');bubble.id='office-conversation-'+id;bubble.className='office-conversation-bubble';bubble.hidden=true;host.querySelector('#office-actor-hits').appendChild(bubble);}
-    const emote=root.document.createElement('div');emote.id='office-intimacy-emote';emote.hidden=true;host.querySelector('#office-actor-hits').appendChild(emote);
+    const hitsHost=host.querySelector('#office-actor-hits');
+    hitsHost.innerHTML=[...actors.values()].map(a=>'<button type="button" class="office-player-hit" '+(a.member.ref==='player'?'id="office-player-hit"':'')+' data-office="actor-select" data-ref="'+E(a.member.ref)+'" hidden aria-label="'+E(a.member.name)+'"></button>').join('');
+    for(const id of ['player','target']){const bubble=root.document.createElement('div');bubble.id='office-conversation-'+id;bubble.className='office-conversation-bubble';bubble.hidden=true;hitsHost.appendChild(bubble);}
+    const emote=root.document.createElement('div');emote.id='office-intimacy-emote';emote.hidden=true;hitsHost.appendChild(emote);
     effectNodes.clear();ambientBubbles.clear();complaintBubbles.clear();mumbleEl=null;workMumble=null;
+    rebuildDomCache();
   }
   function queueEffects(ref,outcome){
     const rows=[];
@@ -221,17 +323,18 @@
   function drawEffects(){
     const ids=new Set(effects.map(e=>e.id));
     for(const [id,node] of effectNodes)if(!ids.has(id)){node.remove();effectNodes.delete(id);}
+    const hitsHost=domCache?.hitsHost||host.querySelector('#office-actor-hits');
     for(const effect of effects){
       const a=actors.get(effect.ref);if(effect.age<0||!a)continue;
       let el=effectNodes.get(effect.id);
       if(!el){
         el=root.document.createElement('div');el.className='office-stat-pop office-stat-'+effect.kind;
         el.textContent=effect.text;el.setAttribute('role','status');el.style.animationDelay=(-effect.age/1000)+'s';
-        host.querySelector('#office-actor-hits').appendChild(el);effectNodes.set(effect.id,el);
+        hitsHost.appendChild(el);effectNodes.set(effect.id,el);
       }
-      el.hidden=a.routine.floor!==visibleFloor;
-      el.style.left=(a.routine.position[0]/1536*100)+'%';
-      el.style.top=((a.routine.position[1]-65-effect.row*18)/1024*100)+'%';
+      const hidden=a.routine.floor!==visibleFloor;
+      if(el.hidden!==hidden)el.hidden=hidden;
+      if(!hidden)setStylePos(el,pct2(a.routine.position[0]/1536*100),pct2((a.routine.position[1]-65-effect.row*18)/1024*100));
     }
   }
   function select(ref){if(!actors.has(ref))return;selected=ref;following=true;statusKey='';const picker=host?.querySelector('#office-life-person');if(picker)picker.value=ref;draw();followScroll();}
@@ -597,12 +700,45 @@
     host.querySelector('#office-life').classList.toggle('is-paused',s.paused);
   }
   function fitBuffer(canvas){
-    const cssW=canvas.clientWidth;if(!cssW)return;
-    const target=Math.max(1,Math.min(MAX_RATIO,cssW*(root.devicePixelRatio||1)/1536));
+    const cssW=canvas.getBoundingClientRect().width;if(!cssW)return;
+    bufferDpr=root.devicePixelRatio||1;
+    const target=Math.max(1,Math.min(MAX_RATIO,cssW*bufferDpr/1536));
     const w=Math.round(1536*target),h=Math.round(1024*target);
+    ratio=w/1536;
     if(canvas.width===w&&canvas.height===h)return;
-    canvas.width=w;canvas.height=h;ratio=w/1536;
+    canvas.width=w;canvas.height=h;
     ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+  }
+  function refreshStyle(){
+    if(ctx&&host?.isConnected){fitBuffer(ctx.canvas);draw();}
+  }
+  function pixelPose(source,frame,width,height){
+    const key=[source.src,frame.sx,frame.sy,width,height].join(':');
+    let pose=pixelPoses.get(key);
+    if(pose){pixelPoses.delete(key);pixelPoses.set(key,pose);return pose;}
+    pose=root.document.createElement('canvas');pose.width=width;pose.height=height;
+    const buffer=pose.getContext('2d',{willReadFrequently:true});
+    buffer.imageSmoothingQuality='high';
+    buffer.drawImage(images.get(source.src).image,frame.sx,frame.sy,frame.sw,frame.sh,0,0,width,height);
+    const pixels=buffer.getImageData(0,0,width,height),data=pixels.data;
+    const luminance=new Float32Array(width*height);
+    for(let p=0;p<luminance.length;p++){
+      const i=p*4;
+      luminance[p]=data[i]*0.2126+data[i+1]*0.7152+data[i+2]*0.0722;
+    }
+    // Sharpen small internal details at final display size. Ignore transparent
+    // neighbours so hair and shirt silhouettes keep their antialiased edges.
+    for(let y=1;y<height-1;y++)for(let x=1;x<width-1;x++){
+      const p=y*width+x,i=p*4;
+      const alpha=i+3,stride=width*4;
+      if(Math.min(data[alpha],data[alpha-4],data[alpha+4],data[alpha-stride],data[alpha+stride])<224)continue;
+      const mean=(luminance[p-1]+luminance[p+1]+luminance[p-width]+luminance[p+width])/4;
+      const detail=Math.max(-16,Math.min(16,(luminance[p]-mean)*0.85));
+      data[i]+=detail;data[i+1]+=detail;data[i+2]+=detail;
+    }
+    buffer.putImageData(pixels,0,0);
+    if(pixelPoses.size>=PIXEL_POSE_LIMIT)pixelPoses.delete(pixelPoses.keys().next().value);
+    pixelPoses.set(key,pose);return pose;
   }
   function ensureScratch(w,h){
     if(!scratch){scratch=root.document.createElement('canvas');scratch.width=w;scratch.height=h;scratchContext=scratch.getContext('2d');}
@@ -610,8 +746,9 @@
     scratchContext.imageSmoothingEnabled=true;scratchContext.imageSmoothingQuality='high';
   }
   function drawDoors(){
+    const doors=domCache?.doors;
     for(const [id,door] of Object.entries(ROOM_DOORS)){
-      const spot=W.SPOTS[id],group=host.querySelector('#office-'+id+'-door');if(!group)continue;
+      const spot=W.SPOTS[id],cached=doors?.[id],group=cached?.group||host.querySelector('#office-'+id+'-door');if(!group)continue;
       let open=0;
       for(const a of actors.values()){
         const r=a.routine;if(r.floor!==visibleFloor||r.activity!==id)continue;
@@ -619,13 +756,18 @@
         else if(r.phase===spot.entering||r.phase===spot.exiting)open=1;
         else if(r.phase===spot.closing||r.phase===spot.closingExit)open=Math.max(open,Math.max(0,1-r.elapsed/500));
       }
-      group.setAttribute('visibility',open>0?'visible':'hidden');
-      const scale=1-open*.82;
-      group.querySelector('.office-door-leaf').setAttribute('transform',`matrix(${scale} 0 0 1 ${door.x*(1-scale)} 0)`);
+      const qOpen=Math.round(open*1000)/1000;
+      if(cached&&cached.open===qOpen)continue;
+      if(cached)cached.open=qOpen;
+      group.setAttribute('visibility',qOpen>0?'visible':'hidden');
+      const scale=1-qOpen*.82;
+      (cached?.leaf||group.querySelector('.office-door-leaf')).setAttribute('transform',`matrix(${scale} 0 0 1 ${door.x*(1-scale)} 0)`);
     }
   }
   function draw(){
-    if(!ctx||!host?.isConnected)return;ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,1536,1024);if(!projection){updateStatus();root.OfficeSocial?.refresh();}drawDoors();
+    if(!ctx||!host?.isConnected)return;
+    if((root.devicePixelRatio||1)!==bufferDpr)fitBuffer(ctx.canvas);
+    ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,1536,1024);if(!projection){updateStatus();root.OfficeSocial?.refresh();}drawDoors();
     const indoor=new Set(['closingMensRoom','usingMensRoom','openingMensExit','closingWomensRoom','usingWomensRoom','openingWomensExit']);
     const elevatorHidden=new Set(['boardingWorkElevator','arrivingWorkElevator','boardingDiningElevator','arrivingDiningElevator','boardingReturnElevator','arrivingReturnElevator']);
     const visible=[...actors.values()].filter(a=>a.routine.floor===visibleFloor&&ready(a)&&!(a.routine.entryWait>0)&&!indoor.has(a.routine.phase)&&!elevatorHidden.has(a.routine.phase)&&(a.member.ref==='player'||a.routine.seatKey||a.routine.phase==='leaving')).sort((a,b)=>a.routine.position[1]-b.routine.position[1]);
@@ -634,11 +776,18 @@
     // Meals belong to the table layer, independent of sprite facing, breathing,
     // selection glow, crop bounds and the diner leaning forward to take a bite.
     for(const a of visible)if(a.routine.phase==='eating')drawDiningMeal(ctx,a.routine.diningSeat);
+    const pixelStyle=host.dataset.visualStyle==='pixel';
     for(const a of visible){
-      const s=a.routine.snapshot(),f=a.source.frames[stateFrame(a,s)],scale=f.height/f.sh,[x,y]=s.position;
+      const s=a.routine.snapshot(),index=stateFrame(a,s),original=a.source.frames[index];
+      const look=pixelStyle&&voxelLook(a),voxelImage=look&&imageEntry(look.atlas.src).image;
+      const voxelReady=voxelImage?.complete&&voxelImage.naturalWidth>0;
+      const f=voxelReady?voxelFrame(look,index,original.height):original,scale=f.height/f.sh,[x,y]=s.position;
       const dw=f.sw*scale,dx=x-f.anchorX*scale,dy=y-f.height-2,bw=dw+PAD*2,bh=f.height+8;
-      ensureScratch(Math.ceil(bw*ratio),Math.ceil(bh*ratio));
-      const ac=scratchContext;ac.setTransform(ratio,0,0,ratio,-(dx-PAD)*ratio,-dy*ratio);ac.clearRect(dx-PAD,dy,bw,bh);
+      const left=Math.floor((dx-PAD)*ratio),top=Math.floor(dy*ratio);
+      const w=Math.ceil((dx-PAD+bw)*ratio)-left,h=Math.ceil((dy+bh)*ratio)-top;
+      ensureScratch(w,h);
+      const ac=scratchContext;ac.setTransform(1,0,0,1,0,0);ac.clearRect(0,0,w,h);
+      ac.setTransform(ratio,0,0,ratio,-left,-top);
       ac.fillStyle='rgba(39,49,40,.19)';ac.beginPath();ac.ellipse(x,y-1,['working','eating'].includes(s.phase)?12:13,5,0,0,Math.PI*2);ac.fill();
       const breath=['working','eating'].includes(s.phase)?Math.sin(s.time/850)*.45:0;
       const session=interactionSession,intimate=session?.state==='talking'&&session.result?.emote&&session.elapsed>=2300&&(a.member.ref==='player'||a.member.ref===session.ref);
@@ -650,11 +799,18 @@
         ac.translate(x,y-18);ac.rotate(side*diningMotion(s).lean);ac.translate(-x,-y+18);
         if(face===0){ac.translate(x*2,0);ac.scale(-1,1);}
       }
-      ac.drawImage(images.get(a.source.src).image,f.sx,f.sy,f.sw,f.sh,dx,dy+2+breath,dw,f.height);
+      if(pixelStyle){
+        const pose=pixelPose(voxelReady?look.atlas:a.source,f,Math.max(1,Math.round(dw*ratio)),Math.max(1,Math.round(f.height*ratio)));
+        const px=Math.round(dx*ratio)/ratio;
+        if(f.flip){ac.translate(2*px+pose.width/ratio,0);ac.scale(-1,1);}
+        ac.drawImage(pose,px,Math.round((dy+2+breath)*ratio)/ratio,pose.width/ratio,pose.height/ratio);
+      }else{
+        ac.drawImage(images.get(a.source.src).image,f.sx,f.sy,f.sw,f.sh,dx,dy+2+breath,dw,f.height);
+      }
       ac.restore();
       if(a.member.ref===selected){const pulse=1+Math.sin(performance.now()/320)*.07;ac.strokeStyle='rgba(181,151,85,.95)';ac.lineWidth=2;ac.beginPath();ac.ellipse(x,y-1,16*pulse,7*pulse,0,0,Math.PI*2);ac.stroke();ac.strokeStyle='rgba(251,247,232,.8)';ac.lineWidth=1;ac.beginPath();ac.ellipse(x,y-1,19*pulse,8.6*pulse,0,0,Math.PI*2);ac.stroke();}
-      occlude(a,s,ac);
-      ctx.drawImage(scratch,0,0,bw*ratio,bh*ratio,dx-PAD,dy,bw,bh);
+      applyOcclude(occludePolys(a,s),ac);
+      ctx.drawImage(scratch,0,0,w,h,left/ratio,top/ratio,w/ratio,h/ratio);
       if(s.phase==='eating')drawDiningChopsticks(ctx,a.routine.diningSeat,s);
       const hit=hits.get(a.member.ref);hit.style.left=x/1536*100+'%';hit.style.top=(y-f.height/2)/1024*100+'%';hit.style.width=Math.max(34,dw+12)/1536*100+'%';hit.style.height=(f.height+12)/1024*100+'%';hit.title=a.member.name;hit.setAttribute('aria-label',hit.title);hit.classList.toggle('is-selected',a.member.ref===selected);
       if(hit.dataset.label!==hit.title){hit.dataset.label=hit.title;hit.innerHTML='<span>'+E(a.member.name)+'</span>';}
@@ -1023,5 +1179,5 @@
   function advance(ms,ref='player'){const a=actors.get(ref);if(!a)return;for(let n=0;n<ms;n+=100)a.routine.tick(Math.min(100,ms-n));if(recordArrival(a)&&!root.officePreview)root.persistCareer?.();draw();return a.routine.snapshot();}
   root.OfficeActor={markup,controls,mount,stop,action,select,cancelFollow,supports,ensure,advance,interaction,beginInteraction,cancelInteraction,effects:()=>effects.map(e=>({...e})),ambient:()=>[...ambientSessions.values()].map(amb=>({a:amb.a,b:amb.b,kind:amb.kind,state:amb.session.state})),selection:()=>({ref:selected,following}),snapshot:(ref='player')=>actors.get(ref)?.routine.snapshot(),snapshots:()=>[...actors.values()].map(a=>({ref:a.member.ref,name:a.member.name,source:a.source.src,ready:ready(a),...a.routine.snapshot()})),previewTest:{prepare:previewPrepare,pair:previewPair,queue:previewQueueConflict,complaint:previewQueueComplaint,mumble:previewMumble,command:previewCommand,player:previewPlayerInteraction,status:previewStatus,scripts:()=>({chat:AMBIENT_LINES.chat.length,guide:AMBIENT_LINES.guide.length,drink:AMBIENT_LINES.drink.length,argue:AMBIENT_ARGUE.length,fight:AMBIENT_DRAMA.fight.lines.length,romance:AMBIENT_DRAMA.romance.lines.length,affair:AMBIENT_DRAMA.affair.lines.length,hallway:HALLWAY_LINES.length})},map:MAP};
   root.OfficeAmbientRules={choose:chooseAmbient,settle:settleAmbient,pair:pairRec,shift:shiftAffinity,thaw,temper:(c,m)=>temperOfMember(m,c),lines:AMBIENT_LINES,argue:AMBIENT_ARGUE,drama:AMBIENT_DRAMA,hallway:HALLWAY_LINES,queue:QUEUE_FIGHT,mumbles:WORK_MUMBLES};
-  Object.assign(root.OfficeActor,{movePlayerTo,mountProjection,resumeWorld,checkpointJourneys,entries:()=>[...actors.values()]});
+  Object.assign(root.OfficeActor,{movePlayerTo,mountProjection,resumeWorld,checkpointJourneys,refreshStyle,entries:()=>[...actors.values()]});
 })(window);

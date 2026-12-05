@@ -2,6 +2,31 @@
   'use strict';
   const O=root.Office,E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let owner,v,members=[];
+  const styleKey='pm-office-visual-style-v1';
+  let visualStyle='original';
+  try{if(['pixel','voxel'].includes(root.localStorage.getItem(styleKey)))visualStyle='pixel';}catch{}
+  function artForStyle(src){
+    return visualStyle==='pixel'&&src?'assets/office/pixel/'+src.split('/').pop():src;
+  }
+  function styleControls(){
+    return '<div class="office-style-switch" role="group" aria-label="楼层画风">'+
+      [['original','原画'],['pixel','像素']].map(([style,label])=>
+        B('visual-style',label,`data-style="${style}" aria-pressed="${visualStyle===style}"`)).join('')+'</div>';
+  }
+  function changeStyle(style){
+    if(!['original','pixel'].includes(style)||style===visualStyle)return;
+    visualStyle=style;
+    try{root.localStorage.setItem(styleKey,style);}catch{}
+    const shell=root.document.querySelector('.office-page');
+    shell.dataset.visualStyle=style;
+    const art=artForStyle(O.FLOOR_INFO[v.floor].art);
+    shell.querySelector('.office-background').src=art;
+    for(const leaf of shell.querySelectorAll('.office-door-leaf image'))leaf.setAttribute('href',art);
+    for(const button of shell.querySelectorAll('[data-office="visual-style"]'))
+      button.setAttribute('aria-pressed',String(button.dataset.style===style));
+    root.OfficeActor?.refreshStyle();
+    root.OfficeDecor?.refreshStyle();
+  }
   const foldStorageKey='pm-office-folded-v1';
   let foldResizeObserver;
   let folded={life:true};
@@ -73,7 +98,7 @@
     const assigned=c.office.assignments,count=isOffice?O.DESKS.filter(d=>assigned[O.key(v.floor,d.id)]).length:0,waiting=members.filter(m=>!O.locate(c,m.ref)).length;
     const chosen=members.find(m=>m.ref===v.person),occupant=members.find(m=>m.ref===assigned[O.key(v.floor,v.selected)]);
     const markers=isOffice?O.DESKS.map(d=>{const m=members.find(m=>m.ref===assigned[O.key(v.floor,d.id)]);return B('seat',`${m?(root.OfficeActor?.supports(m)?'<span class="office-player-desk-anchor">◇</span>':face(m)):'<span class="office-seat-plus">+</span>'}<span class="office-seat-label">${E(m?m.name:d.id)}</span>`,`data-desk="${d.id}" data-ref="${E(m?.ref||'')}" style="left:${d.x}%;top:${d.y}%" aria-label="${v.floor}楼 ${d.id} ${E(m?m.name:'空工位')}" aria-pressed="${v.selected===d.id}" title="${d.id} · ${E(m?m.name:c.office.seating?.reserved.includes(O.key(v.floor,d.id))?'团队预留工位':'空工位，点击安排')}"`,`office-seat ${m?'occupied '+m.kind:'vacant'+(c.office.seating?.reserved.includes(O.key(v.floor,d.id))?' team-reserved':'')} ${v.selected===d.id?'selected':''}`);}).join(''):'';
-    return `<section aria-label="办公楼层" class="office-page ${v.panel?'panel-open':''} ${isOffice?'':'public-floor'} ${info.type}-floor"><div class="office-workspace"><section class="office-map-panel" aria-label="办公室轴测图"><div class="office-toolbar"><div class="office-floor-tabs" aria-label="切换楼层">${O.FLOORS.map(f=>B('floor',`${f}F`,`data-floor="${f}" aria-pressed="${v.floor===f}"`,v.floor===f?'active':'')).join('')}</div><span class="office-floor-name">${E(info.name)}</span>${isOffice?B('labels',v.labels?'隐藏姓名':'显示姓名',`aria-pressed="${v.labels}"`,'office-soft'):''}${isOffice?B('clear-floor','清空本层',`title="清空 ${v.floor}F 的全部座位安排" ${count?'':'disabled'}`,'office-clear'):''}</div>${root.LeagueMatchdayUI?.office(c)||''}<div class="office-viewport" id="office-viewport" tabindex="0" aria-label="办公地图：单击可达地面让角色走过去，拖动查看地图，双击定位自己；滚轮和加减键缩放，Home 恢复全图"><div class="office-canvas ${v.labels?'':'hide-labels'}" style="width:${v.zoom*100}%"><img class="office-background" src="${info.art}" alt="${E(info.alt||'正交轴测办公楼层：开放工位、玻璃会议室、茶水区、休息区，后方有电梯、楼梯间及男女洗手间')}" draggable="false">${root.OfficeActor?.markup()||''}${markers}${B('elevator','⇅ <span>电梯厅</span>',`style="left:53%;top:20%" aria-label="乘电梯前往下一层"`,'office-elevator')}${B('stairs','↟ <span>楼梯间</span>',`style="left:72%;top:18%" aria-label="走楼梯前往下一层"`,'office-elevator office-stairs')}</div></div><footer class="office-map-footer"><svg class="office-edge-flow" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect class="office-edge-trail" width="100%" height="100%" rx="15" pathLength="1000"/><rect class="office-edge-spark" width="100%" height="100%" rx="15" pathLength="1000"/></svg>${root.RevenueUI?.ticker(c)||'<span class="office-legend"><i></i>空闲<i class="taken"></i>已入座<i class="mine"></i>我的工位</span>'}<div class="office-map-tools">${B('zoom-out','−','aria-label="缩小地图"')}<output>${Math.round(v.zoom*100)}%</output>${B('zoom-in','+','aria-label="放大地图"')}${B('fit','全图')}</div></footer>${root.OfficeActor?.controls()||''}</section>${v.panel?`<aside class="office-people-panel" aria-label="安排座位窗口"><div class="office-panel-title"><span>安排工位</span><small>${members.length} 位成员</small>${B('close-panel','×','aria-label="关闭安排座位窗口"','office-close')}</div><section class="office-selection" aria-live="polite"><span>${v.selected?`${v.floor}F / ${E(v.selected)} 工位`:chosen?'已选择成员':'从一个工位开始'}</span><h2>${E(occupant?occupant.name:chosen?chosen.name:v.selected?'空闲，等待伙伴入座':'让团队在这里相聚')}</h2><p>${occupant?E(occupant.role)+' · 点击其他空位即可移动':chosen?'点击地图中的空工位，安排到这里。':'选择下方成员，或先点击地图上的空工位。'}</p>${occupant?B('remove','移出这个工位','','office-remove'):''}${chosen||v.selected?B('cancel','取消选择','','office-cancel'):''}</section><label class="office-search"><span>⌕</span><input id="office-search" type="search" value="${E(v.query)}" placeholder="搜索姓名、部门或岗位" aria-label="搜索办公成员"></label><div class="office-filters">${[['all','全部'],['intern','实习生'],['colleague','同事'],['waiting','待安排']].map(([id,label])=>B('filter',label,`data-filter="${id}" aria-pressed="${v.filter===id}"`,v.filter===id?'active':'')).join('')}</div><div class="office-roster" id="office-roster">${list(c)}</div><div class="office-panel-bottom">${B('auto','将待安排成员依次入座',waiting&&count<O.DESKS.length?'':'disabled','office-primary')}<small>填入本层空位 · 工位安排随游戏存档保存</small></div></aside>`:''}</div></section>`;
+    return `<section aria-label="办公楼层" data-visual-style="${visualStyle}" class="office-page ${v.panel?'panel-open':''} ${isOffice?'':'public-floor'} ${info.type}-floor"><div class="office-workspace"><section class="office-map-panel" aria-label="办公室轴测图"><div class="office-toolbar"><div class="office-floor-tabs" aria-label="切换楼层">${O.FLOORS.map(f=>B('floor',`${f}F`,`data-floor="${f}" aria-pressed="${v.floor===f}"`,v.floor===f?'active':'')).join('')}</div><span class="office-floor-name">${E(info.name)}</span>${styleControls()}${isOffice?B('labels',v.labels?'隐藏姓名':'显示姓名',`aria-pressed="${v.labels}"`,'office-soft'):''}${isOffice?B('clear-floor','清空本层',`title="清空 ${v.floor}F 的全部座位安排" ${count?'':'disabled'}`,'office-clear'):''}</div>${root.LeagueMatchdayUI?.office(c)||''}<div class="office-viewport" id="office-viewport" tabindex="0" aria-label="办公地图：单击可达地面让角色走过去，拖动查看地图，双击定位自己；滚轮和加减键缩放，Home 恢复全图"><div class="office-canvas ${v.labels?'':'hide-labels'}" style="width:${v.zoom*100}%"><img class="office-background" src="${artForStyle(info.art)}" alt="${E(info.alt||'正交轴测办公楼层：开放工位、玻璃会议室、茶水区、休息区，后方有电梯、楼梯间及男女洗手间')}" draggable="false">${root.OfficeActor?.markup(artForStyle(info.art))||''}${markers}${B('elevator','⇅ <span>电梯厅</span>',`style="left:53%;top:20%" aria-label="乘电梯前往下一层"`,'office-elevator')}${B('stairs','↟ <span>楼梯间</span>',`style="left:72%;top:18%" aria-label="走楼梯前往下一层"`,'office-elevator office-stairs')}</div></div><footer class="office-map-footer"><svg class="office-edge-flow" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect class="office-edge-trail" width="100%" height="100%" rx="15" pathLength="1000"/><rect class="office-edge-spark" width="100%" height="100%" rx="15" pathLength="1000"/></svg>${root.RevenueUI?.ticker(c)||'<span class="office-legend"><i></i>空闲<i class="taken"></i>已入座<i class="mine"></i>我的工位</span>'}<div class="office-map-tools">${B('zoom-out','−','aria-label="缩小地图"')}<output>${Math.round(v.zoom*100)}%</output>${B('zoom-in','+','aria-label="放大地图"')}${B('fit','全图')}</div></footer>${root.OfficeActor?.controls()||''}</section>${v.panel?`<aside class="office-people-panel" aria-label="安排座位窗口"><div class="office-panel-title"><span>安排工位</span><small>${members.length} 位成员</small>${B('close-panel','×','aria-label="关闭安排座位窗口"','office-close')}</div><section class="office-selection" aria-live="polite"><span>${v.selected?`${v.floor}F / ${E(v.selected)} 工位`:chosen?'已选择成员':'从一个工位开始'}</span><h2>${E(occupant?occupant.name:chosen?chosen.name:v.selected?'空闲，等待伙伴入座':'让团队在这里相聚')}</h2><p>${occupant?E(occupant.role)+' · 点击其他空位即可移动':chosen?'点击地图中的空工位，安排到这里。':'选择下方成员，或先点击地图上的空工位。'}</p>${occupant?B('remove','移出这个工位','','office-remove'):''}${chosen||v.selected?B('cancel','取消选择','','office-cancel'):''}</section><label class="office-search"><span>⌕</span><input id="office-search" type="search" value="${E(v.query)}" placeholder="搜索姓名、部门或岗位" aria-label="搜索办公成员"></label><div class="office-filters">${[['all','全部'],['intern','实习生'],['colleague','同事'],['waiting','待安排']].map(([id,label])=>B('filter',label,`data-filter="${id}" aria-pressed="${v.filter===id}"`,v.filter===id?'active':'')).join('')}</div><div class="office-roster" id="office-roster">${list(c)}</div><div class="office-panel-bottom">${B('auto','将待安排成员依次入座',waiting&&count<O.DESKS.length?'':'disabled','office-primary')}<small>填入本层空位 · 工位安排随游戏存档保存</small></div></aside>`:''}</div></section>`;
   }
   function redraw(){const p=root.document.getElementById('office-viewport');if(p){v.scrollX=p.scrollLeft;v.scrollY=p.scrollTop;}root.render();}
   function commit(){root.persistCareer?.();redraw();}
@@ -81,6 +106,7 @@
     const c=root.state.career;view(c);O.ensure(c,root.people);
     try{
       if(a==='renderer'){v.renderer='2d';return;}
+      if(a==='visual-style'){changeStyle(d.style);return;}
       if(a.startsWith('decor-')){root.OfficeDecor?.action(a.slice(6),d);return;}
       if(!['zoom-in','zoom-out','fit','labels'].includes(a)&&root.OfficeDecor?.isOpen())root.OfficeDecor.close();
       if(a==='actor-select'){if(root.Office3DGame?.current?.public){root.Office3DGame.track(d.ref);const s=root.Office3DGame.world.status(d.ref);if(s)root.toast?.(`${s.name} · ${s.floor}F · ${s.status}`);return;}if(root.OfficeActor?.devPick?.(d.ref))return;v.panel=false;v.selected=v.person=null;root.document.querySelector('.office-people-panel')?.remove();root.OfficeActor?.select(d.ref);root.OfficeSocial?.quick(d.ref);return;}
@@ -213,5 +239,5 @@
       const output=shell.querySelector('.office-map-tools output');if(output)output.textContent=Math.round(zoom*100)+'%';
     },{passive:false});
   }
-  root.OfficeUI={page,mount,action,showFloor,mountFolding,rememberViewport(){const el=root.document.querySelector('#office-viewport');if(v&&el){v.scrollX=el.scrollLeft;v.scrollY=el.scrollTop;}}};
+  root.OfficeUI={page,mount,action,showFloor,mountFolding,artForStyle,rememberViewport(){const el=root.document.querySelector('#office-viewport');if(v&&el){v.scrollX=el.scrollLeft;v.scrollY=el.scrollTop;}}};
 })(window);

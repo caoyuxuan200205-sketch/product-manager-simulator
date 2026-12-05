@@ -126,6 +126,10 @@ function handle(req, res, root) {
 let server = null;
 let currentUrl = null;
 
+// 固定端口，保证每次启动的 origin 一致，localStorage 存档才不会丢。
+// 端口被占用时退回随机端口，此时本次会话的存档空间会与往常不同。
+const PREFERRED_PORT = 18765;
+
 function createWindow(url) {
   const win = new BrowserWindow({
     width: 1280,
@@ -150,10 +154,18 @@ function createWindow(url) {
 function start() {
   const root = resourceRoot();
   server = http.createServer((req, res) => handle(req, res, root));
-  server.listen(0, '127.0.0.1', () => {
+  const onListening = () => {
     currentUrl = `http://127.0.0.1:${server.address().port}/dist/index.html`;
     createWindow(currentUrl);
+  };
+  server.once('error', (err) => {
+    if (err.code === 'EADDRINUSE') {
+      server.listen(0, '127.0.0.1', onListening);
+      return;
+    }
+    throw err;
   });
+  server.listen(PREFERRED_PORT, '127.0.0.1', onListening);
 }
 
 app.whenReady().then(start);

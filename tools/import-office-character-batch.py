@@ -105,6 +105,59 @@ CHARACTERS = (
     (145, "潘逸辰", "pan-yichen", "PanYichenSprite"),
     (146, "蔡明轩", "cai-mingxuan", "CaiMingxuanSprite"),
     (147, "彭博文", "peng-bowen", "PengBowenSprite"),
+    (50, "白承安", "bai-chengan", "BaiChenganSprite"),
+    (30, "白念安", "bai-nianan", "BaiNiananSprite"),
+    (77, "陈嘉树", "chen-jiashu", "ChenJiashuSprite"),
+    (68, "程晚舟", "cheng-wanzhou", "ChengWanzhouSprite"),
+    (44, "程远航", "cheng-yuanhang", "ChengYuanhangSprite"),
+    (62, "楚清漪", "chu-qingyi", "ChuQingyiSprite"),
+    (23, "邓星然", "deng-xingran", "DengXingranSprite"),
+    (42, "杜亦辰", "du-yichen", "DuYichenSprite"),
+    (71, "方予微", "fang-yuwei", "FangYuweiSprite"),
+    (74, "傅廷琛", "fu-tingchen", "FuTingchenSprite"),
+    (22, "顾晚宁", "gu-wanning", "GuWanningSprite"),
+    (21, "韩书瑶", "han-shuyao", "HanShuyaoSprite"),
+    (64, "何沐晴", "he-muqing", "HeMuqingSprite"),
+    (49, "纪寒声", "ji-hansheng", "JiHanshengSprite"),
+    (73, "江映舟", "jiang-yingzhou", "JiangYingzhouSprite"),
+    (24, "姜雪迎", "jiang-xueying", "JiangXueyingSprite"),
+    (75, "柯振羽", "ke-zhenyu", "KeZhenyuSprite"),
+    (72, "黎若谷", "li-ruogu", "LiRuoguSprite"),
+    (52, "陆思齐", "lu-siqi", "LuSiqiSprite"),
+    (63, "陆知微", "lu-zhiwei", "LuZhiweiSprite"),
+    (61, "孟瑶", "meng-yao", "MengYaoSprite"),
+    (67, "裴念慈", "pei-nianci", "PeiNianciSprite"),
+    (45, "裴知言", "pei-zhiyan", "PeiZhiyanSprite"),
+    (34, "任欣然", "ren-xinran", "RenXinranSprite"),
+    (27, "苏慕橙", "su-mucheng", "SuMuchengSprite"),
+    (43, "唐以恒", "tang-yiheng", "TangYihengSprite"),
+    (33, "唐芷若", "tang-zhiruo", "TangZhiruoSprite"),
+    (65, "温寻夏", "wen-xunxia", "WenXunxiaSprite"),
+    (66, "夏芷晴", "xia-zhiqing", "XiaZhiqingSprite"),
+    (70, "萧宛如", "xiao-wanru", "XiaoWanruSprite"),
+    (76, "杨景澄", "yang-jingcheng", "YangJingchengSprite"),
+    (48, "叶凌舟", "ye-lingzhou", "YeLingzhouSprite"),
+    (29, "叶清欢", "ye-qinghuan", "YeQinghuanSprite"),
+    (47, "钟离澈", "zhong-liche", "ZhongLicheSprite"),
+    (69, "钟灵儿", "zhong-linger", "ZhongLingerSprite"),
+    (60, "周语蝶", "zhou-yudie", "ZhouYudieSprite"),
+    (20, "唐诗韵", "tang-shiyun", "TangShiyunSprite"),
+    (78, "邵安安", "shao-anan", "ShaoAnanSprite"),
+    (79, "秦以歌", "qin-yige", "QinYigeSprite"),
+    (80, "梁秋月", "liang-qiuyue", "LiangQiuyueSprite"),
+    (81, "杜清芷", "du-qingzhi", "DuQingzhiSprite"),
+    (82, "黎初雪", "li-chuxue", "LiChuxueSprite"),
+    (83, "阮静柔", "ruan-jingrou", "RuanJingrouSprite"),
+    (84, "刘瑞泽", "liu-ruize", "LiuRuizeSprite"),
+    (86, "孙博文", "sun-bowen", "SunBowenSprite"),
+    (87, "吴思成", "wu-sicheng", "WuSichengSprite"),
+    (88, "郑宇宁", "zheng-yuning", "ZhengYuningSprite"),
+    (150, "俞思涵", "yu-sihan", "YuSihanSprite"),
+    (151, "蒋依宁", "jiang-yining", "JiangYiningSprite"),
+    (152, "范语桐", "fan-yutong", "FanYutongSprite"),
+    (153, "崔若汐", "cui-ruoxi", "CuiRuoxiSprite"),
+    (154, "乔晚晴", "qiao-wanqing", "QiaoWanqingSprite"),
+    (155, "尹若岚", "yin-ruolan", "YinRuolanSprite"),
 )
 
 ANIMATIONS = {
@@ -278,22 +331,50 @@ def register_runtime() -> None:
         catalog_path.write_text(catalog, encoding="utf-8")
     registered_slugs = re.findall(r"\[\d+,'([^']+)',root\.[A-Za-z0-9_]+\]", catalog)
 
+    entry_path = DIST / "game-entry.json"
+    entry = json.loads(entry_path.read_text(encoding="utf-8"))
+    entry["scripts"] = [
+        "office-characters.js?v=1.18.0" if script.startswith("office-characters.js?") else script
+        for script in entry["scripts"]
+    ]
+    catalog_index = next(
+        (index for index, script in enumerate(entry["scripts"]) if script.startswith("office-characters.js?")),
+        None,
+    )
+    if catalog_index is None:
+        raise ValueError("office character catalog missing from game-entry.json")
+    sprite_scripts = [f"assets/office/{slug}/sprite-data.js?v=2.1.0" for slug in registered_slugs]
+    existing_scripts = set(entry["scripts"])
+    missing_scripts = [script for script in sprite_scripts if script not in existing_scripts]
+    entry["scripts"][catalog_index:catalog_index] = missing_scripts
+    entry_path.write_text(json.dumps(entry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("registered scripts in dist/game-entry.json")
+
     page_marker_old = '<script src="assets/office/ye-huaian/sprite-data.js?v=2.0.0"></script>'
     page_marker_new = '<script src="assets/office/ye-huaian/sprite-data.js?v=2.1.0"></script>'
-    for filename in ("index.html", "office-mvp.html"):
-        path = DIST / filename
-        html = path.read_text(encoding="utf-8")
-        page_marker = page_marker_new if page_marker_new in html else page_marker_old
-        if page_marker not in html:
-            raise ValueError(f"script insertion marker missing from {filename}")
-        for slug in registered_slugs:
-            script = f'<script src="assets/office/{slug}/sprite-data.js?v=2.1.0"></script>'
-            if f'assets/office/{slug}/sprite-data.js?' not in html:
-                html = html.replace(page_marker, page_marker + script, 1)
-        html = html.replace("sprite-data.js?v=2.0.0", "sprite-data.js?v=2.1.0")
-        html = html.replace("office-characters.js?v=1.14.0", "office-characters.js?v=1.15.0")
-        path.write_text(html, encoding="utf-8")
-        print(f"registered scripts in dist/{filename}")
+    path = DIST / "office-mvp.html"
+    html = path.read_text(encoding="utf-8")
+    page_marker = page_marker_new if page_marker_new in html else page_marker_old
+    if page_marker not in html:
+        raise ValueError("script insertion marker missing from office-mvp.html")
+    for slug in registered_slugs:
+        script = f'<script src="assets/office/{slug}/sprite-data.js?v=2.1.0"></script>'
+        if f'assets/office/{slug}/sprite-data.js?' not in html:
+            html = html.replace(page_marker, page_marker + script, 1)
+    html = html.replace("sprite-data.js?v=2.0.0", "sprite-data.js?v=2.1.0")
+    html = html.replace("office-characters.js?v=1.14.0", "office-characters.js?v=1.16.0")
+    html = html.replace("office-characters.js?v=1.15.0", "office-characters.js?v=1.16.0")
+    html = html.replace("office-characters.js?v=1.16.0", "office-characters.js?v=1.17.0")
+    html = html.replace("office-characters.js?v=1.17.0", "office-characters.js?v=1.18.0")
+    path.write_text(html, encoding="utf-8")
+    print("registered scripts in dist/office-mvp.html")
+
+    test_page = DIST / "office-character-test.html"
+    test_html = test_page.read_text(encoding="utf-8")
+    test_html = test_html.replace("office-characters.js?v=1.15.0", "office-characters.js?v=1.17.0")
+    test_html = test_html.replace("office-characters.js?v=1.16.0", "office-characters.js?v=1.17.0")
+    test_html = test_html.replace("office-characters.js?v=1.17.0", "office-characters.js?v=1.18.0")
+    test_page.write_text(test_html, encoding="utf-8")
 
 
 if __name__ == "__main__":

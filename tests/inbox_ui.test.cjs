@@ -8,7 +8,7 @@ global.window = global;
 global.addEventListener = () => {};
 global.document = { addEventListener() {}, getElementById() { return null; } };
 const Pool = require('../dist/internPool.js');
-require('../dist/project.js'); require('../dist/mindset.js'); require('../dist/spine.js');
+require('../dist/office-messages.js'); require('../dist/meeting-ui.js'); require('../dist/project.js'); require('../dist/mindset.js'); require('../dist/spine.js');
 const Career = require('../dist/career.js'); global.Career = Career;
 
 global.esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -19,6 +19,7 @@ function boot() {
   const people = Pool.buildTalentPool();
   const c = Career.init(people);
   c.cash = 999999;
+  for(const m of c.spine.messages)m.officeNotice={day:c.day,minute:540,shown:true};
   global.people = people;
   global.state = { career: c };
   return { people, c };
@@ -40,7 +41,7 @@ test('收件箱：显示发件人身份与标题（HR + 上级）', () => {
   const html = messagesPage();
   assert.match(html, /ibx-av hr/, 'HR 头像类');
   assert.match(html, /ibx-av boss/, '上级头像类');
-  assert.match(html, /入职指引/, 'HR 消息标题进列表');
+  assert.match(html, /入职会议邀请/, 'HR 会议邀请进列表');
   assert.match(html, /目标对齐/, '上级消息标题进列表');
   assert.match(html, /林悦/, 'HR 姓名');
   assert.match(html, /周砚/, '上级姓名');
@@ -66,7 +67,7 @@ test('收件箱：筛选 = 未读 / HR 生效', () => {
   global.state.msgFilter = 'all';
 });
 
-test('收件箱：decision 消息在阅读面板渲染选项按钮', () => {
+test('历史消息：decision 留下继续沟通入口，不直接结算选项', () => {
   const { people, c } = boot();
   const p = people.find(x => x.archetypeId === 'sincere_beginner');
   p.revealed = true; p.state = '已面试'; p.offerRoll = 0.05;
@@ -75,10 +76,11 @@ test('收件箱：decision 消息在阅读面板渲染选项按钮', () => {
   assert.equal(p.state, '已入职');
   Spine.onMemberLeft(c, p);
   const msg = c.spine.messages.find(m => m.kind === 'decision' && m.resolved === null);
+  msg.officeNotice={day:c.day,minute:540,shown:true};
   global.state.msgId = msg.id;
   const html = messagesPage();
-  assert.match(html, /class="spine-opts"/, '渲染选项区');
-  assert.equal(count(html, 'data-action="spine-decision"'), msg.options.length, '每个选项一个按钮');
+  assert.match(html, /data-meeting="open"/, '历史记录提供回到现场继续沟通的入口');
+  assert.equal(count(html, 'data-action="spine-decision"'), 0, '历史记录不直接结算事件');
   assert.match(html, /class="ibx-tag dec">必须回复/, '列表出现红色「必须回复」标签');
   assert.match(html, /class="ibx-row[^"']* urgent/, '待回复消息行使用紧急样式');
   assert.match(html, /class="panel ibx-read urgent"/, '阅读面板使用紧急样式');
@@ -91,7 +93,7 @@ test('收件箱：待验收消息提供项目直达按钮，旧存档消息也�
   const pr=c.projects.find(p=>p.kind==='main'),task=pr.tasks[0];
   task.status='待验收';
   Spine.onTaskReview(c,pr,task);
-  const msg=c.spine.messages.at(-1);global.state.msgId=msg.id;
+  const msg=c.spine.messages.at(-1);msg.officeNotice={day:c.day,minute:540,shown:true};global.state.msgId=msg.id;
   let html=messagesPage();
   assert.match(html,/class="ibx-project-jump"/);
   assert.match(html,/data-action="message-open-project"/);
@@ -101,4 +103,19 @@ test('收件箱：待验收消息提供项目直达按钮，旧存档消息也�
   delete msg.projectTarget;
   html=messagesPage();
   assert.match(html,/data-action="message-open-project"/,'旧消息缺少定位字段时仍按正文回溯对应待验收任务');
+});
+
+
+test('历史消息不暴露未送达的内容，点击记录不自动进入事件弹窗', () => {
+ const { c }=boot();
+ const id=++c.spine.msgSeq;
+ c.spine.messages.push({id,day:c.day,from:'boss',kind:'decision',read:false,resolved:null,subject:'尚未送达',text:'未来的选择',options:[{label:'确认'}],officeNotice:{day:c.day,minute:900,shown:false}});
+ global.state.msgId=id;
+ assert.equal(messagesPage().includes('尚未送达'),false);
+ c.spine.messages.at(-1).officeNotice.shown=true;
+ assert.match(messagesPage(),/尚未送达/);
+ let modalCalls=0;global.modal=()=>modalCalls++;global.persistCareer=()=>{};global.render=()=>{};
+ handleCareerAction('msg-open',{id},null);
+ assert.equal(modalCalls,0);
+ assert.equal(c.spine.messages.at(-1).resolved,null);
 });

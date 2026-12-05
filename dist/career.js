@@ -64,6 +64,44 @@
     social:{name:'小红书直招',ap:3,delay:2,count:6,pay:.85,cooldown:2},
     peer:{name:'同事推荐',ap:2,delay:1,count:2,pay:1,cooldown:3}
   };
+  // Basis points in white, red, purple, gold order.
+  const RECRUIT_RARITIES=['white','red','purple','gold'];
+  const RECRUIT_ODDS=[
+    {min:800,hr:[600,4350,2800,2250],social:[1200,5000,2300,1500],peer:[200,1550,3000,5250]},
+    {min:300,hr:[1000,5250,2400,1350],social:[1700,5700,1700,900],peer:[400,3000,3000,3600]},
+    {min:100,hr:[1600,6150,1800,450],social:[2300,6200,1200,300],peer:[700,5100,3000,1200]},
+    {min:30,hr:[2200,7650,0,150],social:[3200,6710,0,90],peer:[800,8900,0,300]},
+    {min:0,hr:[2500,7425,0,75],social:[3500,6455,0,45],peer:[1000,8850,0,150]}
+  ];
+  function recruitOdds(c,channel,people){
+    const prestige=Math.max(0,Number(c.prestige?.score??c.prestige)||0);
+    const weights=RECRUIT_ODDS.find(tier=>prestige>=tier.min)[channel];
+    const firstWebsite=channel==='hr'&&!people.some(p=>p.channel==='hr'&&p.revealed&&!p.orgEmployee&&!p.competitionTeamId);
+    return {prestige,firstWebsite,weights:Object.fromEntries(RECRUIT_RARITIES.map((rarity,index)=>[rarity,weights[index]]))};
+  }
+  function rollRarity(weights){
+    let roll=Math.floor(Math.random()*10000);
+    for(const rarity of RECRUIT_RARITIES){
+      if(roll<weights[rarity])return rarity;
+      roll-=weights[rarity];
+    }
+    return 'gold';
+  }
+  function recruitmentSnapshot(person,rarity,prestige){
+    const realAbilities=root.InternPool.recruitmentAbilities(person,rarity,prestige);
+    const next={rarity,archetype:{...person.archetype,realAbilities}};
+    if(person.realAbilities)next.realAbilities=realAbilities;
+    const development=person.development;
+    if(development){
+      const caps=Object.fromEntries(Object.entries(realAbilities).map(([key,ability])=>{
+        const oldCap=development.caps?.[key]??ability;
+        const room=oldCap-(development.initial?.[key]??oldCap);
+        return [key,Math.min(99,Math.max(oldCap,ability+Math.max(4,room)))];
+      }));
+      next.development={...development,initial:{...realAbilities},caps};
+    }
+    return next;
+  }
   function migrate(c){
     c.campaigns??=[];c.channelReady??={};c.maxAp??=6;delete c.seats;
     c.recruitRound??=c.campaigns.length?1:0;c.activeRecruitIds??=[];
@@ -109,7 +147,7 @@
     c.activeRecruitIds=[...protectedIds];
     return leaving;
   }
-  function available(c,people,channel){migrate(c);const booked=new Set(c.campaigns.flatMap(x=>x.ids));return c.order.filter(id=>people[id].channel===channel&&!people[id].revealed&&!people[id].competitionTeamId&&!people[id].orgEmployee&&!booked.has(id));}
+  function available(c,people,channel){migrate(c);const booked=new Set(c.campaigns.flatMap(x=>x.ids));return c.order.filter(id=>people[id].channel===channel&&!people[id].revealed&&openRecruitmentState(people[id])&&!people[id].competitionTeamId&&!people[id].orgEmployee&&!booked.has(id));}
   function deliver(c,people,batch){
     const config=CHANNELS[batch.channel];
     for(const id of batch.ids){
@@ -133,7 +171,10 @@
     if(c.campaigns.length)throw Error('本轮招聘还在收简历，请等待结果送达后再开始下一轮。');
     if((c.channelReady[channel]||0)>c.day)throw Error(`该渠道第 ${c.channelReady[channel]} 天可再次招募。`);
     const ids=available(c,people,channel).slice(0,config.count+(c.recruitBonus||0));if(!ids.length)throw Error('该渠道本局候选人已用完或正在等待回复。');
+    const odds=recruitOdds(c,channel,people);
+    const snapshots=ids.map((id,index)=>recruitmentSnapshot(people[id],odds.firstWebsite&&index===0?'red':rollRarity(odds.weights),odds.prestige));
     spend(c,config.ap);const leaving=expireRecruitRound(c,people);c.channelReady[channel]=c.day+config.cooldown;
+    ids.forEach((id,index)=>Object.assign(people[id],snapshots[index]));
     const batch={channel,ids,due:c.day+config.delay,round:++c.recruitRound,startDay:c.day,startMinute:clock(c).minute};
     c.activeRecruitIds=[...new Set([...c.activeRecruitIds,...ids])];
     if(config.delay===0)deliver(c,people,batch);else c.campaigns.push(batch);
@@ -281,6 +322,6 @@
     if(c.dailyBaseline?.day!==c.day)c.dailyBaseline=root.OutcomeUI?.dailyBaseline(c);
     return data;
   }
-  const api={init,expected,committed,reserved,spend,send,acceptCounter,cancel,next,opsCost,save,load,CHANNELS,recruit,available,activeCandidates,expireRecruitRound,upgradeTalentPool,onboardingOffer,clock,clockLabel,clockTick,clockPause,clockToggle,clockSpeed,clockReset,clockPhase,departure,shift,WORK_START,WORK_END,WORK_REAL_MS,LIGHTS_OUT,NEXT_MORNING,NIGHT_SPEED};
+  const api={init,expected,committed,reserved,spend,send,acceptCounter,cancel,next,opsCost,save,load,CHANNELS,recruit,recruitOdds,available,activeCandidates,expireRecruitRound,upgradeTalentPool,onboardingOffer,clock,clockLabel,clockTick,clockPause,clockToggle,clockSpeed,clockReset,clockPhase,departure,shift,WORK_START,WORK_END,WORK_REAL_MS,LIGHTS_OUT,NEXT_MORNING,NIGHT_SPEED};
   if(typeof module!=='undefined')module.exports=api;else root.Career=api;
 })(typeof window!=='undefined'?window:globalThis);

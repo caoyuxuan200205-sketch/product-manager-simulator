@@ -168,12 +168,16 @@
       if(settingsHeight)document.querySelector('#modal .save-dialog-inner').style.height=settingsHeight+'px';
       document.querySelector('[data-contact-back]').addEventListener('click',()=>{root.TitleScreen.openSettings();document.querySelector('.audio-contact-card')?.focus();});
     },
+    openPrivacy(){
+      window.open('https://37lw7xgrjmuqb3ce1iy.traesite.cn','_blank','noopener,noreferrer');
+    },
     openSettings(){
       const row=(key,label,api)=>`<section class="audio-setting-row"><div class="audio-setting-heading"><label for="audio-${key}-volume">${label}</label><label class="audio-setting-switch"><input type="checkbox" data-audio-enabled="${key}" aria-label="开启${label}" ${api.muted?'':'checked'}><span>开启</span></label></div><div class="audio-setting-volume"><input id="audio-${key}-volume" type="range" min="0" max="100" step="1" style="--audio-level:${Math.round(api.volume*100)}%" value="${Math.round(api.volume*100)}" data-audio-volume="${key}" aria-label="${label}音量"><output for="audio-${key}-volume">${Math.round(api.volume*100)}%</output></div></section>`;
       const fsSupported=!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen);
       const fullscreenRow=fsSupported?`<section class="audio-setting-row"><div class="audio-setting-heading"><label for="audio-fullscreen-toggle">全屏显示</label><label class="audio-setting-switch"><input type="checkbox" id="audio-fullscreen-toggle" data-fullscreen-toggle ${document.fullscreenElement||document.webkitFullscreenElement?'checked':''} aria-label="开启全屏显示"><span>开启</span></label></div><p class="audio-setting-note fullscreen-note">开启后铺满整块屏幕；按 Esc 或再次关闭开关即可退出全屏。</p></section>`:'';
       const contactCard=`<button type="button" class="audio-setting-row audio-contact-card"><span class="audio-setting-heading"><span class="audio-setting-title">联系我们</span></span><span class="audio-setting-note">关注小红书 · 联系客服</span></button>`;
-      const supportRow=fsSupported?`<div class="audio-settings-duo">${fullscreenRow}${contactCard}</div>`:contactCard;
+      const privacyCard=`<button type="button" class="audio-setting-row audio-contact-card audio-privacy-card"><span class="audio-setting-heading"><span class="audio-setting-title">隐私政策</span></span><span class="audio-setting-note">查看信息保存与保护说明</span></button>`;
+      const supportRow=(fsSupported?`<div class="audio-settings-duo">${fullscreenRow}${contactCard}</div>`:contactCard)+privacyCard;
       root.modal('','','',{cls:'save-load-dialog audio-settings-dialog',customContent:`
         <div class="save-dialog-shell"><div class="save-header-backdrop" aria-hidden="true"></div><div class="save-dialog-inner">
           <div class="save-header-row"><div class="save-header-title-wrap"><span class="save-eyebrow"><span class="save-slash">//</span> SETTINGS</span><h2>设置</h2></div><button class="modal-close-icon-btn save-modal-close" data-action="close" aria-label="关闭">✕</button></div>
@@ -184,6 +188,7 @@
         </div></div>`});
       const dialog=document.getElementById('modal');
       dialog.querySelector('.audio-contact-card').addEventListener('click',()=>root.TitleScreen.openContact());
+      dialog.querySelector('.audio-privacy-card').addEventListener('click',()=>root.TitleScreen.openPrivacy());
       dialog.querySelectorAll('[data-audio-volume]').forEach(input=>input.addEventListener('input',()=>{
         const api=input.dataset.audioVolume==='music'?root.BGM:root.SFX;
         api.setVolume(Number(input.value)/100);input.style.setProperty('--audio-level',input.value+'%');input.nextElementSibling.value=input.value+'%';

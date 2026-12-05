@@ -50,6 +50,18 @@ test('中断接水途中和休息中活动，交流后继续原活动',()=>{
   const s=new Session({player,target,ref:'npc:test',kind:'advice',day:1,onBegin:()=>({})});
   drive(s);run(player,'drinking');run(target,'resting');
 });
+test('手动停留期间社交不会被自动回座打断，交流后重新停留 5 秒',()=>{
+  const player=new W.PlayerRoutine(map,'3:A01'),target=new W.PlayerRoutine(map,'3:G04');
+  run(player,'working');run(target,'working');
+  player.moveTo([850,800]);run(player,'atPoint');player.tick(4500);
+  const session=new Session({player,target,ref:'npc:test',kind:'chat',day:1,onBegin:()=>({reply:'你好'})});
+  drive(session,'talking');session.afterTick(5000);assert.equal(session.state,'talking');
+  assert.notEqual(player.phase,'returning');drive(session);
+  run(player,'atPoint');assert.equal(player.elapsed,0);
+  player.tick(4999);assert.equal(player.phase,'atPoint');player.tick(1);assert.equal(player.phase,'returning');
+  run(player,'working');
+});
+
 test('未安排工位的玩家仍可交流，结束后回到电梯厅',()=>{
   const player=new W.PlayerRoutine(map),target=seated('G04');
   const s=new Session({player,target,ref:'npc:test',kind:'chat',day:1,onBegin:()=>({})});

@@ -38,3 +38,10 @@
 .cb-league-outcome>div{min-width:0}.cb-result-league[data-metric=damage] .cb-league-outcome strong{font-size:17px;letter-spacing:.5px}@media(min-width:701px){.cb-league-outcome>div{flex:1}}
 
 .cb-season-bonus{margin:5px 0 0;font-size:10px;line-height:1.6;color:#b8d9ec}.cb-season-bonus b{color:#f0d28c;margin:0 4px}
+.cb-result-rewards.has-synergy{grid-template-columns:minmax(0,1.05fr) minmax(0,.85fr) minmax(0,1.4fr)}
+.cb-result-synergy>.combat-art-icon{width:34px;height:34px;flex:none}
+.cb-result-synergy>div{min-width:0;flex:1}
+.cb-result-synergy strong{display:block;font-size:18px;line-height:1.15;color:#f2dda4}
+.cb-synergy-tags{display:block;font-size:9px;line-height:1.25;color:#abd4e6;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:700px){.cb-result-rewards.has-synergy{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.cb-result-synergy{grid-column:1/-1;padding:7px 10px}.cb-result-synergy>.combat-art-icon{width:24px;height:24px}.cb-result-synergy strong{font-size:15px}}
+@media(max-height:600px) and (min-width:701px){.cb-result-synergy>.combat-art-icon{width:26px;height:26px}.cb-result-synergy strong{font-size:15px}}

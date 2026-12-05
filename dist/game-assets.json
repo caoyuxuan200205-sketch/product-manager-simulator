@@ -283,6 +283,7 @@
     "career-setup.js?v=1.0.0",
     "outcomes-ui.js?v=1.0.0",
     "call-audio.js?v=1.0.0",
+    "call-voice.js?v=1.0.0",
     "audio.js?v=1.0.0",
     "leadership-calls-ui.js?v=1.0.0",
     "intern-shifts.js?v=1.0.0",
@@ -297,7 +298,7 @@
     "game-purchase.js?v=1.0.0",
     "app.js?v=rating-fix-2"
   ],
-  "version": "a751fa47521411457c37",
+  "version": "27957f70cae12e4d67ba",
   "resources": [
     {
       "url": "analytics-dashboard.css",
@@ -381,6 +382,654 @@
       "url": "assets/audio/sfx/win-bell.mp3",
       "bytes": 101372,
       "hash": "f8f3332c562ab586d9cf",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-background-check-line.mp3",
+      "bytes": 121536,
+      "hash": "c5bf920a75f5e184da65",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-background-check-opt1.mp3",
+      "bytes": 67392,
+      "hash": "d4b7c6b29fa972f82844",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-background-check-opt2.mp3",
+      "bytes": 34560,
+      "hash": "62ec1bb3fd7a02e4688b",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-background-check-opt3.mp3",
+      "bytes": 53376,
+      "hash": "553313785869c63867b9",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-blame-line.mp3",
+      "bytes": 100992,
+      "hash": "fb4213e32498ae4f1801",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-blame-opt1.mp3",
+      "bytes": 45696,
+      "hash": "d34e933706ceae9d5b92",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-blame-opt2.mp3",
+      "bytes": 33600,
+      "hash": "b6db9b98537a9eee4f9b",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-blame-opt3.mp3",
+      "bytes": 34560,
+      "hash": "161682a116069a37b75b",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-comparison-line.mp3",
+      "bytes": 93312,
+      "hash": "bfc2f2dcd36b3087c49a",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-comparison-opt1.mp3",
+      "bytes": 37632,
+      "hash": "f403a087a57a0b584219",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-comparison-opt2.mp3",
+      "bytes": 35520,
+      "hash": "d895ce044771fc466819",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-comparison-opt3.mp3",
+      "bytes": 27456,
+      "hash": "b10b1499a0ea0b328196",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-deadline-line.mp3",
+      "bytes": 110592,
+      "hash": "8087e31f16c22f307f74",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-deadline-opt1.mp3",
+      "bytes": 52032,
+      "hash": "2f9ebde9b85d33531d1f",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-deadline-opt2.mp3",
+      "bytes": 55296,
+      "hash": "4e4f9c6ba64d10fef585",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-deadline-opt3.mp3",
+      "bytes": 42240,
+      "hash": "43599ffe179ce8021535",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-denial-line.mp3",
+      "bytes": 102912,
+      "hash": "3e80e759276d6bbfc495",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-denial-opt1.mp3",
+      "bytes": 49152,
+      "hash": "0c37b86335c66b39e11f",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-denial-opt2.mp3",
+      "bytes": 28800,
+      "hash": "a63d4f2ba9a02dede8ac",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-denial-opt3.mp3",
+      "bytes": 33216,
+      "hash": "78ca4e68ac92a34761b2",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-dev-ambiguity-line.mp3",
+      "bytes": 95040,
+      "hash": "4c1bdebfefe7dd7670a0",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-dev-ambiguity-opt1.mp3",
+      "bytes": 35712,
+      "hash": "637100e7c4224ed168c7",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-dev-ambiguity-opt2.mp3",
+      "bytes": 50880,
+      "hash": "98b7c26715173fa66ae5",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-dev-ambiguity-opt3.mp3",
+      "bytes": 38400,
+      "hash": "0dbd3e676d4bd2bb7828",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-dev-dependency-line.mp3",
+      "bytes": 94656,
+      "hash": "534044d89eae6d3dc06e",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-dev-dependency-opt1.mp3",
+      "bytes": 34560,
+      "hash": "f24b32378fe65065421f",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-dev-dependency-opt2.mp3",
+      "bytes": 48000,
+      "hash": "81a32de3bb3cbe283eeb",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-dev-dependency-opt3.mp3",
+      "bytes": 32256,
+      "hash": "d83e6ebd0f6a59c15b46",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-dev-review-line.mp3",
+      "bytes": 93696,
+      "hash": "61c05582e7867f9fe5c2",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-dev-review-opt1.mp3",
+      "bytes": 52032,
+      "hash": "7849ce8fe1de62de4b57",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-dev-review-opt2.mp3",
+      "bytes": 43392,
+      "hash": "66311cb22e97ab908b0f",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-dev-review-opt3.mp3",
+      "bytes": 34560,
+      "hash": "447023f0ed2d7756dd30",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-good-budget-line.mp3",
+      "bytes": 92736,
+      "hash": "d36c5b701efb63f983c2",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-good-budget-opt1.mp3",
+      "bytes": 34176,
+      "hash": "1e605cc3a3e3d47663a9",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-good-budget-opt2.mp3",
+      "bytes": 31680,
+      "hash": "79e600898ea6440a3ec3",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-good-budget-opt3.mp3",
+      "bytes": 33216,
+      "hash": "76661a194cdb6bbbe51b",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-good-intern-line.mp3",
+      "bytes": 80832,
+      "hash": "89348b962621a7b5f43c",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-good-intern-opt1.mp3",
+      "bytes": 39936,
+      "hash": "a2059fc016c7949c57b5",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-good-intern-opt2.mp3",
+      "bytes": 29952,
+      "hash": "97a5ee39ce7e293c20bf",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-good-intern-opt3.mp3",
+      "bytes": 28416,
+      "hash": "eb90f1ab3fafac2e0c9a",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-good-reuse-line.mp3",
+      "bytes": 86592,
+      "hash": "a64001aca442d609530a",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-good-reuse-opt1.mp3",
+      "bytes": 31872,
+      "hash": "c88c4c45a35a07f3e1b1",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-good-reuse-opt2.mp3",
+      "bytes": 27072,
+      "hash": "7c3231b0ce3f9eb587b4",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-good-reuse-opt3.mp3",
+      "bytes": 30912,
+      "hash": "cbcbe2dde300a609f1c2",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-good-shield-line.mp3",
+      "bytes": 73152,
+      "hash": "a7c71606fbaa5d88c622",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-good-shield-opt1.mp3",
+      "bytes": 48192,
+      "hash": "c723f18123b92deffff7",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-good-shield-opt2.mp3",
+      "bytes": 23616,
+      "hash": "f364c5db46cd7c6c580a",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-good-shield-opt3.mp3",
+      "bytes": 28800,
+      "hash": "e6b62fc3ff8e3e0076da",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-good-team-line.mp3",
+      "bytes": 69120,
+      "hash": "cde12aee110c385a10c8",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-good-team-opt1.mp3",
+      "bytes": 25920,
+      "hash": "28fda91cb6a0795635d8",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-good-team-opt2.mp3",
+      "bytes": 36480,
+      "hash": "8bf024d032d017b51d79",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-good-team-opt3.mp3",
+      "bytes": 29952,
+      "hash": "36f90cb933a4bc0e9811",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-good-user-line.mp3",
+      "bytes": 88320,
+      "hash": "0937110e6e9ed02453b7",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-good-user-opt1.mp3",
+      "bytes": 41280,
+      "hash": "4344ce352611d7d0d00d",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-good-user-opt2.mp3",
+      "bytes": 36096,
+      "hash": "53af6ddefce3f61f6dc5",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-good-user-opt3.mp3",
+      "bytes": 38592,
+      "hash": "568bc8bfc0579deed8e7",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-headcount-freeze-line.mp3",
+      "bytes": 95232,
+      "hash": "3250d9b85e3706cd9175",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-headcount-freeze-opt1.mp3",
+      "bytes": 60096,
+      "hash": "835089e500f1d4b91ca9",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-headcount-freeze-opt2.mp3",
+      "bytes": 45312,
+      "hash": "201f29408f0e11720656",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-headcount-freeze-opt3.mp3",
+      "bytes": 32640,
+      "hash": "4d6b9279b7b9119baf2e",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-intern-blocked-line.mp3",
+      "bytes": 89856,
+      "hash": "ff8afe8f78fd89a77cb5",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-intern-blocked-opt1.mp3",
+      "bytes": 30912,
+      "hash": "3fc5181dce683be41fcc",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-intern-blocked-opt2.mp3",
+      "bytes": 33792,
+      "hash": "6230c2a6f8cdd9de9be5",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-intern-blocked-opt3.mp3",
+      "bytes": 17472,
+      "hash": "13f83d41166a3e8d4514",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-intern-burnout-line.mp3",
+      "bytes": 92352,
+      "hash": "a8d2e996c624f5f88e5c",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-intern-burnout-opt1.mp3",
+      "bytes": 44352,
+      "hash": "f0430a195a4c86e79151",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-intern-burnout-opt2.mp3",
+      "bytes": 45312,
+      "hash": "c9064f72e0727e8368b3",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-intern-burnout-opt3.mp3",
+      "bytes": 17472,
+      "hash": "b64cad018a0740a75d16",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-intern-credit-line.mp3",
+      "bytes": 89280,
+      "hash": "35308b9af20b79cc0aa1",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-intern-credit-opt1.mp3",
+      "bytes": 38400,
+      "hash": "ff9b58cac22f478a2db6",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-intern-credit-opt2.mp3",
+      "bytes": 41280,
+      "hash": "90d929684bdc48475869",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-intern-credit-opt3.mp3",
+      "bytes": 39360,
+      "hash": "30cb03397633469144ba",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-late-line.mp3",
+      "bytes": 92352,
+      "hash": "48749c8c64df34d023eb",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-late-opt1.mp3",
+      "bytes": 35712,
+      "hash": "be8273f6d2b39551a2d9",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-late-opt2.mp3",
+      "bytes": 29760,
+      "hash": "56317353fae6576087c0",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-late-opt3.mp3",
+      "bytes": 31872,
+      "hash": "85e703e6e73421f1cc9a",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-offer-approval-line.mp3",
+      "bytes": 98880,
+      "hash": "004665d587a2bdbe4747",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-offer-approval-opt1.mp3",
+      "bytes": 59136,
+      "hash": "8971ad77ac6270d6e7c2",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-offer-approval-opt2.mp3",
+      "bytes": 47616,
+      "hash": "2d684394c6f156352204",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-offer-approval-opt3.mp3",
+      "bytes": 31296,
+      "hash": "0083307d0ea06ae06e6a",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-ops-conversion-line.mp3",
+      "bytes": 117312,
+      "hash": "cc83966f0f91add1af43",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-ops-conversion-opt1.mp3",
+      "bytes": 52032,
+      "hash": "46b188ea555d9e96cd43",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-ops-conversion-opt2.mp3",
+      "bytes": 43392,
+      "hash": "9d683564d69d7e8dbb3f",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-ops-conversion-opt3.mp3",
+      "bytes": 42432,
+      "hash": "6b5a506c6467cf35c907",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-ops-payment-line.mp3",
+      "bytes": 95616,
+      "hash": "6dcf40edd5755aeafedb",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-ops-payment-opt1.mp3",
+      "bytes": 38400,
+      "hash": "5b13cab43b7ef7e8fabd",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-ops-payment-opt2.mp3",
+      "bytes": 28032,
+      "hash": "737016185fd8f3843dc9",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-ops-payment-opt3.mp3",
+      "bytes": 49152,
+      "hash": "aa43f18521cd72ef8ca2",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-ops-promotion-line.mp3",
+      "bytes": 91200,
+      "hash": "5b6c14e28f024402e04e",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-ops-promotion-opt1.mp3",
+      "bytes": 32256,
+      "hash": "8c84bf0b6285d30a123e",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-ops-promotion-opt2.mp3",
+      "bytes": 38592,
+      "hash": "b58064cbfc1f491ee48d",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-ops-promotion-opt3.mp3",
+      "bytes": 28992,
+      "hash": "cf0d82df4aedda42f4a4",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-promotion-line.mp3",
+      "bytes": 102912,
+      "hash": "6115e853c311c6b8e79a",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-promotion-opt1.mp3",
+      "bytes": 34752,
+      "hash": "0915f5464d1df09772ff",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-promotion-opt2.mp3",
+      "bytes": 27840,
+      "hash": "eb0d1f760c114aad747e",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-promotion-opt3.mp3",
+      "bytes": 41280,
+      "hash": "d6f171b28c052995d4b4",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-public-line.mp3",
+      "bytes": 95616,
+      "hash": "9739995ff5cb2d905c55",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-public-opt1.mp3",
+      "bytes": 41472,
+      "hash": "583aa73f7adc17fc163d",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-public-opt2.mp3",
+      "bytes": 44352,
+      "hash": "ced3cedc10c82e3e6a74",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-public-opt3.mp3",
+      "bytes": 33216,
+      "hash": "b87d27141deb05e8efe2",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-resources-line.mp3",
+      "bytes": 92160,
+      "hash": "f5d410e5562b8941f35d",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-resources-opt1.mp3",
+      "bytes": 42240,
+      "hash": "c1d20cfa36014c7f9192",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-resources-opt2.mp3",
+      "bytes": 34176,
+      "hash": "2d799fd1d30354c4ed89",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-resources-opt3.mp3",
+      "bytes": 39360,
+      "hash": "c5c532063d8a9feb8a4b",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-weekly-review-line.mp3",
+      "bytes": 121152,
+      "hash": "c15b37fa95a68c48c8d6",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-weekly-review-opt1.mp3",
+      "bytes": 32256,
+      "hash": "0aae1ea2fdd58438c3f1",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-weekly-review-opt2.mp3",
+      "bytes": 26112,
+      "hash": "f06de225ea9e188efb8b",
+      "kind": "audio"
+    },
+    {
+      "url": "assets/audio/voice/call-weekly-review-opt3.mp3",
+      "bytes": 34752,
+      "hash": "0db7ee21a10f4e24d07b",
       "kind": "audio"
     },
     {
@@ -2706,6 +3355,108 @@
       "kind": "code"
     },
     {
+      "url": "assets/office/pixel/desks-nordic-cream-transparent-v2.webp",
+      "bytes": 103936,
+      "hash": "ed5837a6f1b719b147a3",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/pixel/desks-obsidian-tech-transparent-v2.webp",
+      "bytes": 96120,
+      "hash": "d1ed1d810bfc8de6ecd5",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/pixel/desks-walnut-transparent-v2.webp",
+      "bytes": 92590,
+      "hash": "625ce9cefe2f70efbe8c",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/pixel/desks-warm-taupe-transparent-v2.webp",
+      "bytes": 112642,
+      "hash": "1e80ebf0a2307883a096",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/pixel/lobby-oak-v1.webp",
+      "bytes": 29012,
+      "hash": "e0c1e006688b9c4c8629",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/pixel/lobby-terrazzo-v1.webp",
+      "bytes": 23550,
+      "hash": "29342cb339474921f7e1",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/pixel/office-floor-1f-lobby-v1.webp",
+      "bytes": 413894,
+      "hash": "30edc1114c97217873a1",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/pixel/office-floor-2f-restaurant-v1.webp",
+      "bytes": 403546,
+      "hash": "f54b0c34f13e559faf28",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/pixel/office-floor-v6-passage-clean.webp",
+      "bytes": 431220,
+      "hash": "cab4625b471570735009",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/pixel/voxel-actors.webp",
+      "bytes": 1560164,
+      "hash": "944b399963ad6ea1287e",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/pixel/voxel-team-f0.webp",
+      "bytes": 1133700,
+      "hash": "36ba118593d74404f04d",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/pixel/voxel-team-f1.webp",
+      "bytes": 1127082,
+      "hash": "e8419f3d1d15a695cf88",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/pixel/voxel-team-m0.webp",
+      "bytes": 1218656,
+      "hash": "d6783be55f0499a6e022",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/pixel/voxel-team-m1.webp",
+      "bytes": 1237448,
+      "hash": "04394e1c49d8b2866d7b",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/pixel/workspace-carpet-bluegray-herringbone-v1.webp",
+      "bytes": 221758,
+      "hash": "8b48e9a32819834d0c4a",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/pixel/workspace-carpet-charcoal-module-v1.webp",
+      "bytes": 195644,
+      "hash": "2c19c557b38f6ffb64be",
+      "kind": "image"
+    },
+    {
+      "url": "assets/office/pixel/workspace-carpet-warm-greige-v1.webp",
+      "bytes": 200086,
+      "hash": "4ba116b9e4730f3a7281",
+      "kind": "image"
+    },
+    {
       "url": "assets/office/player-male-atlas-v1.webp",
       "bytes": 237548,
       "hash": "0db49e14a9abe0551bb2",
@@ -4579,14 +5330,20 @@
     },
     {
       "url": "call-audio.js?v=1.0.0",
-      "bytes": 3362,
-      "hash": "e051c9595dc8cfdd6d4a",
+      "bytes": 3407,
+      "hash": "18dd798064eff6a5fdba",
+      "kind": "code"
+    },
+    {
+      "url": "call-voice.js?v=1.0.0",
+      "bytes": 9334,
+      "hash": "9fc54a9f4f0e74445ba1",
       "kind": "code"
     },
     {
       "url": "career-combat.js?v=1.0.0",
-      "bytes": 19066,
-      "hash": "baecaf38e6d9d2f59a15",
+      "bytes": 27199,
+      "hash": "ed12d66591f065b4c2c7",
       "kind": "code"
     },
     {
@@ -4609,8 +5366,8 @@
     },
     {
       "url": "career-ui.js?v=0.9.10",
-      "bytes": 122116,
-      "hash": "3ea0218710dff9276cde",
+      "bytes": 122535,
+      "hash": "f094e48c047de0f18296",
       "kind": "code"
     },
     {
@@ -4621,8 +5378,8 @@
     },
     {
       "url": "career.js?v=0.7.4",
-      "bytes": 21939,
-      "hash": "a2a6a9730f078019e132",
+      "bytes": 24272,
+      "hash": "348cf034a4eebc640e6e",
       "kind": "code"
     },
     {
@@ -4633,8 +5390,8 @@
     },
     {
       "url": "combat-engine.js?v=1.0.0",
-      "bytes": 20154,
-      "hash": "5cb9c951cdcb62c283ff",
+      "bytes": 20510,
+      "hash": "2961ddd134e384e165d3",
       "kind": "code"
     },
     {
@@ -4651,8 +5408,8 @@
     },
     {
       "url": "combat-mana.js?v=1.0.0",
-      "bytes": 1479,
-      "hash": "6f53b7c9d4472643b2d7",
+      "bytes": 1640,
+      "hash": "c059238205e3386fe39a",
       "kind": "code"
     },
     {
@@ -4705,14 +5462,14 @@
     },
     {
       "url": "combat-ui.js?v=1.0.0",
-      "bytes": 64640,
-      "hash": "35ad4392f3f0cfc4aafb",
+      "bytes": 72740,
+      "hash": "4fe3b3a2c6e0cf5b9e46",
       "kind": "code"
     },
     {
       "url": "combat-view-style.js?v=1.0.0",
-      "bytes": 149902,
-      "hash": "e75d8b1d83396b2a75be",
+      "bytes": 155109,
+      "hash": "87ac35d45cf50d99a7a2",
       "kind": "code"
     },
     {
@@ -4735,8 +5492,8 @@
     },
     {
       "url": "equipment-system.js",
-      "bytes": 19393,
-      "hash": "f8073dec5df1d64ad3b5",
+      "bytes": 22969,
+      "hash": "2d64132c737acdd6e7b1",
       "kind": "code"
     },
     {
@@ -4747,8 +5504,8 @@
     },
     {
       "url": "equipment-ui.js",
-      "bytes": 23868,
-      "hash": "95c7b8e0bfee6287faaa",
+      "bytes": 23958,
+      "hash": "e5949165a55a487a51b6",
       "kind": "code"
     },
     {
@@ -4837,14 +5594,14 @@
     },
     {
       "url": "internPool.js?v=0.8.5",
-      "bytes": 103929,
-      "hash": "14a4fd4c778f5f06f6f1",
+      "bytes": 105308,
+      "hash": "273bce7a841f68e3cbf4",
       "kind": "code"
     },
     {
       "url": "leadership-calls-ui.js?v=1.0.0",
-      "bytes": 16346,
-      "hash": "bd61922f61cc982136f4",
+      "bytes": 16474,
+      "hash": "169a1675df7967d879ba",
       "kind": "code"
     },
     {
@@ -4892,7 +5649,7 @@
     {
       "url": "league-matchday.js?v=1.0.0",
       "bytes": 6026,
-      "hash": "2d8713bdc217e5f772ee",
+      "hash": "c5c49fbdf0d0677bbbdb",
       "kind": "code"
     },
     {
@@ -4903,14 +5660,14 @@
     },
     {
       "url": "league-ui.js?v=web-ready-1",
-      "bytes": 42467,
-      "hash": "da5bbf1c7fa665d321f6",
+      "bytes": 42496,
+      "hash": "916254e5e9fff3991d3d",
       "kind": "code"
     },
     {
       "url": "league.js?v=1.3.0",
-      "bytes": 33763,
-      "hash": "d76179188b8f4e3bd00b",
+      "bytes": 33779,
+      "hash": "b28550c1a610c363d9c2",
       "kind": "code"
     },
     {
@@ -4945,8 +5702,8 @@
     },
     {
       "url": "office-actor.js?v=web-ready-1",
-      "bytes": 86620,
-      "hash": "e073a8a5f02c3b30b6bf",
+      "bytes": 94590,
+      "hash": "824867d83adf30bd084e",
       "kind": "code"
     },
     {
@@ -4963,8 +5720,8 @@
     },
     {
       "url": "office-decor.js?v=web-ready-1",
-      "bytes": 20033,
-      "hash": "1b20aea0694867e8a212",
+      "bytes": 20123,
+      "hash": "1893762d0219389e6a9b",
       "kind": "code"
     },
     {
@@ -4999,8 +5756,8 @@
     },
     {
       "url": "office-ui.js?v=2.11.0",
-      "bytes": 20553,
-      "hash": "e1178606ba46fbfe5955",
+      "bytes": 22076,
+      "hash": "27d078b313b9efacf861",
       "kind": "code"
     },
     {
@@ -5011,8 +5768,8 @@
     },
     {
       "url": "office.css?v=2.3.9",
-      "bytes": 34423,
-      "hash": "37880ec0fad1ac959d9b",
+      "bytes": 35075,
+      "hash": "07db0a411f09a0abb165",
       "kind": "style"
     },
     {
@@ -5077,8 +5834,8 @@
     },
     {
       "url": "prestige.js?v=0.7.0",
-      "bytes": 12489,
-      "hash": "1c2208e2ea93656ab973",
+      "bytes": 14528,
+      "hash": "e3b28c53577681f52805",
       "kind": "code"
     },
     {
@@ -5209,8 +5966,8 @@
     },
     {
       "url": "title-lobby.css?v=1.1.0",
-      "bytes": 20821,
-      "hash": "b177580b81a5c1329721",
+      "bytes": 20881,
+      "hash": "8e55927a1065693aadf6",
       "kind": "style"
     },
     {
@@ -5221,8 +5978,8 @@
     },
     {
       "url": "title-ui.js?v=1.1.0",
-      "bytes": 18604,
-      "hash": "3dfad1bafe0345e70ecd",
+      "bytes": 19144,
+      "hash": "4026aef19759dd31c627",
       "kind": "code"
     },
     {
@@ -5262,5 +6019,5 @@
       "kind": "code"
     }
   ],
-  "totalBytes": 145363749
+  "totalBytes": 159657745
 }

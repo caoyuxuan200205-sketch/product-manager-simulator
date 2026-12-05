@@ -23,6 +23,7 @@ test('新一轮招聘以翻卡形式逐张揭晓，并明确本轮有效规则',
   assert.match(markup, /候选人档案/, '首帧展示卡背');
   assert.match(markup, /data-action="career-reveal-next"/, '翻卡动作直接绑在卡牌本身');
   assert.match(markup, /档案交错中/, '开场提示正在洗牌');
+  assert.doesNotMatch(markup, /data-rarity|talent-rarity-badge|稀有度：/, '洗牌首帧不透露任何品质信息');
   assert.match(markup, /aria-disabled="true"/, '洗牌中不可翻开');
   const originalIds=state.recruitReveal.ids.slice();
   handleCareerAction('career-reveal-next',{});

@@ -1,0 +1,52 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'C:/Users/24203/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const out=path.resolve(__dirname,'../.shots/shop-tutorial');fs.mkdirSync(out,{recursive:true});
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
+ try{
+  const page=await browser.newPage({viewport:{width:1440,height:900}}),errors=[];
+  page.on('pageerror',e=>errors.push(e.message));await require('./local-game-route.cjs')(page);
+  await page.route('**/game-assets.json',async route=>{
+   const manifest=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../dist/game-assets.json'),'utf8'));
+   manifest.resources=manifest.resources.filter(r=>/\.(?:js|css)(?:\?|$)/.test(r.url));
+   manifest.totalBytes=manifest.resources.reduce((n,r)=>n+r.bytes,0);
+   await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(manifest)});
+  });
+  await page.goto('http://127.0.0.1:8765/dist/index.html');
+  await page.locator('[data-action="start-game"]').click({timeout:90000});
+  await page.locator('[data-action="setup-next"]').click();await page.locator('[data-action="setup-confirm"]').click();await page.locator('[data-onboarding="skip"]').click();
+  await page.evaluate(()=>{Spine.markRead(state.career);OfficeMessages.close();state.page='office';const c=state.career;c.day=3;c.officeClock.minute=720;c.officeClock.paused=true;render();EquipmentUI.frame(performance.now()+5000);});
+  const guide=page.locator('.equipment-shop-guide-card');await guide.waitFor();
+  assert.match(await guide.innerText(),/每周三 12:00/);
+  assert(await guide.evaluate(el=>el.classList.contains('om-card')));
+  assert.equal(await guide.locator('.om-frame .creation-panel-frame').count(),1);
+  assert.match(await guide.locator('.om-speaker').innerText(),/林悦/);
+  assert.equal(await guide.locator('.om-next .creation-button-frame').count(),1);
+  assert.equal(await guide.locator('.om-progress i').count(),3);
+  assert.equal(await page.locator('.equipment-shop-card').count(),4);
+  assert.equal(await page.locator('.equipment-window[inert]').count(),1);
+  const before=await page.evaluate(()=>state.career.cash);
+  const shade=await page.evaluate(()=>{const a=document.querySelector('.equipment-overlay.is-shop').getBoundingClientRect(),c=document.querySelector('.office-map-footer').getBoundingClientRect();return {overlayBottom:a.bottom,clockBottom:c.bottom,covered:!!document.elementFromPoint(c.left+c.width/2,c.top+c.height/2)?.closest('.equipment-overlay')};});
+  assert(shade.overlayBottom>=shade.clockBottom-1&&shade.covered,JSON.stringify(shade));
+  await page.screenshot({path:path.join(out,'first-visit-desktop.png')});
+  await page.setViewportSize({width:390,height:844});
+  const mobile=await guide.boundingBox(),clock=await page.locator('.office-map-footer').boundingBox();
+  assert(mobile.x>=0&&mobile.x+mobile.width<=390&&mobile.y+mobile.height<=clock.y+1,JSON.stringify({mobile,clock}));
+  await page.screenshot({path:path.join(out,'first-visit-mobile.png')});
+  await page.setViewportSize({width:1440,height:900});
+  await page.locator('[data-equipment="tutorial-next"]').click();assert.match(await guide.innerText(),/装备能给实习生/);
+  await page.locator('[data-equipment="tutorial-next"]').click();assert.match(await guide.innerText(),/不买也能继续游戏/);
+  await page.locator('[data-equipment="tutorial-prev"]').click();assert.match(await guide.innerText(),/强化道具/);
+  await page.locator('[data-equipment="tutorial-skip"]').click();
+  assert.equal(await guide.count(),0);assert.equal(await page.evaluate(()=>state.career.cash),before);
+  assert.equal(await page.evaluate(()=>state.career.equipmentShopUi.tutorialSeen),true);
+  await page.screenshot({path:path.join(out,'shop-after-tutorial.png')});
+  await page.locator('.equipment-close').click();await page.locator('[data-equipment="confirm-leave-shop"]').click();
+  await page.evaluate(()=>{const c=state.career;c.day=8;c.officeClock.minute=720;c.officeClock.paused=true;EquipmentUI.frame(performance.now()+5000);});
+  await page.locator('.equipment-shop-card').first().waitFor();
+  assert.equal(await guide.count(),0);
+  assert.equal(await page.evaluate(()=>state.career.cash),before);
+  assert.deepEqual(errors,[]);
+  console.log('商城首访教程、跳过、跨周只展示一次及底部时间框遮罩通过。');
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

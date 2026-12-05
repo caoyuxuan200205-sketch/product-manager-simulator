@@ -1,0 +1,24 @@
+const assert=require('node:assert/strict'),fs=require('node:fs');
+const {chromium}=require('C:/Users/24203/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+(async()=>{const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});try{
+const page=await browser.newPage({viewport:{width:1440,height:900}}),errors=[];page.on('pageerror',e=>errors.push(e.message));await require('./local-game-route.cjs')(page);await page.goto('http://127.0.0.1:8765/dist/index.html');
+await page.locator('[data-action="start-game"]').click({timeout:90000});await page.locator('[data-action="setup-next"]').click();await page.locator('[data-action="setup-confirm"]').click();await page.locator('[data-onboarding="skip"]').click();
+await page.evaluate(()=>{Spine.markRead(state.career);OfficeMessages.close();const c=state.career,p=people.find(p=>!p.orgEmployee);p.state='已入职';p.offer={salary:200};p.joinedDay=c.day;Mindset.onJoin(c,p);MemberWelcome.invite(c,p);MemberWelcomeUI.open(p.id);});
+assert.equal(await page.locator('#modal.classic-meeting .classic-cinematic-frame svg').count(),1);
+assert.equal(await page.locator('.classic-call-icons [data-welcome="leave"]').count(),1);
+await page.locator('[data-welcome="next"]').first().click();
+assert.equal(await page.locator('.wm-question').evaluate(e=>e.inert),true);
+await page.locator('.wm-dialogue-bubble > p').click();
+assert.equal(await page.locator('.wm-question').evaluate(e=>e.inert),false);
+await page.locator('[data-welcome="choose"]').first().click();
+assert.equal(await page.locator('.wm-response').count(),1);
+fs.mkdirSync('.shots/event-audit',{recursive:true});await page.screenshot({path:'.shots/event-audit/welcome.png'});
+await page.locator('.classic-call-icons button').click();
+await page.evaluate(()=>{const c=state.career;Project.createProduct(c,people,{name:'评审检查',category:'work',audience:'sales',job:'followup',scope:'focus'});const pr=Project.findProject(c,'main',c.product.id);for(const id of ['research','analysis'])pr.tasks.find(t=>t.id===id).status='已验收';c.ap=5;MeetingUI.openBattle(pr.id);});
+assert.equal(await page.locator('.wm-question').evaluate(e=>e.inert),true);
+await page.locator('.wm-dialogue-bubble > p').click();
+await page.locator('[data-meeting="battle-choose"]').first().click();
+assert.equal(await page.evaluate(()=>state.career.ap),4);
+assert.equal(await page.locator('.wm-response .meeting-text-reveal').count(),1);
+assert.deepEqual(errors,[]);console.log('PASS: unified newcomer frame, functional hangup, gated newcomer and RD options, streamed review feedback and single AP charge.');
+}finally{await browser.close();}})().catch(e=>{console.error(e);process.exit(1)});

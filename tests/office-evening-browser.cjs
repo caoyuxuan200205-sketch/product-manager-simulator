@@ -1,0 +1,37 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'C:/Users/24203/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const out=path.resolve(__dirname,'../.shots/office-evening');fs.mkdirSync(out,{recursive:true});
+(async()=>{const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--enable-unsafe-swiftshader']});
+try{
+ const page=await browser.newPage({viewport:{width:1440,height:900}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:8765/dist/index.html');await page.waitForFunction(()=>window.GameLoader?.status.phase==='ready',null,{timeout:60000});await page.locator('#game-loading').waitFor({state:'detached'});if(await page.locator('[data-action=resume-game]').isVisible())await page.locator('[data-action=resume-game]').click();
+ await page.locator('[data-action="start-game"]').click();await page.locator('[data-action="setup-next"]').click();await page.locator('[data-action="setup-confirm"]').click();await page.locator('[data-onboarding="skip"]').click();
+ await page.evaluate(()=>{OfficeMessages.tick=()=>{};document.querySelector('#modal').close();for(const a of OfficeActor.entries())a.routine.restoreAtWork();const t=Career.clock(state.career);t.minute=1079.8;t.paused=false;refreshOfficeClock();});
+ await page.waitForFunction(()=>Career.clock(state.career).minute>1080.2);assert.equal(await page.evaluate(()=>Career.clock(state.career).paused),false);assert.equal(await page.evaluate(()=>state.career.day),1);
+ await page.evaluate(()=>{const c=state.career,t=Career.clock(c);t.paused=true;t.minute=1140;for(let seed=0;seed<1000;seed++){c.officeShift={day:c.day,seed};const times=OfficeActor.entries().filter(a=>a.member.ref!=='player').map(a=>Career.departure(c,a.member.ref));if(times.some(n=>n<1140)&&times.some(n=>n>1140))break;}OfficeActor.ensure(c);for(const a of OfficeActor.entries())if(a.routine.activity==='home')OfficeActor.advance(120000,a.member.ref);refreshOfficeClock();persistCareer();});
+ const mixed=await page.evaluate(()=>OfficeActor.snapshots().filter(a=>a.ref!=='player').map(a=>a.phase));assert.ok(mixed.includes('away'));assert.ok(mixed.some(p=>p!=='away'));
+ await page.waitForTimeout(1500);await page.screenshot({path:path.join(out,'evening-2d.png')});
+ assert.equal(await page.locator('[data-office="renderer"]').count(),0);assert.equal(await page.evaluate(()=>typeof window.Office3DGame),'undefined');
+ await page.evaluate(()=>{Career.clock(state.career).minute=1380;OfficeActor.ensure(state.career);refreshOfficeClock();persistCareer();});
+ assert.ok(await page.evaluate(()=>OfficeActor.snapshots().every(a=>a.phase==='away')));await page.waitForTimeout(1500);await page.screenshot({path:path.join(out,'night-2d.png')});
+ await page.setViewportSize({width:390,height:844});await page.waitForTimeout(1500);await page.screenshot({path:path.join(out,'night-mobile.png')});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ const footer=await page.locator('.office-map-footer').boundingBox(),tracker=await page.locator('.task-office-tracker').boundingBox();assert.ok(tracker.y+tracker.height<footer.y,'任务追踪不遮挡时钟');
+ await page.reload();await page.waitForFunction(()=>window.GameLoader?.status.phase==='ready',null,{timeout:60000});await page.locator('#game-loading').waitFor({state:'detached'});if(await page.locator('[data-action=resume-game]').isVisible())await page.locator('[data-action=resume-game]').click();
+ assert.equal(await page.evaluate(()=>Career.clock(state.career).minute),1380);assert.ok(await page.evaluate(()=>OfficeActor.snapshots().every(a=>a.phase==='away')));
+ const before=await page.evaluate(()=>({day:state.career.day,events:state.career.events.length}));
+ await page.evaluate(()=>{OfficeMessages.tick=()=>{};for(const m of state.career.spine.messages)if(m.kind==='decision'&&m.resolved===null)m.resolved='test-complete';const t=Career.clock(state.career);t.minute=1439.9;t.paused=false;});
+ await page.waitForFunction(()=>!!state.dayAdvance,null,{timeout:10000});assert.equal(await page.evaluate(()=>state.career.day),before.day+1);assert.equal(await page.evaluate(()=>Career.clockLabel(state.career)),'00:00');
+ await page.evaluate(()=>handleCareerAction('career-advance-skip',{}));await page.screenshot({path:path.join(out,'midnight-settlement-mobile.png')});
+ await page.setViewportSize({width:1440,height:900});await page.screenshot({path:path.join(out,'midnight-settlement.png')});
+ await page.evaluate(()=>{advanceOfficeMorning();advanceOfficeMorning();});assert.equal(await page.evaluate(()=>state.career.events.length),before.events+1);
+ await page.keyboard.press('Escape');await page.waitForTimeout(1000);assert.equal(await page.evaluate(()=>!!state.dayAdvance),false,'Escape completes the summary without blocking the next day');
+ const minute=await page.evaluate(()=>Career.clock(state.career).minute);assert.ok(minute>1448&&minute<1480,minute);
+ await page.evaluate(()=>{Career.clock(state.career).paused=true;persistCareer();});await page.reload();await page.waitForFunction(()=>window.GameLoader?.status.phase==='ready',null,{timeout:60000});await page.locator('#game-loading').waitFor({state:'detached'});if(await page.locator('[data-action=resume-game]').isVisible())await page.locator('[data-action=resume-game]').click();
+ assert.equal(await page.evaluate(()=>Career.clock(state.career).settled),true);assert.equal(await page.evaluate(()=>state.career.day),before.day+1);
+ await page.evaluate(()=>{OfficeMessages.tick=()=>{};const t=Career.clock(state.career);t.minute=1890;t.paused=true;refreshOfficeClock();});await page.waitForTimeout(1500);await page.screenshot({path:path.join(out,'dawn.png')});
+ await page.evaluate(()=>{const t=Career.clock(state.career);t.minute=1979.9;t.paused=false;});await page.waitForFunction(()=>Career.clock(state.career).minute<600,null,{timeout:10000});
+ assert.equal(await page.evaluate(()=>!!state.dayAdvance),false);assert.equal(await page.evaluate(()=>state.career.day),before.day+1);assert.equal(await page.evaluate(()=>state.career.events.length),before.events+1);assert.equal(await page.evaluate(()=>Career.clock(state.career).paused),false);
+ assert.ok(await page.evaluate(()=>OfficeActor.snapshots().some(a=>a.phase!=='away')));
+ assert.deepEqual(errors,[]);console.log(JSON.stringify({ok:true,checks:'仅2.5D、18点继续、分批离场、23点熄灯、夜间读档、夜间加速、次日结算防重、手机布局'}));
+}finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
+

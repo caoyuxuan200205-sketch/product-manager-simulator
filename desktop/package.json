@@ -7,6 +7,7 @@
   "scripts": {
     "start": "electron .",
     "pack": "electron-builder --dir",
+    "pack:win": "electron-builder --win --dir",
     "dist": "electron-builder"
   },
   "devDependencies": {
@@ -32,6 +33,7 @@
     ],
     "win": {
       "icon": "build/icon.ico",
+      "executableName": "BurningPM",
       "target": ["nsis", "portable"]
     },
     "nsis": {

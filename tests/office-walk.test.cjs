@@ -19,6 +19,39 @@ test('电梯→工位工作→主动接水→喝水→回原工位完整循环',
   assert.equal(r.water(),true);assert.equal(r.phase,'toPantry');runUntil(r,'drinking');assertPointNear(r.position,W.PANTRY);
   r.tick(5500);assert.equal(r.phase,'returning');runUntil(r,'working');assert.deepEqual(r.position,MAP.seat('A01').foot);assert.equal(r.visits,1);assert.equal(r.workTime,150000);
 });
+test('手动点击可达地面后，到点停留满 5 秒沿路线回工位',()=>{
+  const r=new W.PlayerRoutine(MAP,'3:A01');runUntil(r,'working');
+  assert.equal(r.moveTo([700,420]),false,'desk surface is blocked');
+  assert.equal(r.phase,'working');
+  assert.equal(r.moveTo([830,650]),true);
+  assert.equal(r.phase,'toPoint');
+  r.tick(500);assert.equal(r.moveTo([850,800]),true,'a second click changes destination');
+  runUntil(r,'atPoint');assert.deepEqual(r.position,[850,800]);
+  r.tick(4999);assert.equal(r.phase,'atPoint');assert.deepEqual(r.position,[850,800]);
+  r.tick(1);assert.equal(r.phase,'returning');assert.deepEqual(r.position,[850,800],'开始返程不瞬移');
+  runUntil(r,'working');
+  assert.deepEqual(r.position,MAP.seat('A01').foot);
+});
+
+test('手动停留按实际时间计时，新目的地与原地点击重新计算 5 秒',()=>{
+  const r=new W.PlayerRoutine(MAP,'3:A01');runUntil(r,'working');
+  assert.equal(r.moveTo([400,650]),true);runUntil(r,'atPoint');
+  r.tick(40000,4000);assert.equal(r.phase,'atPoint','游戏加速不缩短等待');
+  assert.equal(r.moveTo([850,800]),true);assert.equal(r.elapsed,0);
+  runUntil(r,'atPoint');r.tick(4999);assert.equal(r.phase,'atPoint');
+  assert.equal(r.moveTo([850,800]),true);assert.equal(r.phase,'atPoint');assert.equal(r.elapsed,0);
+  r.tick(4999);assert.equal(r.phase,'atPoint');r.tick(1);assert.equal(r.phase,'returning');
+});
+
+test('手动停留暂停时不计时；开始其他活动后旧的回座计时不再生效',()=>{
+  const r=new W.PlayerRoutine(MAP,'3:A01');runUntil(r,'working');
+  r.moveTo([850,800]);runUntil(r,'atPoint');r.tick(4000);
+  r.paused=true;r.tick(20000);assert.equal(r.elapsed,4000);assert.equal(r.phase,'atPoint');
+  r.paused=false;r.tick(999);assert.equal(r.phase,'atPoint');
+  assert.equal(r.water(),true);r.tick(1000);assert.equal(r.phase,'toPantry');
+  runUntil(r,'drinking');r.tick(4999);assert.equal(r.phase,'drinking');
+  r.tick(501);assert.equal(r.phase,'returning');runUntil(r,'working');
+});
 test('暂停不推进位置与停留时长，继续后恢复；零与非数值时间安全',()=>{
   const r=new W.PlayerRoutine(MAP,'1:C01');r.tick(200);r.paused=true;const before=r.snapshot();r.tick(5000);assert.deepEqual(r.snapshot(),before);
   r.paused=false;r.tick(1000);assert.notDeepEqual(r.position,before.position);const t=r.time;r.tick(NaN);r.tick(-100);assert.equal(r.time,t);
@@ -85,6 +118,110 @@ test('禁止把桌面当目的地，最后一段不能强行接到障碍内部',
   assert.equal(MAP.walkable([700,420]),false);
   assert.throws(()=>MAP.path(W.ENTRY,[700,420]),/不在可通行区域/);
   assert.throws(()=>MAP.path([700,420],W.ENTRY),/不在可通行区域/);
+});
+
+test('桌面上沿也阻挡通行，跨工位路线绕开可见桌面',()=>{
+  const podEdge=[670,385];
+  assert.ok(MAP.podSilhouettes.some(poly=>W.inside(podEdge,poly)));
+  assert.equal(MAP.walkable(podEdge),false);
+  for(const point of [[689,390],[466,498]]){
+    assert.ok(MAP.deskTops.some(poly=>W.inside(point,poly)));
+    assert.equal(MAP.walkable(point),false);
+  }
+  for(const id of ['E01','G01']){
+    const path=MAP.path(W.ENTRY,MAP.seat(id).approach);
+    for(let i=1;i<path.length;i++){
+      const a=path[i-1],b=path[i],steps=Math.ceil(W.distance(a,b)/2);
+      for(let n=0;n<=steps;n++){
+        const point=[a[0]+(b[0]-a[0])*n/steps,a[1]+(b[1]-a[1])*n/steps];
+        assert.ok(!MAP.deskTops.some(poly=>W.inside(point,poly)),`${id} crosses a visible desktop at ${point}`);
+        assert.ok(!MAP.podSilhouettes.some(poly=>W.inside(point,poly)),`${id} crosses a desk silhouette at ${point}`);
+      }
+    }
+  }
+  const coffeeTable=[1270,533.5];
+  assert.ok(MAP.fixtureTops.some(poly=>W.inside(coffeeTable,poly)));
+  assert.equal(MAP.walkable(coffeeTable),false);
+  const loungeRoute=MAP.path(W.ENTRY,W.SPOTS.lounge.point);
+  for(let i=1;i<loungeRoute.length;i++){
+    const a=loungeRoute[i-1],b=loungeRoute[i],steps=Math.ceil(W.distance(a,b)/2);
+    for(let n=0;n<=steps;n++){
+      const point=[a[0]+(b[0]-a[0])*n/steps,a[1]+(b[1]-a[1])*n/steps];
+      assert.ok(!MAP.fixtureTops.some(poly=>W.inside(point,poly)),`lounge route crosses a tabletop at ${point}`);
+    }
+  }
+});
+
+test('会议室旁立柱和绿植不可穿越，所有工位入场路线从旁边绕过',()=>{
+  for(const point of [[650,303],[620,319]]){
+    assert.ok(MAP.sceneBlockers.some(poly=>W.inside(point,poly)));
+    assert.equal(MAP.walkable(point),false);
+  }
+  for(const desk of O.DESKS){
+    const route=MAP.path(W.ENTRY,MAP.seat(desk.id).approach);
+    for(let i=1;i<route.length;i++){
+      const a=route[i-1],b=route[i],steps=Math.ceil(W.distance(a,b)/2);
+      for(let n=0;n<=steps;n++){
+        const point=[a[0]+(b[0]-a[0])*n/steps,a[1]+(b[1]-a[1])*n/steps];
+        assert.ok(!MAP.sceneBlockers.some(poly=>W.inside(point,poly)),`${desk.id} crosses the meeting-room planter at ${point}`);
+      }
+    }
+  }
+});
+
+test('左侧电话亭与底部隔断、绿植和长柜不可穿越',()=>{
+  for(const point of [[105,520],[150,500],[250,440],[280,470],[680,820],[700,850],[750,885],[790,920]]){
+    assert.ok(MAP.sceneBlockers.some(poly=>W.inside(point,poly)),`visible furniture at ${point}`);
+    assert.equal(MAP.walkable(point),false,`furniture must be blocked at ${point}`);
+  }
+  for(const destination of [W.SPOTS.printer.point,W.SPOTS.reception.point]){
+    const route=MAP.path(W.ENTRY,destination);
+    for(let i=1;i<route.length;i++)assert.ok(MAP.clear(route[i-1],route[i]));
+  }
+});
+
+test('右侧绿植书架、打印柜旁盆栽和底边立柱不可穿越',()=>{
+  for(const point of [[1120,710],[1190,690],[1240,650],[1080,750],[250,630],[265,650],[480,755],[500,790],[530,795]]){
+    assert.ok(MAP.sceneBlockers.some(poly=>W.inside(point,poly)),`visible furniture at ${point}`);
+    assert.equal(MAP.walkable(point),false,`furniture must be blocked at ${point}`);
+  }
+  assert.equal(MAP.walkable(MAP.seat('E03').approach),true);
+  assert.equal(MAP.walkable([1120,649.6]),false,'the former chair approach landed on the right-side pillar');
+});
+
+test('工位间原中线遇到花盆台面时改道',()=>{
+  assert.equal(MAP.clear([580,583],[750,677]),false,'the former mid-aisle segment now meets a planter');
+  const route=MAP.path(MAP.seat('A01').approach,MAP.seat('F03').approach);
+  for(let i=1;i<route.length;i++)assert.ok(MAP.clear(route[i-1],route[i]));
+});
+
+test('七组工位右上角柜体台面和侧面都不可通行',()=>{
+  for(const point of [[780,405],[790,425],[770,440],[865,535],[875,540],[540,480],[550,485]]){
+    assert.ok(MAP.podCabinets.some(poly=>W.inside(point,poly)));
+    assert.equal(MAP.walkable(point),false,`visible cabinet must be blocked at ${point}`);
+  }
+  for(const desk of O.DESKS){
+    const seat=MAP.seat(desk.id);
+    assert.ok(MAP.walkable(seat.approach),`${desk.id} approach remains reachable`);
+    const route=MAP.path(W.ENTRY,seat.approach);
+    for(let i=1;i<route.length;i++){
+      const a=route[i-1],b=route[i],steps=Math.ceil(W.distance(a,b)/2);
+      for(let n=0;n<=steps;n++){
+        const point=[a[0]+(b[0]-a[0])*n/steps,a[1]+(b[1]-a[1])*n/steps];
+        assert.ok(!MAP.podCabinets.some(poly=>W.inside(point,poly)),`${desk.id} crosses a cabinet at ${point}`);
+      }
+    }
+  }
+});
+
+test('七组工位后侧花盆台面不可通行，接水点位于茶水柜前空过道',()=>{
+  for(const point of [[490,470],[500,465],[515,480],[525,490],[1010,368.5]]){
+    assert.ok(MAP.podPlanters.some(poly=>W.inside(point,poly)));
+    assert.equal(MAP.walkable(point),false,`planter shelf must be blocked at ${point}`);
+  }
+  assert.ok(MAP.walkable(W.PANTRY));
+  assert.ok(!MAP.podPlanters.some(poly=>W.inside(W.PANTRY,poly)));
+  for(const desk of O.DESKS)assert.doesNotThrow(()=>MAP.path(MAP.seat(desk.id).approach,W.PANTRY));
 });
 
 test('会议室停靠点在室内，路线只通过指定门洞进出',()=>{

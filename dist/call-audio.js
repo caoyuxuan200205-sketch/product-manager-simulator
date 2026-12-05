@@ -32,6 +32,7 @@
     clearTimeout(loopTimer);
     loopTimer=null;
     mode=null;
+    if(root.CallVoice)root.CallVoice.stop();
     if(activeSource){
       try{activeSource.stop();}catch{}
       activeSource=null;

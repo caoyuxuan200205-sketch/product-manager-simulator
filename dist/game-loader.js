@@ -1,5 +1,6 @@
 (function(){
   'use strict';
+  if(window.__PM_MOBILE)return; // 移动端已由 h5-runtime.js 拦截，跳过资源加载。
   // Match a 90% browser layout while keeping the browser's own zoom at 100%.
   const displayScale=.9,scaledSheets=new WeakSet();
   window.GameDisplay={scale:displayScale,rect:r=>r&&Object.fromEntries(['x','y','left','right','top','bottom','width','height'].map(k=>[k,r[k]/displayScale]))};

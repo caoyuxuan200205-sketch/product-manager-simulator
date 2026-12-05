@@ -16,7 +16,7 @@ function join(c, people, p) {
   assert.equal(p.state, '已入职'); return p;
 }
 
-test('入职当天：收件箱自动收到 HR 入职指引 + 上级目标对齐', () => {
+test('入职当天：收件箱自动收到 HR 会议邀请 + 上级目标对齐', () => {
   const { c } = setup();
   const msgs = c.spine.messages;
   assert.ok(msgs.length >= 2, '至少 2 封入职消息');
@@ -24,6 +24,8 @@ test('入职当天：收件箱自动收到 HR 入职指引 + 上级目标对齐'
   assert.ok(hr, '存在 HR 消息');
   assert.match(hr.subject, /入职|欢迎/, 'HR 消息有标题');
   assert.match(hr.text, /HRBP|人事/, 'HR 正文含身份说明');
+  assert.match(hr.subject, /入职会议邀请/, '入职指引改为会议邀请');
+  assert.match(hr.text, /参加入职会议/, '提示参会入口');
   const boss = msgs.find(m => m.from === 'boss');
   assert.ok(boss && /目标/.test(boss.subject), '上级消息有目标标题');
   assert.ok(msgs.every(m => m.read === false), '入职消息默认未读');

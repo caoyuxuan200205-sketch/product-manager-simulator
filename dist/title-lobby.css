@@ -115,6 +115,7 @@ body:has(.title-lobby){overflow:hidden;background:#071320}
 .audio-settings-dialog .audio-contact-card:focus-visible{outline:2px solid #b5fcff;outline-offset:4px}
 .audio-settings-dialog .audio-contact-card .audio-setting-title{font-size:17px;font-weight:600;letter-spacing:.06em;color:#e3f4ff}
 .audio-settings-dialog .audio-contact-card .audio-setting-note{display:block;margin:12px 0 0}
+.audio-settings-dialog .audio-privacy-card{margin-top:12px}
 .audio-settings-dialog .audio-setting-volume output{min-width:62px;font-size:22px;font-weight:700;color:#a6f6ff;text-shadow:0 0 12px #4ee5ef44}
 #modal.audio-settings-dialog input[type=range]{appearance:none;-webkit-appearance:none;height:14px;border:1px solid #73c9e875;border-radius:2px;background:repeating-linear-gradient(90deg,transparent 0 11px,#102d40 11px 13px),linear-gradient(90deg,#4ee5ef 0%,#b5fcff var(--audio-level),#294a5f var(--audio-level),#294a5f 100%);box-shadow:0 0 12px #4ee5ef15;outline-offset:7px}
 #modal.audio-settings-dialog input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:12px;height:26px;border:1px solid #c5fbff;border-radius:3px;background:linear-gradient(#e5ffff,#60e2f1);box-shadow:0 0 10px #4ee5ef90;cursor:ew-resize}

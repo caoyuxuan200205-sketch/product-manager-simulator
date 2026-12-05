@@ -32,7 +32,7 @@ test('存档往返稳定，非法组织环可被捕获',()=>{
   const {O,c,people}=boot();O.ensure(c,people);const copy=JSON.parse(JSON.stringify(c));O.ensure(copy,people);assert.equal(JSON.stringify(copy.org),JSON.stringify(c.org));copy.org.units.company.parentId='team-incubator';assert.ok(O.validate(copy).some(e=>e.includes('成环')));
 });
 function uiBoot(){
-  const x=boot(),elements={},make=()=>({style:{},innerHTML:'',textContent:'',value:'',clientWidth:900,clientHeight:620,events:{},addEventListener(k,fn){this.events[k]=fn;},classList:{add(){},remove(){}},setPointerCapture(){},hasPointerCapture(){return false;},getBoundingClientRect(){return {left:0,top:0};}});for(const id of ['org-viewport','org-canvas','org-zoom','org-search','org-search-results'])elements[id]=make();const shell=make();shell.querySelector=s=>elements[s.slice(1)];x.ctx.document={getElementById:id=>elements[id]||null,querySelector:s=>s==='.org-page'?shell:null};x.ctx.state={page:'orgchart',career:x.c};x.ctx.people=x.people;x.ctx.persistCareer=()=>{};vm.runInContext(fs.readFileSync(path.join(__dirname,'../dist/orgchart-ui.js'),'utf8'),x.ctx);let html='';x.ctx.render=()=>{html=x.ctx.OrgChartUI.page();x.ctx.OrgChartUI.mount();};x.ctx.render();return {...x,elements,shell,UI:x.ctx.OrgChartUI,html:()=>html};
+  const x=boot(),elements={},make=()=>({style:{},innerHTML:'',textContent:'',value:'',clientWidth:900,clientHeight:620,events:{},addEventListener(k,fn){this.events[k]=fn;},classList:{add(){},remove(){}},setPointerCapture(){},hasPointerCapture(){return false;},getBoundingClientRect(){return {left:0,top:0};}});for(const id of ['org-viewport','org-canvas','org-zoom','org-search','org-search-results'])elements[id]=make();const shell=make();shell.querySelector=s=>elements[s.slice(1)];x.ctx.document={getElementById:id=>elements[id]||null,querySelector:s=>s==='.org-page'?shell:null};x.ctx.state={page:'orgchart',career:x.c};x.ctx.people=x.people;x.ctx.teamPage=()=>'<div class="team-test">团队管理内容</div>';x.ctx.persistCareer=()=>{};vm.runInContext(fs.readFileSync(path.join(__dirname,'../dist/orgchart-ui.js'),'utf8'),x.ctx);let html='';x.ctx.render=()=>{html=x.ctx.OrgChartUI.page();x.ctx.OrgChartUI.mount();};x.ctx.render();return {...x,elements,shell,UI:x.ctx.OrgChartUI,html:()=>html};
 }
 test('组织页提供汇报链、全公司、节点详情与岗位构成',()=>{
   const x=uiBoot();assert.match(x.html(),/>公司介绍</);assert.match(x.html(),/>组织架构</);assert.match(x.html(),/org-connectors/);assert.match(x.html(),/is-player is-selected/);assert.match(x.html(),/正式汇报/);assert.match(x.html(),/项目带教/);assert.match(x.elements['org-canvas'].style.transform,/translate/);x.UI.action('scope',{scope:'all'});assert.match(x.html(),/技术平台中心/);x.UI.action('select',{id:'unit:team-incubator'});assert.match(x.html(),/83 \/ 100/);assert.match(x.html(),/岗位构成/);assert.match(x.html(),/前端\/客户端/);
@@ -52,3 +52,29 @@ test('画布支持指针拖动与键盘缩放，不依赖动画回调解锁',()=
 test('脚本顺序和入口完整，工作台已移除并含 P0.5 样式',()=>{
   const read=f=>fs.readFileSync(path.join(__dirname,'../dist',f),'utf8'),index=read('index.html'),app=read('app.js'),css=read('orgchart.css');assert.ok(index.indexOf('orgchart.js?')<index.indexOf('orgchart-ui.js?'));assert.ok(index.indexOf('orgchart-ui.js?')<index.indexOf('app.js?'));assert.match(app,/\['orgchart','building','公司'\]/);assert.doesNotMatch(app,/\['dashboard','grid','工作台'\]/);assert.match(app,/OrgChart\?\.ensure/);assert.match(css,/type-businessGroup/);assert.match(css,/org-family-grid/);
 });
+
+
+test('团队整合进公司页签，组织图入口直接打开团队且保留图视角',()=>{
+  const x=uiBoot(),camera=x.elements['org-canvas'].style.transform;
+  assert.match(x.html(),/>团队</);
+  x.UI.action('company-tab',{tab:'team'});
+  assert.equal(x.ctx.state.page,'orgchart');assert.equal(x.ctx.state.companyTab,'team');
+  assert.match(x.html(),/company-team-page/);assert.match(x.html(),/团队管理内容/);
+  assert.doesNotMatch(x.html(),/org-connectors/);
+  x.UI.action('company-tab',{tab:'org'});assert.equal(x.elements['org-canvas'].style.transform,camera);
+  x.UI.action('members');assert.equal(x.ctx.state.page,'orgchart');assert.equal(x.ctx.state.companyTab,'team');assert.match(x.html(),/company-team-page/);
+});
+
+test('组织架构画布支持一键全屏与退出全屏',()=>{
+  const x=uiBoot();
+  assert.match(x.html(),/data-org="fullscreen"/);
+  assert.doesNotMatch(x.html(),/is-fullscreen/);
+  x.elements['org-viewport'].clientWidth=1600;
+  x.elements['org-viewport'].clientHeight=900;
+  x.UI.action('fullscreen');
+  assert.match(x.html(),/org-chart-panel is-fullscreen/);
+  assert.match(x.html(),/退出全屏/);
+  x.shell.events.keydown({key:'Escape',preventDefault(){},stopPropagation(){}});
+  assert.doesNotMatch(x.html(),/org-chart-panel is-fullscreen/);
+});
+

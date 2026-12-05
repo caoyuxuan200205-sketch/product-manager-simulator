@@ -13,6 +13,6 @@
   return {version:VERSION,type:npc?'npc:'+npc:type,base:spec[0],perLevel:spec[1],personal,level,maxMp:Math.min(240,spec[0]+personal+(level-1)*spec[1])};
  }
  const uses=m=>m.manaVersion===VERSION;
- const regen=(m,f)=>Math.max(m.manaRules.turnMin,Math.min(m.manaRules.turnMax,Math.round(f.maxMp*m.manaRules.turnPercent)));
+ const regen=(m,f)=>{const base=Math.max(m.manaRules.turnMin,Math.min(m.manaRules.turnMax,Math.round(f.maxMp*m.manaRules.turnPercent))),delta=Number.isFinite(f.turnMpDelta)?f.turnMpDelta:0;return Math.max(Math.max(1,m.manaRules.turnMin-1),Math.min(m.manaRules.turnMax+2,base+delta));};
  const api={VERSION,RULES,calculate,uses,regen};root.CombatMana=api;if(typeof module!=='undefined')module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

@@ -18,10 +18,10 @@ test('五岗适配取四项真实基础能力加权，玩家与人物档案数�
 });
 function input(c,people,overrides={}){return {...H.draft(c,people),...overrides};}
 function run(c,choice='listen'){while(H.active(c).phase==='live'){const m=H.active(c);if(m.pending)H.decide(c,m.pending.options.some(o=>o.id===choice)?choice:m.pending.options[0].id);else H.step(c);}H.pitch(c,'honest');return H.active(c);}
-test('报名校验先于扣费：不足行动力、离职成员、冷却与重复报名',()=>{
-  const {c,people}=boot();const d=input(c,people);c.ap=1;assert.throws(()=>H.start(c,people,d),/行动力/);assert.equal(c.ap,1);c.ap=6;
+test('免费报名仍校验离职成员、冷却与重复报名，低行动力可开赛',()=>{
+  const {c,people}=boot();const d=input(c,people);c.ap=1;H.start(c,people,d);assert.equal(c.ap,1);H.abandon(c);c.day=6;c.ap=6;
   const invalid=structuredClone(d);invalid.assignments.dev='999';assert.throws(()=>H.start(c,people,invalid),/不在职/);assert.equal(c.ap,6);
-  H.start(c,people,d);assert.equal(c.ap,4);assert.throws(()=>H.start(c,people,d),/当前邀请赛/);H.abandon(c);assert.throws(()=>H.start(c,people,d),/第 6/);c.day=6;H.start(c,people,d);assert.equal(H.active(c).edition,2);
+  H.start(c,people,d);assert.equal(c.ap,6);assert.throws(()=>H.start(c,people,d),/当前邀请赛/);H.abandon(c);assert.throws(()=>H.start(c,people,d),/第 11/);c.day=11;H.start(c,people,d);assert.equal(H.active(c).edition,3);
 });
 test('旧存档惰性初始化不改变原有项目或资金',()=>{const {c}=boot();c.projects=[{id:'old'}];H.ensure(c);H.ensure(c);assert.equal(c.cash,1000);assert.deepEqual(c.projects,[{id:'old'}]);assert.equal(c.hackathon.history.length,0);});
 test('五岗兼任分摊产出，疲劳降低岗位有效能力',()=>{const {c,people}=boot();const m=H.start(c,people);const p=m.team[0];m.assignments=Object.fromEntries(Object.keys(H.ROLES).map(k=>[k,p.id]));const shared=H.rolePower(m,'dev');const other=m.team.find(x=>x.id!==p.id);for(const k of ['product','research','intel','pitch'])m.assignments[k]=other.id;const solo=H.rolePower(m,'dev');assert.ok(solo>shared*1.5);p.fatigue=70;assert.ok(H.rolePower(m,'dev')<solo);});
@@ -120,17 +120,16 @@ test('赛后休整（P2）：疲劳定天数、项目产能七成、谈心提前
   Project.assignSeat(c,people,t.id,1,p.id);
   const ability=Object.entries(t.weights).reduce((s,[k,w])=>s+(p.archetype.realAbilities[k]||0)*w,0);
   const before=t.progress,room=t.effort-t.progress;
-  const lines=Project.tick(c,people);
+  Project.advanceWork(c,people,c.project,t,'talent:'+p.id,180);
   const expected=Math.min(room,(14+ability*0.18)*0.7*Project.staffing(c,people,t).speedMul);
   assert.ok(Math.abs(t.progress-before-expected)<0.51,`休整产能七成：推进 ${Math.round(t.progress-before)} ≈ 期望 ${expected.toFixed(1)}`);
-  assert.ok(lines.some(l=>l.includes('赛后休整')),'日志标注休整状态');
   // 谈心提前唤醒
   const text=Mindset.talk(c,p);
   assert.match(text,/满状态归队/);
   assert.equal(p.recoveringUntil,undefined,'谈心后休整清除');
-  const after=Project.tick(c,people);
-  assert.ok(after.every(l=>!l.includes('赛后休整')),'唤醒后不再标注休整');
-  // 到期自然恢复
-  const q=people.find(x=>String(x.id)===String((members[1]||members[0]).id));
-  if(q&&q.recoveringUntil){c.day+=q.recoveringUntil;const done=Project.tick(c,people);assert.ok(done.every(l=>!l.includes('赛后休整')),'休整到期自然恢复');}
+  // 到期自然恢复也通过实际工作入口验证，而非旧日结产能接口。
+  p.recoveringUntil=c.day+1;c.day+=2;const progress=t.progress;
+  const full=Math.min(t.effort-t.progress,(14+ability*.18)*Project.staffing(c,people,t).speedMul);
+  Project.advanceWork(c,people,c.project,t,'talent:'+p.id,180);
+  assert.ok(Math.abs(t.progress-progress-full)<.51,'到期后按全额产能工作');
 });

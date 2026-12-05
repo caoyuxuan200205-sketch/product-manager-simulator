@@ -30,7 +30,7 @@ const {chromium}=require('C:/Users/24203/.cache/codex-runtimes/codex-primary-run
     assert.equal(await page.evaluate(()=>Career.clock(state.career).speed),2);
     await page.locator('#office-clock-pause').click();
     await page.waitForTimeout(700);
-    assert.ok(await page.evaluate(before=>Career.clock(state.career).minute>before),paused.minute);
+    assert.ok(await page.evaluate(before=>Career.clock(state.career).minute>before,paused.minute));
     await page.evaluate(()=>OfficeSocial.show('talent:25'));
     await page.waitForTimeout(150);
     const reading=await page.evaluate(()=>Career.clock(state.career).minute);
@@ -38,13 +38,14 @@ const {chromium}=require('C:/Users/24203/.cache/codex-runtimes/codex-primary-run
     assert.equal(await page.evaluate(()=>Career.clock(state.career).minute),reading,'reading social card holds clock');
     await page.evaluate(()=>OfficeSocial.close(false));
     await page.waitForTimeout(500);
-    assert.ok(await page.evaluate(before=>Career.clock(state.career).minute>before),reading);
+    assert.ok(await page.evaluate(before=>Career.clock(state.career).minute>before,reading));
     await page.evaluate(()=>{const t=Career.clock(state.career);t.minute=1079.5;t.paused=false;});
-    await page.waitForFunction(()=>Career.clock(state.career).minute===1080&&document.querySelector('#modal')?.open,null,{timeout:5000});
+    await page.waitForFunction(()=>Career.clock(state.career).minute>1080,null,{timeout:5000});
     assert.equal(await page.evaluate(()=>state.career.day),1,'18:00 must not auto-settle the day');
-    assert.equal(await page.locator('#office-clock-label').textContent(),'18:00');
+    assert.equal(await page.evaluate(()=>Career.clock(state.career).paused),false);
+    assert.equal(await page.evaluate(()=>document.querySelector('#modal').open),false);
     assert.deepEqual(errors,[]);
     await page.screenshot({path:'.shots/office-clock-end-of-day.png',animations:'disabled'});
-    console.log(JSON.stringify({start:start.label,end:'18:00',paused:true,speed:2,day:1,errors}));
+    console.log(JSON.stringify({start:start.label,end:'18:00后继续流动',paused:false,speed:2,day:1,errors}));
   }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

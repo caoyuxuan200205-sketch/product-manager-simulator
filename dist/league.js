@@ -203,7 +203,7 @@
       l.clubIds.indexOf(a.id)-l.clubIds.indexOf(b.id));
   }
   function fixtures(c,round){c=c||root.state?.career||{};const l=ensure(c),r=Math.max(1,Math.min(30,Number(round)||Math.max(1,l.currentRound+1)));return l.rounds[r-1]||[];}
-  function prize(rank){return rank===1?3000:rank===2?2000:rank===3?1500:rank<=8?1000:600;}
+  function prize(rank){return rank===1?12000:rank===2?8000:rank===3?5500:rank<=8?3500:rank<=12?2000:1200;}
   function seasonSummary(c,season=ensure(c).season){
     const l=ensure(c);let entry=l.history.find(h=>h.season===Number(season));
     if(entry?.summaryVersion===1)return entry;

@@ -59,3 +59,54 @@ test('旧版 1–3F 工位一次性迁至 3–5F，装修和关系数据保留',
   assert.equal(c.office.decor.workspaceCarpet,'warm-greige');assert.equal(c.office.social.relationships.keep,true);
   O.ensure(c,people);assert.equal(O.locate(c,'player'),'3:A01');
 });
+
+test('各公司开局同事全部入座，团队区八个空位可选且预留状态可存档',()=>{
+  for(const tier of ['startup','unicorn','bigtech']){
+    const {O,c,people}=boot();c.company.id=tier;
+    assert.equal(O.initializeSeating(c,people),true);
+    const colleagues=O.roster(c,people).filter(m=>m.kind==='colleague');
+    assert.ok(colleagues.length>0);
+    assert.ok(colleagues.every(m=>O.locate(c,m.ref)),tier+' every colleague seated');
+    assert.equal(O.locate(c,'player'),null);
+    assert.equal(O.seatChoices(c).length,8);
+    assert.ok(c.office.seating.reserved.every(k=>!c.office.assignments[k]));
+    const fixed=JSON.parse(JSON.stringify(c.office.assignments));
+    assert.equal(O.initializeSeating(c,people),false);
+    assert.deepEqual(JSON.parse(JSON.stringify(c.office.assignments)),fixed);
+    const restored=JSON.parse(JSON.stringify(c));O.ensure(restored,people);
+    assert.equal(O.seatChoices(restored).length,8);
+    assert.deepEqual(restored.office.seating.reserved,Array.from(c.office.seating.reserved));
+  }
+});
+
+test('选座和新人就近入座不移动同事、不扣资源，自动安排不占用团队预留位',()=>{
+  const {O,c,people}=boot();people.forEach(p=>{p.state='待面试';});
+  O.initializeSeating(c,people);
+  const fixed={...c.office.assignments},empty=c.office.seating.reserved.slice();
+  O.choosePlayerSeat(c,people,'3:F04');
+  assert.equal(O.locate(c,'player'),'3:F04');
+  assert.equal(empty.filter(k=>!c.office.assignments[k]).length,7);
+  assert.throws(()=>O.choosePlayerSeat(c,people,'4:A01'),/预留/);
+  O.autoArrange(c,people,3);
+  assert.equal(empty.filter(k=>!c.office.assignments[k]).length,7);
+  const candidates=people.filter(p=>!p.orgEmployee).slice(0,8);
+  for(let i=0;i<candidates.length;i++){
+    const p=candidates[i];p.state='已入职';
+    const seat=O.seatNewMember(c,people,p);
+    assert.ok(seat);if(i<7)assert.ok(empty.includes(seat));
+    assert.equal(O.seatNewMember(c,people,p),seat);
+  }
+  for(const [seat,ref] of Object.entries(fixed))assert.equal(c.office.assignments[seat],ref);
+  assert.equal(c.ap,6);assert.equal(c.cash,9999);assert.equal(c.day,1);
+  assert.equal(Object.values(c.office.assignments).length,new Set(Object.values(c.office.assignments)).size);
+  const restored=JSON.parse(JSON.stringify(c));O.ensure(restored,people);
+  assert.equal(O.locate(restored,'player'),'3:F04');
+  assert.equal(O.locate(restored,'talent:'+candidates[0].id),O.locate(c,'talent:'+candidates[0].id));
+});
+
+test('已有自定义工位的旧存档不被开局安排覆盖',()=>{
+  const {O,c,people}=boot();O.assign(c,people,5,'G04','player');
+  const before=JSON.stringify(c.office);
+  assert.equal(O.initializeSeating(c,people),false);
+  assert.equal(JSON.stringify(c.office),before);
+});
