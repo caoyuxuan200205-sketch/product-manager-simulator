@@ -52,6 +52,8 @@ const output = '.shots/office-visual-style';
     await waitForArt();
     await page.waitForFunction(() => OfficeActor.snapshots().some(s => s.ready && s.phase === 'working'));
     assert.equal(await mode('original').getAttribute('aria-pressed'), 'true');
+    const railColor = () => page.locator('.sidebar').evaluate(el => getComputedStyle(el).backgroundColor);
+    const originalRail = await railColor();
     const geometry = () => page.evaluate(() => {
       const vp = document.querySelector('#office-viewport');
       return [vp.scrollLeft, vp.scrollTop, document.querySelector('.office-map-tools output').textContent,
@@ -67,6 +69,14 @@ const output = '.shots/office-visual-style';
     assert.ok(await page.evaluate(() => originalCanvas === document.querySelector('#office-actor-layer') &&
       originalCanvas.width > 1536 && getComputedStyle(originalCanvas).imageRendering === 'auto'));
     await page.screenshot({ path: output + '/pixel.png' });
+    assert.notEqual(await railColor(), originalRail);
+    const pin = page.locator('.sidebar-pin');
+    await pin.click();
+    await page.waitForFunction(() => document.querySelector('.sidebar').offsetWidth >= 219);
+    await page.screenshot({ path: output + '/pixel-workspace.png' });
+    await pin.click();
+    await page.mouse.move(400, 190);
+    await page.waitForFunction(() => document.querySelector('.sidebar').offsetWidth < 80);
     const actor = await page.evaluate(() => OfficeActor.snapshots().find(s =>
       s.floor === 3 && s.ready && s.phase === 'working' && s.position[0] > 640 && s.position[0] < 840).ref);
     const hit = page.locator('[data-office="actor-select"][data-ref="' + actor + '"]');
@@ -100,12 +110,20 @@ const output = '.shots/office-visual-style';
     }, actor);
     await page.waitForFunction(() => window.voxelRows.has(3));
     await captureActor('drinking-detail');
+    await hit.click();
+    await page.locator('[data-office="social-details"]').click();
+    const profile = page.locator('.office-social-card:not(.office-quick-menu)');
+    await profile.waitFor();
+    assert.equal(await profile.evaluate(el => getComputedStyle(el).borderTopLeftRadius), '2px');
+    await profile.screenshot({path:output + '/pixel-profile.png'});
+    await profile.locator('[data-office="social-close"]').click();
     await page.locator('[data-office="decor-open"]').click();
     await page.locator('[data-material="oak"]').click();
     const oak = page.locator('[data-decor-image][visibility="visible"]');
     await oak.waitFor({state:'attached'});
     assert.match(await oak.getAttribute('href'), /pixel\/lobby-oak/);
     await mode('original').click();
+    assert.equal(await railColor(), originalRail);
     await oak.waitFor({state:'attached'});
     assert.match(await oak.getAttribute('href'), /decor\/lobby-oak/);
     await page.locator('.office-decor-footer [data-office="decor-cancel"]').click();
@@ -125,15 +143,34 @@ const output = '.shots/office-visual-style';
     assert.doesNotMatch(await page.locator('.office-background').getAttribute('src'), /pixel/);
     await mode('pixel').click();
     await waitForArt();
+    await mode('pixel').evaluate(el => Promise.allSettled(el.getAnimations().map(animation => animation.finished)));
     await page.screenshot({ path: output + '/mobile.png' });
     assert.ok(await page.evaluate(() => {
       const b = document.querySelector('.office-style-switch').getBoundingClientRect();
       const clock = document.querySelector('.office-map-footer').getBoundingClientRect();
+      const manage = document.querySelector('.work-manage-button').getBoundingClientRect();
+      const zoom = document.querySelector('.office-map-tools').getBoundingClientRect();
+      const separate = !zoom.width || zoom.bottom <= manage.top || zoom.left >= manage.right;
       return b.left >= 0 && b.right <= innerWidth + 1 && b.bottom < clock.top &&
-        document.documentElement.scrollWidth <= innerWidth + 1;
+        separate && document.documentElement.scrollWidth <= innerWidth + 1;
     }));
+    async function inspectPopup(section, screenshot) {
+      await page.locator('.sidebar [data-page="'+section+'"]').click();
+      const dialog = page.locator('dialog.message-window[open]');
+      await dialog.waitFor();
+      const bounds = await dialog.boundingBox();
+      const footer = await page.locator('.office-map-footer').boundingBox();
+      assert.ok(bounds.y + bounds.height <= footer.y + 1, section + ' covers the clock');
+      assert.equal(await dialog.evaluate(el => getComputedStyle(el).clipPath), 'none');
+      await page.screenshot({ path: output + '/' + screenshot + '.png' });
+      await dialog.locator('.message-window-close').click();
+      await dialog.waitFor({state:'hidden'});
+    }
+    await inspectPopup('calendar','pixel-calendar-mobile');
     await page.setViewportSize({ width: 1440, height: 900 });
     await waitForActorResolution();
+    await inspectPopup('messages','pixel-inbox');
+    await inspectPopup('calendar','pixel-calendar');
     const cdp = await page.context().newCDPSession(page);
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 2, mobile: false });
     await waitForActorResolution();

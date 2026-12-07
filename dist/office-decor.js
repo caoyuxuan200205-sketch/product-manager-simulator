@@ -106,11 +106,12 @@
     card.hidden=!isOpen();trigger?.setAttribute('aria-expanded',String(isOpen()));
     host?.classList.toggle('office-decorating',isOpen());
     layer?.classList.toggle('is-editing',isOpen());layer?.setAttribute('data-category',category);renderPicker();
+    root.OfficePixelBackdrop?.syncDecor?.();
     if(!isOpen())return;
     const config=CATEGORIES[category],current=currentSession().current;
     const pending=Object.entries(sessions()).filter(([,s])=>s.current!==saved(s.c,1,s.category,s.pod));
     const active=root.document.activeElement,focus=card.contains?.(active)?active?.dataset:null;
-    card.innerHTML=`<div class="office-decor-heading"><div><small>装修试验 / 3F</small><h2 id="office-decor-title">${config.title}</h2></div>${B('cancel','×','aria-label="取消全部预览并关闭"')}</div>
+    card.innerHTML=`<div class="office-decor-heading"><div><small>空间装修 · 3F</small><h2 id="office-decor-title">${config.title}</h2></div>${B('cancel','×','aria-label="取消全部预览并关闭"')}</div>
       <div class="office-decor-tabs" role="group" aria-label="选择装修区域">${Object.entries(CATEGORIES).map(([id,c])=>B('category',c.label,`data-category="${id}" aria-pressed="${category===id}"`)).join('')}</div>
       <p class="office-decor-intro">${config.intro}</p>
       ${category==='desk'?`<div class="office-decor-pods" role="group" aria-label="第一步：选择办公桌">${PODS.map(p=>B('pod',`${p.id} 区<small>${material(deskSessions[p.id].current,'desk').short}</small>`,`data-pod="${p.id}" aria-pressed="${p.id===selectedPod}"`)).join('')}</div><p class="office-decor-target">正在编辑：${selectedPod}01–${selectedPod}04 · 四人桌组</p>`:'<p class="office-decor-target">也可以直接点击地图中的 A–G 桌组进行换桌。</p>'}
@@ -130,11 +131,11 @@
   }
   function paint(){
     if(!layer||!session)return;
-    const serial=++loadSerial,activeLayer=layer,requests=new Map();loadStates={};ready=false;
+    const serial=++loadSerial,activeLayer=layer,requests=new Map(),native3d=!!root.OfficePixelBackdrop?.isReady?.();loadStates={};ready=false;
     for(const [key,s]of Object.entries(sessions())){
       const id=s.current,m=material(id,s.category),original=source(id,s.category,s.pod),target=layer.querySelector(selector(key));
       const src=root.OfficeUI?.artForStyle?.(original)??original;
-      target.setAttribute('visibility','hidden');loadStates[key]={ready:!src||loaded.has(src),message:`正在加载${m.name}…`};
+      target.setAttribute('visibility','hidden');loadStates[key]={ready:native3d||!src||loaded.has(src),message:`正在加载${m.name}…`};
       const done=()=>{
         if(serial!==loadSerial||layer!==activeLayer||sessions()[key]?.current!==id)return;
         if(src){target.setAttribute('href',src);target.setAttribute('visibility','visible');}
@@ -143,6 +144,7 @@
       if(!src||loaded.has(src)){done();continue;}
       const fail=()=>{
         if(serial!==loadSerial||layer!==activeLayer)return;
+        if(root.OfficePixelBackdrop?.isReady?.()){loadStates[key]={ready:true};refreshStatus();return;}
         loadStates[key]={ready:false,message:'款式加载失败，暂时显示原样。请重新选择重试，或恢复原样。'};refreshStatus();
         if(!isOpen())root.toast?.(`${itemLabel(key)}加载失败，已暂时显示原样；存档选择未改变。`);
       };
@@ -156,6 +158,11 @@
       img.onerror=()=>{const waiters=loading.get(src)||[];loading.delete(src);waiters.forEach(c=>c.fail());};img.src=src;
     }
     refreshStatus();
+    root.OfficePixelBackdrop?.syncDecor?.();
+  }
+  function currentState(){
+    if(!session)return null;
+    return {floor:session.current,carpet:carpetSession.current,desks:Object.fromEntries(Object.entries(deskSessions).map(([k,s])=>[k,s.current])),editing:isOpen(),category,selectedPod};
   }
   function close(restoreFocus=false){
     if(!session)return;
@@ -170,8 +177,8 @@
     host=shell;
     if(floor<3){trigger=layer=picker=card=null;++loadSerial;return;}
     trigger=root.document.createElement('button');trigger.type='button';trigger.className='office-soft office-decor-toggle';
-    trigger.dataset.office='decor-open';trigger.textContent=floor===3?'装修试验':'装修 · 仅 3F';trigger.disabled=floor!==3;
-    trigger.title=floor===3?'免费试换工作区地毯、电梯厅地板和 A–G 任一桌组':'装修试验只开放 3 楼';
+    trigger.dataset.office='decor-open';trigger.textContent=floor===3?'空间装修':'装修 · 仅 3F';trigger.disabled=floor!==3;
+    trigger.title=floor===3?'更换工作区地毯、电梯厅地板和 A–G 任一桌组':'空间装修只开放 3 楼';
     trigger.setAttribute('aria-controls','office-decor-panel');trigger.setAttribute('aria-expanded','false');
     shell.querySelector('.office-toolbar').appendChild(trigger);
     layer=picker=card=null;++loadSerial;
@@ -210,5 +217,5 @@
       root.toast?.(`装修已应用${root.officePreview?'（仅本次预览）':''}`);trigger?.focus({preventScroll:true});
     }
   }
-  root.OfficeDecor={MATERIALS,CARPETS,DESK_STYLES,CATEGORIES,FLOOR_PATH,CARPET_PASSAGE_PATH,DESK_PATH,PODS,DESK_ATLAS,source,saved,Preview,mount,unmount,action,close,isOpen,refreshStyle:paint};
+  root.OfficeDecor={MATERIALS,CARPETS,DESK_STYLES,CATEGORIES,FLOOR_PATH,CARPET_PASSAGE_PATH,DESK_PATH,PODS,DESK_ATLAS,source,saved,Preview,mount,unmount,action,close,isOpen,currentState,refreshStyle:paint};
 })(typeof window!=='undefined'?window:globalThis);

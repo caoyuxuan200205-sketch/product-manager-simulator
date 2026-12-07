@@ -39,7 +39,8 @@
     "project-dashboard.css",
     "product-launch.css",
     "combat.css?v=1.0.0",
-    "league-matchday.css?v=1.0.0"
+    "league-matchday.css?v=1.0.0",
+    "pixel-interface.css"
   ],
   "scripts": [
     "internPool.js?v=0.8.5",
@@ -266,6 +267,7 @@
     "equipment-system.js",
     "equipment-ui.js",
     "office-decor.js?v=web-ready-1",
+    "office-pixel-backdrop.js?v=1.0.0",
     "office-ui.js?v=2.11.0",
     "office-messages.js?v=1.3.0",
     "meeting-ui.js?v=1.2.1",

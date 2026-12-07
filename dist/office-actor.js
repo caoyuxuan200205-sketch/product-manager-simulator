@@ -747,6 +747,7 @@
   }
   function drawDoors(){
     const doors=domCache?.doors;
+    let mensOpen=0,womensOpen=0;
     for(const [id,door] of Object.entries(ROOM_DOORS)){
       const spot=W.SPOTS[id],cached=doors?.[id],group=cached?.group||host.querySelector('#office-'+id+'-door');if(!group)continue;
       let open=0;
@@ -757,12 +758,14 @@
         else if(r.phase===spot.closing||r.phase===spot.closingExit)open=Math.max(open,Math.max(0,1-r.elapsed/500));
       }
       const qOpen=Math.round(open*1000)/1000;
+      if(id==='mensRoom')mensOpen=qOpen;else if(id==='womensRoom')womensOpen=qOpen;
       if(cached&&cached.open===qOpen)continue;
       if(cached)cached.open=qOpen;
       group.setAttribute('visibility',qOpen>0?'visible':'hidden');
       const scale=1-qOpen*.82;
       (cached?.leaf||group.querySelector('.office-door-leaf')).setAttribute('transform',`matrix(${scale} 0 0 1 ${door.x*(1-scale)} 0)`);
     }
+    root.OfficePixelBackdrop?.syncDoors?.(mensOpen,womensOpen);
   }
   function draw(){
     if(!ctx||!host?.isConnected)return;

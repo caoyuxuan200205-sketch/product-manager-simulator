@@ -5,6 +5,10 @@
   const styleKey='pm-office-visual-style-v1';
   let visualStyle='original';
   try{if(['pixel','voxel'].includes(root.localStorage.getItem(styleKey)))visualStyle='pixel';}catch{}
+  function applyWorkspaceStyle(){
+    root.document?.documentElement?.setAttribute('data-workspace-style',visualStyle);
+  }
+  applyWorkspaceStyle();
   function artForStyle(src){
     return visualStyle==='pixel'&&src?'assets/office/pixel/'+src.split('/').pop():src;
   }
@@ -16,6 +20,7 @@
   function changeStyle(style){
     if(!['original','pixel'].includes(style)||style===visualStyle)return;
     visualStyle=style;
+    applyWorkspaceStyle();
     try{root.localStorage.setItem(styleKey,style);}catch{}
     const shell=root.document.querySelector('.office-page');
     shell.dataset.visualStyle=style;
@@ -26,6 +31,7 @@
       button.setAttribute('aria-pressed',String(button.dataset.style===style));
     root.OfficeActor?.refreshStyle();
     root.OfficeDecor?.refreshStyle();
+    root.OfficePixelBackdrop?.sync(shell,v.floor,style);
   }
   const foldStorageKey='pm-office-folded-v1';
   let foldResizeObserver;
@@ -172,10 +178,11 @@
       root.OfficeSocial?.mount(root.state.career,shell);
       root.EquipmentUI?.mount(root.state.career,shell);
       root.OfficeDecor?.mount(root.state.career,v.floor,shell);
+      root.OfficePixelBackdrop?.sync(shell,v.floor,visualStyle);
     }
     const displayScale=root.GameDisplay?.scale||1;
     shell.style.height=`calc((100dvh - ${shell.getBoundingClientRect().top}px) / ${displayScale})`;
-    const fitCanvas=()=>{const width=Math.min(viewport.clientWidth,viewport.clientHeight*1.5)*v.zoom;canvas.style.width=width+'px';canvas.style.marginTop=Math.max(0,(viewport.clientHeight-width/1.5)/2)+'px';};
+    const fitCanvas=()=>{const width=Math.min(viewport.clientWidth,viewport.clientHeight*1.5)*v.zoom;canvas.style.width=width+'px';canvas.style.marginTop=Math.max(0,(viewport.clientHeight-width/1.5)/2)+'px';root.OfficePixelBackdrop?.resize();};
     fitCanvas();viewport.scrollLeft=v.scrollX;viewport.scrollTop=v.scrollY;
     root.OfficeMessages?.mount(root.state.career,shell);
     root.OfficeUI.resizeObserver?.disconnect();

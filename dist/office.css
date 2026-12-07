@@ -140,6 +140,10 @@
 .office-toolbar .office-style-switch button{white-space:nowrap;border:0;border-radius:4px;padding:5px 8px;background:transparent;color:#d0dfe4;font-size:11px;line-height:1.4}
 .office-toolbar .office-style-switch button[aria-pressed="true"]{background:#c5e6de;color:#183a38;font-weight:700}
 .office-page[data-visual-style="pixel"] :is(.office-background,.office-restroom-doors image,.office-decor-floor image){image-rendering:pixelated}
+.office-3d-backdrop{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0}
+.office-page[data-visual-style="pixel"] .office-canvas[data-pixel-3d="ready"] .office-background{opacity:0}
+.office-page[data-visual-style="pixel"] .office-canvas[data-pixel-3d="ready"] .office-decor-floor{display:none;opacity:0}
+.office-page[data-visual-style="pixel"] .office-canvas[data-pixel-3d="ready"] .office-restroom-doors{opacity:0}
 .office-page[data-visual-style="pixel"] .office-actor-layer{filter:saturate(.84)}
 .office-seat.shift-away>.office-avatar,.office-seat.shift-away>.office-initial,.office-seat.shift-away>.office-player-desk-anchor{visibility:hidden}
 .office-seat.shift-away>.office-seat-label{opacity:.3}

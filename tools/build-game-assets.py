@@ -65,7 +65,7 @@ while urls - seen:
     # Shadow DOM views also attach stylesheet links from JavaScript templates.
     for ref in re.findall(r'href=[\'\"]([^\'\"]+\.css(?:\?[^\'\"]*)?)[\'\"]', text):
         urls.add(str(file.parent.relative_to(ROOT) / ref).replace('\\', '/').replace('/./', '/'))
-    for ref in re.findall(r'(?:from\s*|import\s*)[\'\"]([^\'\"]+\.js(?:\?[^\'\"]*)?)[\'\"]', text):
+    for ref in re.findall(r'(?:from\s*|import\s*\(?\s*)[\'\"]([^\'\"]+\.js(?:\?[^\'\"]*)?)[\'\"]', text):
         urls.add(str(file.parent.relative_to(ROOT) / ref).replace('\\', '/').replace('/./', '/'))
 resources = []
 for url in sorted(urls):
